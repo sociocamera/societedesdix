@@ -47,7 +47,7 @@
         }
     </script>
     <style>
-        /* Masquer la barre de défilement pour le carrousel Netflix */
+        /* Masquer la barre de défilement pour le carrousel */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -55,13 +55,9 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        
+
         .academic-shadow {
             box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-        }
-
-        .gold-gradient-border {
-            border-image: linear-gradient(to right, #d4af37, #6b1d2f) 1;
         }
 
         /* Animation de transition douce pour les vues */
@@ -76,7 +72,7 @@
 </head>
 <body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
 
-    <!-- BARRE LATÉRALE FIXE A GAUCHE -->
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
     <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
         
         <!-- Haut de la Sidebar : Logo & En-tête -->
@@ -94,7 +90,7 @@
             <!-- Navigation Principale -->
             <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
                 <!-- Accueil -->
-                <button onclick="switchTab('accueil', 'Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
+                <button onclick="setPageTitle('Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
                     <i class="fa-solid font-normal fa-house w-5 text-center text-burgundy-800"></i>
                     <span>Accueil</span>
                 </button>
@@ -109,11 +105,11 @@
                         <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
                     </button>
                     <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <button onclick="switchTab('historique', 'Historique depuis 1935')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</button>
-                        <button onclick="switchTab('societe-2026', 'La Société des Dix en 2026')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</button>
-                        <button onclick="switchTab('membres', 'Membres émérites et associés')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</button>
-                        <button onclick="switchTab('prix', 'Le prix des Dix')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</button>
-                        <button onclick="switchTab('amis', 'Les amis des Dix')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</button>
+                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
                     </div>
                 </div>
 
@@ -127,45 +123,46 @@
                         <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
                     </button>
                     <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <button onclick="switchTab('dernier-numero', 'Dernier numéro des Cahiers')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Dernier numéro (N° 79)</button>
-                        <button onclick="switchTab('archives', 'Numéros numérisés (1936 à aujourd\'hui)')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros numérisés : 1936 à aujourd'hui</button>
-                        <button onclick="switchTab('index', 'Index généraux')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</button>
-                        <button onclick="switchTab('commande', 'Bon de commande')" class="w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Bon de commande</button>
+                        <a href="https://societedesdix.com/cahiers/#dernier.html?titre=Dernier%20num%C3%A9ro%20des%20Cahiers" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Dernier numéro (N° 79)</a>
+                        <a href="https://societedesdix.com/cahiers-numerises.html?titre=Num%C3%A9ros%20num%C3%A9ris%C3%A9s%20%3A%201936%20%C3%A0%20aujourd%27hui" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros numérisés : 1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                        <a href="https://societedesdix.com/bon-de-commande.html?titre=Bon%20de%20commande" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Bon de commande</a>
                     </div>
                 </div>
 
                 <!-- La recherche des Dix -->
-                <button onclick="switchTab('chroniques', 'La recherche des Dix (Chroniques)')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/recherche-des-dix.html?titre=La%20recherche%20des%20Dix%20%28Chroniques%29" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
                     <span>La recherche des Dix</span>
-                </button>
+                </a>
 
                 <!-- Événements -->
-                <button onclick="switchTab('evenements', 'Événements académiques')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
                     <span>Événements</span>
-                </button>
+                </a>
 
                 <!-- Vidéos -->
-                <button onclick="switchTab('videos-section', 'Vidéos & Conférences')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
-                </button>
+                </a>
 
                 <!-- Nous joindre -->
-                <button onclick="switchTab('joindre', 'Nous joindre')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
                     <span>Nous joindre</span>
-                </button>
+                </a>
+
             </nav>
         </div>
 
         <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
         <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
-            <button onclick="openJoinModal()" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
                 <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
                 <span>Nous rejoindre</span>
-            </button>
+            </a>
             <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
         </div>
     </aside>
@@ -173,7 +170,7 @@
     <!-- ZONE DE CONTENU PRINCIPALE -->
     <div class="flex-1 flex flex-col h-full overflow-hidden">
         
-        <!-- BARRE FIXE EN HAUT (Header) -->
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
         <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-4">
                 <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
@@ -186,20 +183,19 @@
 
             <!-- Actions du Header -->
             <div class="flex items-center gap-3">
-                <div class="relative">
-                    <input type="text" placeholder="Rechercher dans les travaux..." class="pl-9 pr-4 py-1.5 text-xs bg-gray-50 border border-academic-border rounded-full w-48 focus:w-64 focus:bg-white focus:outline-none focus:border-burgundy-800 transition-all">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"></i>
-                </div>
-                <button class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors">
-                    <i class="fa-solid fa-share-nodes"></i>
-                </button>
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
             </div>
         </header>
 
-        <!-- ESPACE DE CONTENU DYNAMIQUE -->
+        <!-- ESPACE DE CONTENU DYNAMIQUE (VUE D'OUVERTURE : ACCUEIL) -->
         <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-10" id="main-content">
             
-            <!-- SECTION ACCUEIL (Par défaut) -->
             <div id="view-accueil" class="space-y-10 fade-in">
                 
                 <!-- BANNÈRE D'ACCUEIL / INTRODUCTIONS -->
@@ -223,7 +219,7 @@
                             <i class="fa-solid fa-newspaper text-gold-500 text-lg"></i>
                             Nouvelles récentes
                         </h3>
-                        <a href="#" onclick="switchTab('chroniques', 'Nouvelles')" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
+                        <a href="https://societedesdix.com/nouvelles.html" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
                             Voir toutes les nouvelles <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
@@ -307,8 +303,8 @@
                             <i class="fa-solid fa-book text-gold-500 text-lg"></i>
                             Cahiers des Dix
                         </h3>
-                        <a href="#" onclick="switchTab('archives', 'Les Cahiers')" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
-                            Consulter l'index complet (1936-2026) <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        <a href="https://societedesdix.com/index-cahiers.html" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
+Consulter l'index complet (1936-<span id="annee-index-cahiers">2026</span>) <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
 
@@ -324,7 +320,7 @@
                             <!-- Détails de la Parution -->
                             <div class="lg:col-span-8 space-y-4">
                                 <div class="flex items-center gap-2">
-                                    <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro Récent</span>
+                                    <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro</span>
                                     <span class="text-xs text-gray-500">2026</span>
                                 </div>
                                 <h4 class="font-serif text-3xl font-bold text-burgundy-800">Cahier N° 79</h4>
@@ -511,7 +507,7 @@
                         </div>
 
                         <!-- Video Card 8 -->
-                        <div onclick="openVideoModal('Marie Pournin de La Faye : une histoire des femmes oubliées', 'https://drive.google.com/file/d/1wdROD1WbSJ4NH51shlshso-2LL3VxxQl/preview', 'Dominique Deslandres présente la vie de Marie Pournin de La Faye, une figure souvent négligée mais essentielle dans l\'établissement de Montréal au XVIIe siècle. Sa longue existence s\'étend sur tout le siècle et illustre les conditions ambiguës auxquelles devaient faire face les femmes pionnières de la colonie.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
+                        <div onclick="openVideoModal('Marie Pournin de La Faye : une histoire des femmes oubliées', 'https://drive.google.com/file/d/1wdROD1WbSJ4NH51shlshso-2LL3VxxQl/preview', 'Dominique Deslandres présente la vie de Marie Pournin de La Faye, une figure souvent négligée mais essentielle dans l'établissement de Montréal au XVIIe siècle. Sa longue existence s'étend sur tout le siècle et illustre les conditions ambiguës auxquelles devaient faire face les femmes pionnières de la colonie.')" class="shrink-0 w-72 md:w-80 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:scale-[1.03] transition-all duration-300 cursor-pointer">
                             <div class="relative h-44 bg-gray-900 overflow-hidden">  
                                 <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1Hkm5ctrbPj37Z8yx4MrpPS6ZTsWpEQic');"></div>
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
@@ -536,9 +532,9 @@
                     <div class="flex items-center justify-between border-b border-academic-border pb-3">
                         <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
                             <i class="fa-solid fa-clock-rotate-left text-gold-500 text-lg"></i>
-                            Nouvelles du dernier mois
+                            Nouvelles des derniers mois
                         </h3>
-                        <span class="text-xs font-medium text-gray-500">Filtre : Octobre - Novembre 2026</span>
+                        <span id="filtre-mois-annee" class="text-xs font-medium text-gray-500">Filtre : Octobre - Novembre 2026</span>
                     </div>
 
                     <div class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow divide-y divide-gray-100">
@@ -556,9 +552,9 @@
                                     Les membres de la Société des Dix se sont réunis à Québec pour entamer l'évaluation des manuscrits destinés au Cahier N° 80.
                                 </p>
                             </div>
-                            <button class="shrink-0 text-xs font-semibold text-burgundy-800 hover:underline flex items-center gap-1 self-start md:self-center">
+                            <a href="https://societedesdix.com/communiques.html" class="shrink-0 text-xs font-semibold text-burgundy-800 hover:underline flex items-center gap-1 self-start md:self-center">
                                 Communiqué <i class="fa-solid fa-chevron-right text-[9px]"></i>
-                            </button>
+                            </a>
                         </div>
 
                         <!-- Item Fil d'actualité 2 -->
@@ -575,9 +571,9 @@
                                     L'accessibilité numérique des travaux de la Société s'enrichit avec la mise en libre accès de six nouveaux volumes historiques.
                                 </p>
                             </div>
-                            <button class="shrink-0 text-xs font-semibold text-burgundy-800 hover:underline flex items-center gap-1 self-start md:self-center">
+                            <a href="https://www.erudit.org/fr/revues/cdd/#back-issues" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold text-burgundy-800 hover:underline flex items-center gap-1 self-start md:self-center">
                                 Accéder <i class="fa-solid fa-chevron-right text-[9px]"></i>
-                            </button>
+                            </a>
                         </div>
 
                         <!-- Item Fil d'actualité 3 -->
@@ -594,764 +590,16 @@
                                     Le comité d'attribution invite les étudiants au doctorat et les chercheurs indépendants à soumettre leurs dossiers avant le 31 janvier.
                                 </p>
                             </div>
-                            <button class="shrink-0 text-xs font-semibold text-burgundy-800 hover:underline flex items-center gap-1 self-start md:self-center">
+                            <a href="https://societedesdix.com/prix-des-dix.html/#directives" class="shrink-0 text-xs font-semibold text-burgundy-800 hover:underline flex items-center gap-1 self-start md:self-center">
                                 Directives <i class="fa-solid fa-chevron-right text-[9px]"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </section>
 
             </div>
 
-            <!-- VUE DYNAMIQUE GÉNÉRIQUE POUR LES AUTRES PAGES DU MENU -->
-            <div id="view-generic" class="hidden fade-in space-y-6">
-                <div class="bg-white rounded-2xl border border-academic-border p-8 academic-shadow">
-                    <h2 id="generic-title" class="font-serif text-3xl font-bold text-burgundy-800 mb-4">Titre de la Section</h2>
-                    <div class="w-16 h-1 bg-gold-400 mb-6"></div>
-                    <div class="prose max-w-none text-gray-700 space-y-4 text-sm leading-relaxed" id="generic-content">
-                        <!-- Le contenu s'injectera ici dynamiquement -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- VUE SPÉCIFIQUE : LE PRIX DES DIX -->
-            <div id="view-prix" class="hidden fade-in space-y-6">
-                <div class="bg-white rounded-2xl border border-academic-border p-6 md:p-10 academic-shadow space-y-8">
-                    
-                    <!-- En-tête de la page Prix -->
-                    <div class="max-w-3xl space-y-3">
-                        <span class="text-xs uppercase font-semibold tracking-widest text-gold-600 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">Distinction annuelle</span>
-                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-burgundy-800">Le Prix des Dix</h2>
-                        <div class="w-16 h-1 bg-gold-400"></div>
-                        <p class="text-sm md:text-base text-gray-700 leading-relaxed text-justify">
-                            Datant des années soixante, le <strong>Prix des Dix</strong> a été relancé en 2001. Il est destiné à honorer une personne pour sa contribution remarquable dans le domaine de l'histoire du Québec ou de l'Amérique française (recherche ou diffusion).
-                        </p>
-                    </div>
-
-                    <!-- Barre de navigation rapide par année / récipiendaire -->
-                    <div class="bg-[#fcfbf9] border border-academic-border rounded-xl p-4 md:p-6 space-y-4">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                            <h3 class="font-serif text-xl font-bold text-burgundy-800 flex items-center gap-2">
-                                <i class="fa-solid fa-list-ol text-gold-500"></i> Index chronologique des lauréats
-                            </h3>
-                            <div class="relative">
-                                <input type="text" id="prix-search" oninput="filterPrixList()" placeholder="Filtrer par nom ou année..." class="pl-9 pr-4 py-1.5 text-xs bg-white border border-academic-border rounded-full w-full md:w-64 focus:outline-none focus:border-burgundy-800 transition-all">
-                                <i class="fa-solid fa-filter absolute left-3 top-2.5 text-gray-400 text-xs"></i>
-                            </div>
-                        </div>
-
-                        <!-- Grille de sélection rapide des lauréats -->
-                        <div id="prix-quick-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-48 overflow-y-auto p-1 pr-2 text-xs">
-                            <button onclick="scrollToPrix('2023')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2023</span><span class="truncate">Roland Viau</span></button>
-                            <button onclick="scrollToPrix('2022')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2022</span><span class="truncate">Julie Roy</span></button>
-                            <button onclick="scrollToPrix('2021')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2021</span><span class="truncate">Martine Dumais</span></button>
-                            <button onclick="scrollToPrix('2020')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2020</span><span class="truncate">Pierre Lahoud</span></button>
-                            <button onclick="scrollToPrix('2019')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2019</span><span class="truncate">Louise Pothier</span></button>
-                            <button onclick="scrollToPrix('2018')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2018</span><span class="truncate">Jean-Marie Lebel</span></button>
-                            <button onclick="scrollToPrix('2017')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2017</span><span class="truncate">Jean-Charles Déziel</span></button>
-                            <button onclick="scrollToPrix('2016')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2016</span><span class="truncate">Richard Foisy</span></button>
-                            <button onclick="scrollToPrix('2015')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2015</span><span class="truncate">Denis Vaugeois</span></button>
-                            <button onclick="scrollToPrix('2014')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2014</span><span class="truncate">Paul Aubin</span></button>
-                            <button onclick="scrollToPrix('2013')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2013</span><span class="truncate">Jean Provencher</span></button>
-                            <button onclick="scrollToPrix('2012')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2012</span><span class="truncate">Marcel Fournier</span></button>
-                            <button onclick="scrollToPrix('2011')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2011</span><span class="truncate">Yves Beauregard</span></button>
-                            <button onclick="scrollToPrix('2010')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2010</span><span class="truncate">Hélène Pelletier-B.</span></button>
-                            <button onclick="scrollToPrix('2009')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2009</span><span class="truncate">Sylvie Vincent</span></button>
-                            <button onclick="scrollToPrix('2007')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2007-08</span><span class="truncate">Jacques Lacoursière</span></button>
-                            <button onclick="scrollToPrix('2006')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2006</span><span class="truncate">Georges Aubin</span></button>
-                            <button onclick="scrollToPrix('2005')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2005</span><span class="truncate">Gisèle Huot</span></button>
-                            <button onclick="scrollToPrix('2004')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2004</span><span class="truncate">Jocelyn St-Pierre</span></button>
-                            <button onclick="scrollToPrix('2003')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2003</span><span class="truncate">Bernard Genest</span></button>
-                            <button onclick="scrollToPrix('2002')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2002</span><span class="truncate">André Beaulieu</span></button>
-                            <button onclick="scrollToPrix('2001')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">2001</span><span class="truncate">Lucius Laliberté</span></button>
-                            <button onclick="scrollToPrix('1968')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">1968</span><span class="truncate">Lucien Brault</span></button>
-                            <button onclick="scrollToPrix('1967')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">1967</span><span class="truncate">Léon Pouliot</span></button>
-                            <button onclick="scrollToPrix('1966')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">1966</span><span class="truncate">Mgr Victor Tremblay</span></button>
-                            <button onclick="scrollToPrix('1965')" class="p-2 bg-white hover:bg-burgundy-800 hover:text-white rounded border border-academic-border transition-colors text-left flex flex-col"><span class="font-bold text-gold-600">1965</span><span class="truncate">Gérard Morisset</span></button>
-                        </div>
-                    </div>
-
-                    <!-- Liste détaillée des Lauréats avec Photos et Boutons Modaux -->
-                    <div class="space-y-6 pt-4">
-                        <h3 class="font-serif text-2xl font-bold text-burgundy-800 border-b border-academic-border pb-2">Les lauréats et leurs contributions</h3>
-
-                        <!-- 2023 : Roland Viau -->
-                        <div id="prix-2023" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col md:flex-row gap-6 items-start">
-                                <div class="w-full md:w-48 h-56 rounded-lg bg-gray-900 bg-cover bg-center shrink-0 border border-academic-border shadow" style="background-image: url('https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz');"></div>
-                                <div class="space-y-3 flex-1">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                        <div>
-                                            <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2023</span>
-                                            <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Roland Viau</h4>
-                                        </div>
-                                        <span class="text-xs text-academic-muted italic">Présentation par Denys Delâge</span>
-                                    </div>
-                                    <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                        <p>En 2023, la Société des Dix décerne son prix annuel à Roland Viau, gestionnaire des Services de référence à Bibliothèque et Archives Canada, institution où on n'a pas manqué de reconnaître ses bons coups et l'excellence de son travail.</p>
-                                        <p>Ce qui caractérise Roland Viau est la responsabilité mémorielle et sociale d'un historien préoccupé de restaurer la mémoire collective par l'histoire de tous, certes celle des Autochtones, mais également celle des ouvriers irlandais...</p>
-                                        <button onclick="openPrixDetailModal('2023', 'Roland Viau', 'https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz', `En 2023, la Société des Dix décerne son prix annuel à Roland Viau, gestionnaire des Services de référence à Bibliothèque et Archives Canada, institution où on n'a pas manqué de reconnaître ses bons coups et l'excellence de son travail. Roland Viau a étudié en histoire à l'Université Laval avant de poursuivre une maîtrise et un doctorat en anthropologie à l'Université de Montréal.\\n\\nCe qui caractérise Roland Viau est la responsabilité mémorielle et sociale d'un historien préoccupé de restaurer la mémoire collective par l'histoire de tous, certes celle des Autochtones, avant et après l'arrivée des colons, mais également celle des ouvriers irlandais qui ont construit, au pic et à la pelle, le premier canal de Beauharnois (1842-1845), long de 18 kilomètres (Du pain et du sang. Les travailleurs irlandais et le canal Beauharnois, Presses de l'Université de Montréal).\\n\\nL'essentiel des publications de Roland Viau porte sur les Autochtones, principalement sur la Ligue iroquoise. En 2015, il obtient le prix du Gouverneur général pour Amerindia. Essais d'ethnohistoire autochtone (PUM). En 2021, Gens du fleuve, gens de l'île (Boréal) retrace l'histoire de l'Hochelaga iroquoienne au temps de Jacques Cartier.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2022 : Julie Roy -->
-                        <div id="prix-2022" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col md:flex-row gap-6 items-start">
-                                <div class="w-full md:w-48 h-56 rounded-lg bg-gray-900 bg-cover bg-center shrink-0 border border-academic-border shadow" style="background-image: url('https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="space-y-3 flex-1">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                        <div>
-                                            <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2022</span>
-                                            <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Julie Roy</h4>
-                                        </div>
-                                        <span class="text-xs text-academic-muted italic">Présentation par Yvan Lamonde</span>
-                                    </div>
-                                    <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                        <p>Julie Roy personnifie la travailleuse de l'ombre, la chercheuse exceptionnellement originale en histoire des femmes et des écrivaines. Après un doctorat en études littéraires sous la direction de Bernard Andrès et trois postdoctorats...</p>
-                                        <button onclick="openPrixDetailModal('2022', 'Julie Roy', 'https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500', `Julie Roy personnifie la travailleuse de l'ombre, la chercheuse exceptionnellement originale en histoire des femmes et des écrivaines. Julie Roy aurait pu poursuivre sa carrière à l'université après un doctorat en études littéraires sous la direction de Bernard Andrès. Elle a dû faire trois postdoctorats !\\n\\nElle a été chercheuse subventionnée pendant cinq ans et chargée de cours. Puis elle a décidé de se réorienter en complétant une maîtrise en bibliothéconomie et sciences de l'information. Après avoir assumé diverses responsabilités à l'Université d'Ottawa, elle est actuellement Directrice de la Division des Services de référence à Bibliothèque et Archives Canada.\\n\\nCette chercheuse a persisté et signe toujours des recherches de qualité. Elle a d'abord établi les fondations d'une histoire des stratégies épistolaires et des formes de l'écriture féminine de 1639 à 1839 à la suite d'un imposant dépouillement de sources manuscrites et imprimées, dont la presse naissante.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2021 : Martine Dumais -->
-                        <div id="prix-2021" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col md:flex-row gap-6 items-start">
-                                <div class="w-full md:w-48 h-56 rounded-lg bg-gray-900 bg-cover bg-center shrink-0 border border-academic-border shadow" style="background-image: url('https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="space-y-3 flex-1">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                        <div>
-                                            <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2021</span>
-                                            <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Martine Dumais</h4>
-                                        </div>
-                                        <span class="text-xs text-academic-muted italic">Présentation par Gilles Gallichan</span>
-                                    </div>
-                                    <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                        <p>En 2021, la Société des Dix décerne son prix annuel à Martine Dumais, enseignante émérite du niveau collégial québécois qui travaille depuis plus de 25 ans à faire connaître l'histoire et à éveiller la ferveur et la passion chez ses étudiants...</p>
-                                        <button onclick="openPrixDetailModal('2021', 'Martine Dumais', 'https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500', `En 2021, la Société des Dix décerne son prix annuel à Martine Dumais, enseignante émérite du niveau collégial québécois qui travaille depuis plus de 25 ans à faire connaître l'histoire et à éveiller la ferveur et la passion chez ses étudiants et ses étudiantes.\\n\\nMadame Dumais est détentrice d'un doctorat en histoire de l'Université Laval (1994). Sa thèse portait sur l'histoire des femmes dans l'Antiquité tardive. Depuis, elle s'est consacrée à la recherche et à l'enseignement. Elle s'est beaucoup fait connaître à Québec en animant bénévolement depuis plus de 20 ans l'émission Visions d'histoire, diffusée sur les ondes de la station Radio Galilée (90,9 FM).`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2020 : Pierre Lahoud -->
-                        <div id="prix-2020" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col md:flex-row gap-6 items-start">
-                                <div class="w-full md:w-48 h-56 rounded-lg bg-gray-900 bg-cover bg-center shrink-0 border border-academic-border shadow" style="background-image: url('https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="space-y-3 flex-1">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                        <div>
-                                            <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2020</span>
-                                            <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Pierre Lahoud</h4>
-                                        </div>
-                                        <span class="text-xs text-academic-muted italic">Présentation par Gilles Gallichan</span>
-                                    </div>
-                                    <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                        <p>Pierre Lahoud, historien et photographe, se consacre depuis plus de 40 ans à l'inventaire aérien du paysage québécois. Cet « arpenteur du ciel » a produit plus de 800 000 photographies du Québec et d'ailleurs...</p>
-                                        <button onclick="openPrixDetailModal('2020', 'Pierre Lahoud', 'https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500', `Pierre Lahoud, historien et photographe, se consacre depuis plus de 40 ans à l'inventaire aérien du paysage québécois. Cet « arpenteur du ciel » a produit plus de 800,000 photographies du Québec et d'ailleurs. Ses photos ont été exposées dans plusieurs pays et vues par plus de 3 millions de personnes.\\n\\nC'est au ministère des Affaires culturelles, devenu ministère de la Culture et des Communications que Pierre Lahoud a consacré une carrière de 35 ans, plus précisément, à la direction du Patrimoine. Il y a procédé à des inventaires territoriaux pour appréhender l'immense étendue du travail mémoriel québécois.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2019 : Louise Pothier -->
-                        <div id="prix-2019" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col md:flex-row gap-6 items-start">
-                                <div class="w-full md:w-48 h-56 rounded-lg bg-gray-900 bg-cover bg-center shrink-0 border border-academic-border shadow" style="background-image: url('https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="space-y-3 flex-1">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                        <div>
-                                            <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2019</span>
-                                            <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Louise Pothier</h4>
-                                        </div>
-                                    </div>
-                                    <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                        <p>Conservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier œuvre en interprétation du patrimoine depuis plus de 25 ans et a reçu le prix des Dix pour souligner son engagement exceptionnel...</p>
-                                        <button onclick="openPrixDetailModal('2019', 'Louise Pothier', 'https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500', `Conservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier œuvre en interprétation du patrimoine depuis plus de 25 ans. Cofondatrice et directrice de la revue québécoise d’archéologie Mémoires vives (1992-1996), elle a également publié plusieurs textes dans des revues d’archéologie et d’histoire et des ouvrages collectifs.\\n\\nEn 2019, elle a reçu le prix des Dix décerné par la Société des Dix pour souligner son engagement dans la recherche et sa contribution à l’histoire de Montréal et du Québec.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2018 à 2001 (Récipiendaires précédents complets) -->
-                        <div id="prix-2018" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2018</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Jean-Marie Lebel</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Historien de la ville de Québec et conférencier réputé, Jean-Marie Lebel s'est distingué par ses recherches approfondies sur le patrimoine urbain et l'histoire municipale.</p>
-                                <button onclick="openPrixDetailModal('2018', 'Jean-Marie Lebel', 'https://lh3.googleusercontent.com/d/1HoK_OiAxDWTdedqLcbm7WbwIdjkFq8J0?auto=format&fit=crop&q=80&w=500', `Jean-Marie Lebel est un historien de renom de la ville de Québec. Ses travaux portant sur l'histoire architecturale, les quartiers et la vie municipale ont grandement contribué à la mise en valeur du patrimoine urbain québécois.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2017" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2017</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Jean-Charles Déziel</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Reconnu pour son dévouement remarquable à la recherche historique régionale et la préservation d'archives patrimoniales.</p>
-                                <button onclick="openPrixDetailModal('2017', 'Jean-Charles Déziel', 'https://lh3.googleusercontent.com/d/1WIW3R1gYO2ApUmyU8F6qEEizJ6CoLwyt?auto=format&fit=crop&q=80&w=500', `Jean-Charles Déziel a consacré de nombreuses années à l'étude et à la préservation du patrimoine historique régional, facilitant l'accès aux sources archivistiques pour les chercheurs.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2016" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2016</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Richard Foisy</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Chercheur et érudit s'étant illustré dans la diffusion de l'histoire littéraire et culturelle québécoise.</p>
-                                <button onclick="openPrixDetailModal('2016', 'Richard Foisy', 'https://lh3.googleusercontent.com/d/1M5ZmpYLp_JVRbXLSrIpfTkWV_4zWpID1?auto=format&fit=crop&q=80&w=500', `Richard Foisy a contribué de manière significative à la recherche et à la diffusion de l'histoire culturelle et littéraire du Québec à travers divers travaux d'érudition.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2015" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2015</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Denis Vaugeois</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Éditeur, historien et ancien ministre, Denis Vaugeois est un pilier de l'édition historique au Québec (Éditions du Septentrion) et un acteur majeur de la diffusion de notre mémoire.</p>
-                                <button onclick="openPrixDetailModal('2015', 'Denis Vaugeois', 'https://lh3.googleusercontent.com/d/1ZfRKiCGNIfczi8DwW0DW1ksgxRgRNkPL', `Denis Vaugeois est un éditeur, historien et homme politique québécois. Fondateur du Septentrion, il a joué un rôle déterminant dans l'édition et la diffusion d'ouvrages majeurs sur l'histoire de la Nouvelle-France et du Québec.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2014" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2014</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Paul Aubin</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Bibliographe et historien émérite, auteur d'ouvrages de référence indispensables pour la recherche en histoire du Québec.</p>
-                                <button onclick="openPrixDetailModal('2014', 'Paul Aubin', 'https://lh3.googleusercontent.com/d/1hxj2uyRvd2sjpVtYDkN3GWT-N9M2ZmJ2?auto=format&fit=crop&q=80&w=500', `Paul Aubin est un bibliographe et historien dont les travaux de recensement bibliographique constituent des outils indispensables pour l'ensemble des chercheurs en histoire québécoise.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2013" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2013</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Jean Provencher</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Historien et essayiste renommé, spécialiste de la vie quotidienne et des traditions populaires au Québec.</p>
-                                <button onclick="openPrixDetailModal('2013', 'Jean Provencher', 'https://lh3.googleusercontent.com/d/1oEi6Ym0784a8iWt8QNFBobrr0GcMx4_P?auto=format&fit=crop&q=80&w=500', `Jean Provencher est un historien et essayiste québécois très connu pour ses livres consacrés à la vie quotidienne, aux traditions et aux us et coutumes du Québec au fil des saisons.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2012" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2012</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Marcel Fournier</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Généalogiste et historien, spécialiste incontournable des pionniers et des vagues d'immigration en Nouvelle-France.</p>
-                                <button onclick="openPrixDetailModal('2012', 'Marcel Fournier', 'https://lh3.googleusercontent.com/d/1M5ZmpYLp_JVRbXLSrIpfTkWV_4zWpID1?auto=format&fit=crop&q=80&w=500', `Marcel Fournier est un spécialiste de la généalogie et de l'histoire des mouvements migratoires entre la France et la Nouvelle-France sous le régime français.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2011" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2011</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Yves Beauregard</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Historien et directeur de longue date de la revue <em>Cap-aux-Diamants</em>, fervent artisan de la diffusion de l'histoire nationale.</p>
-                                <button onclick="openPrixDetailModal('2011', 'Yves Beauregard', 'https://lh3.googleusercontent.com/d/1X4a74Nr5fA-sHPm_6RoH3x71oUPobLhN?auto=format&fit=crop&q=80&w=500', `Yves Beauregard a dirigé pendant de nombreuses années la revue d'histoire Cap-aux-Diamants, contribuant de façon remarquable à la vulgarisation et au rayonnement de l'histoire du Québec.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <div id="prix-2010" class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-academic-border pb-3">
-                                <div>
-                                    <span class="text-xs font-bold bg-burgundy-800 text-white px-2.5 py-1 rounded">2010</span>
-                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 mt-1">Hélène Pelletier-Baillargeon</h4>
-                                </div>
-                            </div>
-                            <div class="text-xs md:text-sm text-gray-700 space-y-2 leading-relaxed text-justify">
-                                <p>Biographe, essayiste et journaliste, reconnue pour ses monographies historiques de grande qualité.</p>
-                                <button onclick="openPrixDetailModal('2010', 'Hélène Pelletier-Baillargeon', 'https://lh3.googleusercontent.com/d/1jCR6b3VopNXczmKTXPnltzkKVtH0suc-?auto=format&fit=crop&q=80&w=500', `Hélène Pelletier-Baillargeon est une écrivaine et biographe de premier plan, notamment autrice d'une biographie magistrale sur Henri Bourassa.`)" class="text-xs font-semibold text-burgundy-800 hover:underline inline-flex items-center gap-1 pt-1">Lire la biographie complète &rarr;</button>
-                            </div>
-                        </div>
-
-                        <!-- Tableau récapitulatif pour les années 2001 à 2009 et 1965 à 1968 -->
-                        <div class="bg-[#fcfbf9] border border-academic-border rounded-xl p-6 space-y-4">
-                            <h4 class="font-serif text-lg font-bold text-burgundy-800">Autres lauréats du Prix des Dix (2001 - 2009 & Époque 1965 - 1968)</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs text-gray-700">
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2009 :</strong> Sylvie Vincent</div>
-                                    <button onclick="openPrixDetailModal('2009', 'Sylvie Vincent', 'https://lh3.googleusercontent.com/d/1US1EBbKuoL8LrVgMl2X8jw5hfABNUml1?auto=format&fit=crop&q=80&w=500', 'Sylvie Vincent est une anthropologue et ethnologue reconnue pour ses travaux pionniers sur les relations entre Autochtones et non-Autochtones au Québec.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2007-2008 :</strong> Jacques Lacoursière</div>
-                                    <button onclick="openPrixDetailModal('2007-2008', 'Jacques Lacoursière', 'https://lh3.googleusercontent.com/d/1F8a2yf-FDJfzq7b9gcpqnEhITWSD6Gzz', 'Jacques Lacoursière est un historien et vulgarisateur émérite, auteur de l\'immense fresque Histoire populaire du Québec.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2006 :</strong> Georges Aubin</div>
-                                    <button onclick="openPrixDetailModal('2006', 'Georges Aubin', 'https://lh3.googleusercontent.com/d/1HoK_OiAxDWTdedqLcbm7WbwIdjkFq8J0?auto=format&fit=crop&q=80&w=500', 'Georges Aubin est un archiviste et historien s\'étant distingué dans l\'édition critique des textes de Louis-Joseph Papineau et des Patriotes.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2005 :</strong> Gisèle Huot</div>
-                                    <button onclick="openPrixDetailModal('2005', 'Gisèle Huot', 'https://lh3.googleusercontent.com/d/1X0WSuvRbEZ2qaXTfzVb-OKmf78O-fzU9?auto=format&fit=crop&q=80&w=500', 'Gisèle Huot a œuvré activement à la recherche et à la mise en valeur du patrimoine littéraire et théâtral québécois.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2004 :</strong> Jocelyn St-Pierre</div>
-                                    <button onclick="openPrixDetailModal('2004', 'Jocelyn St-Pierre', 'https://lh3.googleusercontent.com/d/1WIW3R1gYO2ApUmyU8F6qEEizJ6CoLwyt?auto=format&fit=crop&q=80&w=500', 'Jocelyn St-Pierre est historien et bibliothécaire, spécialiste de l\'histoire de la presse et des périodiques au Québec.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2003 :</strong> Bernard Genest</div>
-                                    <button onclick="openPrixDetailModal('2003', 'Bernard Genest', 'https://lh3.googleusercontent.com/d/1M5ZmpYLp_JVRbXLSrIpfTkWV_4zWpID1?auto=format&fit=crop&q=80&w=500', 'Bernard Genest est un pionnier de l\'ethnologie et de l\'inventaire du patrimoine mobilier et architectural au Québec.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2002 :</strong> André Beaulieu</div>
-                                    <button onclick="openPrixDetailModal('2002', 'André Beaulieu', 'https://lh3.googleusercontent.com/d/1hxj2uyRvd2sjpVtYDkN3GWT-N9M2ZmJ2?auto=format&fit=crop&q=80&w=500', 'André Beaulieu est un historien et statisticien, coauteur de la célèbre étude sur la presse québécoise.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>2001 :</strong> Lucius Laliberté</div>
-                                    <button onclick="openPrixDetailModal('2001', 'Lucius Laliberté', 'https://lh3.googleusercontent.com/d/1oEi6Ym0784a8iWt8QNFBobrr0GcMx4_P?auto=format&fit=crop&q=80&w=500', 'Lucius Laliberté a marqué la conservation et la diffusion des sources historiques régionales.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>1968 :</strong> Lucien Brault</div>
-                                    <button onclick="openPrixDetailModal('1968', 'Lucien Brault', 'https://lh3.googleusercontent.com/d/1cIjpkFkdvxdyGUVMwsVsd3akgHkgWKGE?auto=format&fit=crop&q=80&w=500', 'Lucien Brault a été un historien pionnier de l\'histoire urbaine de la région d\'Ottawa et de la fonction publique fédérale.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>1967 :</strong> Léon Pouliot</div>
-                                    <button onclick="openPrixDetailModal('1967', 'Léon Pouliot', 'https://lh3.googleusercontent.com/d/1WIW3R1gYO2ApUmyU8F6qEEizJ6CoLwyt?auto=format&fit=crop&q=80&w=500', 'Le père Léon Pouliot fut un historien jésuite marquant de l\'Église et de la Nouvelle-France.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>1966 :</strong> Mgr Victor Tremblay</div>
-                                    <button onclick="openPrixDetailModal('1966', 'Mgr Victor Tremblay', 'https://lh3.googleusercontent.com/d/1HoK_OiAxDWTdedqLcbm7WbwIdjkFq8J0?auto=format&fit=crop&q=80&w=500', 'Mgr Victor Tremblay a fondé la Société historique du Saguenay et s\'est consacré toute sa vie à l\'histoire régionale.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                                <div class="p-3 bg-white rounded border border-academic-border flex flex-col justify-between space-y-2">
-                                    <div><strong>1965 :</strong> Gérard Morisset</div>
-                                    <button onclick="openPrixDetailModal('1965', 'Gérard Morisset', 'https://lh3.googleusercontent.com/d/1US1EBbKuoL8LrVgMl2X8jw5hfABNUml1?auto=format&fit=crop&q=80&w=500', 'Gérard Morisset est le pionnier incontesté de l\'inventaire et de la protection des arts et du patrimoine au Québec.')" class="text-burgundy-800 font-semibold hover:underline text-left">Lire la biographie &rarr;</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- VUE SPÉCIFIQUE : LA SOCIÉTÉ DES DIX EN 2026 (10 cases sur deux lignes) -->
-            <div id="view-societe-2026" class="hidden fade-in space-y-6">
-                <div class="bg-white rounded-2xl border border-academic-border p-8 academic-shadow">
-                    <div class="max-w-3xl mb-8">
-                        <span class="text-xs uppercase font-semibold tracking-widest text-gold-600 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">Composition actuelle</span>
-                        <h2 class="font-serif text-3xl font-bold text-burgundy-800 mt-2">La Société des Dix en 2026</h2>
-                        <p class="text-sm text-gray-600 mt-2">
-                            Découvrez les dix membres actuels de la Société occupant les fauteuils en ordre numérique croissant. Cliquez sur un membre pour consulter sa biographie détaillée.
-                        </p>
-                    </div>
-
-                    <!-- Grille de 10 cases : 2 lignes de 5 colonnes -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                        
-                        <!-- Fauteuil 1 -->
-                        <div onclick="openMembreModal(1)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 1</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Chantal Savoie</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 1</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 2 -->
-                        <div onclick="openMembreModal(2)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 2</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Jean-François Palomino</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 2</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 3 -->
-                        <div onclick="openMembreModal(3)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 3</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Christian Blais</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 3</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 4 -->
-                        <div onclick="openMembreModal(4)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 4</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Denys Delage</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 4</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 5 -->
-                        <div onclick="openMembreModal(5)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1GqUX0fplaeQyNj8sCFzx7TA4_eoozGOO?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 5</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Jacques Des Rochers</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 5</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 6 -->
-                        <div onclick="openMembreModal(6)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/18bCDdim7E0mlJRjMezb6X4qB1Ny7RC5K?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 6</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Lucie Robert</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 6</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 7 -->
-                        <div onclick="openMembreModal(7)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1_kWiRb8HH2k24RpRPjjKXeuMqdqo3PkU?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 7</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Jocelyne Mathieu</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 7</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 8 -->
-                        <div onclick="openMembreModal(8)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 8</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Louise Pothier</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 8</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 9 -->
-                        <div onclick="openMembreModal(9)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1Kr7mis6M0ZDgAm1csJ6Yqv1ROyW2deDC?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 9</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Louis-Georges Harvey</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 9</p>
-                            </div>
-                        </div>
-
-                        <!-- Fauteuil 10 -->
-                        <div onclick="openMembreModal(10)" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1rpl3xNu6xh85o6h4B_WOVOBXSZG-uIQL?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Fauteuil 10</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Dominique Deslandres</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Fauteuil 10</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- VUE SPÉCIFIQUE : MEMBRES ÉMÉRITES ET ASSOCIÉS -->
-            <div id="view-membres" class="hidden fade-in space-y-6">
-                <div class="bg-white rounded-2xl border border-academic-border p-8 academic-shadow">
-                    <div class="max-w-3xl mb-8">
-                        <span class="text-xs uppercase font-semibold tracking-widest text-gold-600 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">Héritage & Éminence</span>
-                        <h2 class="font-serif text-3xl font-bold text-burgundy-800 mt-2">Membres émérites et associés</h2>
-                        <p class="text-sm text-gray-600 mt-2">
-                            Hommage aux figures émérites et associées qui ont marqué et façonnent l'histoire de la Société des Dix à travers leurs travaux d'érudition.
-                        </p>
-                    </div>
-
-                    <!-- Grille de 15 cases -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                        
-                        <!-- 1. Simon Langlois -->
-                        <div onclick="openEmeriteModal('Simon Langlois', 'https://lh3.googleusercontent.com/d/1F8a2yf-FDJfzq7b9gcpqnEhITWSD6Gzz', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1F8a2yf-FDJfzq7b9gcpqnEhITWSD6Gzz');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Simon Langlois</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 2. Laurier Lacroix -->
-                        <div onclick="openEmeriteModal('Laurier Lacroix', 'https://lh3.googleusercontent.com/d/1US1EBbKuoL8LrVgMl2X8jw5hfABNUml1?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1US1EBbKuoL8LrVgMl2X8jw5hfABNUml1?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Laurier Lacroix</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 3. Bernard Andrès -->
-                        <div onclick="openEmeriteModal('Bernard Andrès', 'https://lh3.googleusercontent.com/d/1X4a74Nr5fA-sHPm_6RoH3x71oUPobLhN?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1X4a74Nr5fA-sHPm_6RoH3x71oUPobLhN?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Bernard Andrès</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 4. Fernand Harvey -->
-                        <div onclick="openEmeriteModal('Fernand Harvey', 'https://lh3.googleusercontent.com/d/1ZfRKiCGNIfczi8DwW0DW1ksgxRgRNkPL', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1ZfRKiCGNIfczi8DwW0DW1ksgxRgRNkPL');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Fernand Harvey</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 5. Gilles Gallichan -->
-                        <div onclick="openEmeriteModal('Gilles Gallichan', 'https://lh3.googleusercontent.com/d/1HoK_OiAxDWTdedqLcbm7WbwIdjkFq8J0?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1HoK_OiAxDWTdedqLcbm7WbwIdjkFq8J0?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Gilles Gallichan</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 6. Jean Simard -->
-                        <div onclick="openEmeriteModal('Jean Simard', 'https://lh3.googleusercontent.com/d/1WIW3R1gYO2ApUmyU8F6qEEizJ6CoLwyt?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1WIW3R1gYO2ApUmyU8F6qEEizJ6CoLwyt?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Jean Simard</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 7. Marcel Moussette -->
-                        <div onclick="openEmeriteModal('Marcel Moussette', 'https://lh3.googleusercontent.com/d/1M5ZmpYLp_JVRbXLSrIpfTkWV_4zWpID1?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1M5ZmpYLp_JVRbXLSrIpfTkWV_4zWpID1?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Marcel Moussette</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 8. Marie-Thérèse Lefebvre -->
-                        <div onclick="openEmeriteModal('Marie-Thérèse Lefebvre', 'https://lh3.googleusercontent.com/d/1jCR6b3VopNXczmKTXPnltzkKVtH0suc-?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1jCR6b3VopNXczmKTXPnltzkKVtH0suc-?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Marie-Thérèse Lefebvre</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 9. Mireille Barrière -->
-                        <div onclick="openEmeriteModal('Mireille Barrière', 'https://lh3.googleusercontent.com/d/1X0WSuvRbEZ2qaXTfzVb-OKmf78O-fzU9?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1X0WSuvRbEZ2qaXTfzVb-OKmf78O-fzU9?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Mireille Barrière</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 10. Pierre Trépanier -->
-                        <div onclick="openEmeriteModal('Pierre Trépanier', 'https://lh3.googleusercontent.com/d/1hxj2uyRvd2sjpVtYDkN3GWT-N9M2ZmJ2?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1hxj2uyRvd2sjpVtYDkN3GWT-N9M2ZmJ2?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Pierre Trépanier</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 11. Roger LeMoine -->
-                        <div onclick="openEmeriteModal('Roger LeMoine', 'https://lh3.googleusercontent.com/d/1cIjpkFkdvxdyGUVMwsVsd3akgHkgWKGE?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1cIjpkFkdvxdyGUVMwsVsd3akgHkgWKGE?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Roger LeMoine</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                        <!-- 12. Yvan Lamonde -->
-                        <div onclick="openEmeriteModal('Yvan Lamonde', 'https://lh3.googleusercontent.com/d/1oEi6Ym0784a8iWt8QNFBobrr0GcMx4_P?auto=format&fit=crop&q=80&w=500', 'Membre émérite')" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/70 hover:shadow-lg transition-all flex flex-col group cursor-pointer text-center">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1oEi6Ym0784a8iWt8QNFBobrr0GcMx4_P?auto=format&fit=crop&q=80&w=500');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                                <span class="absolute top-2.5 left-2.5 bg-burgundy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Émérite</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <h3 class="font-serif font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors text-base">Yvan Lamonde</h3>
-                                <p class="text-xs text-gold-600 font-semibold mt-1">Membre émérite</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
         </main>
-    </div>
-
-    <!-- MODAL "NOUS REJOINDRE" -->
-    <div id="join-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl border border-academic-border max-w-lg w-full p-6 md:p-8 space-y-6 shadow-2xl relative animate-in fade-in zoom-in-95">
-            <button onclick="closeJoinModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="text-center space-y-2">
-                <div class="w-12 h-12 bg-burgundy-50 text-burgundy-800 rounded-full flex items-center justify-center mx-auto text-xl">
-                    <i class="fa-solid fa-hands-holding-circle"></i>
-                </div>
-                <h3 class="font-serif text-2xl font-bold text-burgundy-800">Rejoindre la Société des Dix</h3>
-                <p class="text-xs text-academic-muted">Soutenez la recherche historique et la publication des Cahiers</p>
-            </div>
-
-            <form onsubmit="handleFormSubmit(event)" class="space-y-4 text-xs">
-                <div>
-                    <label class="block font-semibold text-gray-700 mb-1">Nom complet</label>
-                    <input type="text" required placeholder="Dr. / Mme / M." class="w-full px-3 py-2 border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800">
-                </div>
-                <div>
-                    <label class="block font-semibold text-gray-700 mb-1">Adresse courriel</label>
-                    <input type="email" required placeholder="exemple@institution.ca" class="w-full px-3 py-2 border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800">
-                </div>
-                <div>
-                    <label class="block font-semibold text-gray-700 mb-1">Type d'engagement</label>
-                    <select class="w-full px-3 py-2 border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800 bg-white">
-                        <option>Devenir un « Ami des Dix » (Soutien annuel)</option>
-                        <option>S'abonner aux Cahiers des Dix</option>
-                        <option>Proposer un article / Soumission chercheur</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block font-semibold text-gray-700 mb-1">Message ou affiliation académique (optionnel)</label>
-                    <textarea rows="3" placeholder="Présentez brièvement vos travaux d'intérêt..." class="w-full px-3 py-2 border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800"></textarea>
-                </div>
-                <button type="submit" class="w-full py-3 bg-burgundy-800 hover:bg-burgundy-900 text-white font-semibold rounded-lg shadow-md transition-colors">
-                    Envoyer ma demande
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL DÉTAIL PRIX DES DIX -->
-    <div id="prix-detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col md:flex-row max-h-[90vh]">
-            <button onclick="closePrixDetailModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl z-20 bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full md:w-2/5 bg-gray-900 flex items-center justify-center relative min-h-[280px] md:min-h-full">
-                <div id="prix-modal-img" class="absolute inset-0 bg-cover bg-center"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                <span id="prix-modal-year" class="absolute bottom-4 left-4 bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1 rounded shadow-md">Année</span>
-            </div>
-
-            <div class="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between bg-white text-academic-text space-y-4 overflow-y-auto">
-                <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                        <i class="fa-solid fa-award"></i> Lauréat du Prix des Dix
-                    </div>
-                    <h3 id="prix-modal-name" class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 leading-snug">Nom du Lauréat</h3>
-                    <div class="w-12 h-0.5 bg-gold-400"></div>
-                    <p id="prix-modal-text" class="text-sm text-gray-700 leading-relaxed text-justify whitespace-pre-line">
-                        Texte de présentation complet...
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                    <span>Le Prix des Dix &copy; Société des Dix</span>
-                    <button onclick="closePrixDetailModal()" class="px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                        Fermer
-                    </button>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- MODAL LECTEUR VIDÉO -->
@@ -1378,74 +626,6 @@
                     <span>Société des Dix &copy; 2026</span>
                     <button onclick="closeVideoModal()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors font-medium">
                         Fermer le lecteur
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL MEMBRES (Dynamique pour la Société en 2026) -->
-    <div id="membre-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col md:flex-row max-h-[90vh]">
-            <button onclick="closeMembreModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl z-20 bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full md:w-2/5 bg-gray-900 flex items-center justify-center relative min-h-[280px] md:min-h-full">
-                <div id="membre-modal-img" class="absolute inset-0 bg-cover bg-center"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                <span id="membre-modal-badge" class="absolute bottom-4 left-4 bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1 rounded shadow-md">Fauteuil</span>
-            </div>
-
-            <div class="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between bg-white text-academic-text space-y-4 overflow-y-auto">
-                <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                        <i class="fa-solid fa-landmark"></i> Membre titulaire
-                    </div>
-                    <h3 id="membre-modal-name" class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 leading-snug">Nom du Membre</h3>
-                    <div class="w-12 h-0.5 bg-gold-400"></div>
-                    <p id="membre-modal-bio" class="text-sm text-gray-700 leading-relaxed text-justify">
-                        Biographie du membre...
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                    <span>Société des Dix &copy; 2026</span>
-                    <button onclick="closeMembreModal()" class="px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                        Fermer
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL MEMBRES ÉMÉRITES ET ASSOCIÉS -->
-    <div id="emerite-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-8">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col md:flex-row max-h-[90vh]">
-            <button onclick="closeEmeriteModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl z-20 bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="w-full md:w-2/5 bg-gray-900 flex items-center justify-center relative min-h-[280px] md:min-h-full">
-                <div id="emerite-modal-img" class="absolute inset-0 bg-cover bg-center"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                <span id="emerite-modal-badge" class="absolute bottom-4 left-4 bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1 rounded shadow-md">Membre</span>
-            </div>
-
-            <div class="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between bg-white text-academic-text space-y-4 overflow-y-auto">
-                <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                        <i class="fa-solid fa-award"></i> Héritage & Éminence
-                    </div>
-                    <h3 id="emerite-modal-name" class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 leading-snug">Nom</h3>
-                    <div class="w-12 h-0.5 bg-gold-400"></div>
-                    <p id="emerite-modal-bio" class="text-sm text-gray-700 leading-relaxed text-justify">
-                        Biographie du membre émérite...
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                    <span>Société des Dix &copy; 2026</span>
-                    <button onclick="closeEmeriteModal()" class="px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                        Fermer
                     </button>
                 </div>
             </div>
@@ -1585,85 +765,32 @@
 
     <!-- SCRIPTS JAVASCRIPT -->
     <script>
-        // Données des 10 membres titulaires
-        const membresData = {
-            1: {
-                nom: "Chantal Savoie",
-                fauteuil: "Fauteuil #1",
-                img: "https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz",
-                bio: `* Fauteuil précédemment occupé par Simon Langlois (2007), Pierre Trépanier (1988), Philippe Sylvain (1969), Gérard Malchelosse (1935).\n\nChantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec, dont elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) parus aux Presses de l’Université Laval.\n\nChantal Savoie signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.`
-            },
-            2: {
-                nom: "Jean-François Palomino",
-                fauteuil: "Fauteuil #2",
-                img: "https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Victor Morin (1935), Louis-Philippe Audet (1959), Lucien Campeau (1973), Mireille Barrière (1998), Yvan Lamonde (2000), Andrée Fortin (2015).\n\nProfesseur au Département d’histoire de l’Université du Québec à Montréal, Jean-François Palomino est spécialiste de la cartographie de la Nouvelle-France. Détenteur d’un doctorat en histoire à l’Université de Montréal, il se mérite en 2019 le prix Louise-Dechêne de l’Institut d’histoire de l’Amérique française. Membre de la Commission de toponymie du Québec et du Centre de recherche interuniversitaire sur les humanités numériques, il a occupé les postes de cartothécaire et de coordonnateur à Bibliothèque et Archives nationales du Québec entre 2000 et 2023. Dans ces fonctions, il a contribué à l’enrichissement et à la valorisation des collections patrimoniales, tout en développant des projets de recherche et de diffusion numérique. Avec Raymonde Litalien et Denis Vaugeois, il est co-auteur du livre La mesure d’un continent : atlas historique de l’Amérique du Nord, 1492-1814, récipiendaire du prix Marcel-Couture et du prix Hercule-Catenacci. Il publie en 2026 aux éditions Boréal le livre Cartographier la Nouvelle-France : le savoir géographique au service de l’État (1534-1744).`
-            },
-            3: {
-                nom: "Christian Blais",
-                fauteuil: "Fauteuil #3",
-                img: "https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Gilles Gallichan (1993), Luc Lacourcière (1967), Léo-Paul Desrosiers (1941), Ægidius Fauteux (1935).\n\nChristian Blais est originaire de Carleton-sur-Mer, en Gaspésie. Diplômé en histoire à l’Université de Montréal et à l’Université Laval. Depuis 2002, il est historien à la Bibliothèque de l’Assemblée nationale, où il a notamment travaillé au programme de reconstitution des débats parlementaires antérieurs à 1963. Il est membre de la Société des Dix depuis 2019.\n\nSpécialiste de l’histoire politique et parlementaire du XVIIIe siècle, ses recherches sur le Québec couvrent également l’époque de la Nouvelle-France ainsi que l’État libéral moderne depuis le XIXe siècle jusqu’à nos jours.`
-            },
-            4: {
-                nom: "Denys Delâge",
-                fauteuil: "Fauteuil #4",
-                img: "https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Roger Le Moine (1988), Raymond Douville (1948), É.-Z. Massicotte (1935).\n\nDenys Delâge est membre de la Société des Dix depuis décembre 2004. Historien et sociologue rattaché au département de sociologie de l’Université Laval, il est reconnu pour la qualité de ses travaux sur l’histoire des Amérindiens et sur les réseaux d’alliance franco et anglo amérindiens dans l’est de l’Amérique du Nord aux XVIIe et XVIIIIe siècles.\n\nIl détient une licence en histoire de l’Université de Montréal (1965), une maîtrise en sociologie de la même université (1968) et un doctorat en histoire de l’École des Hautes Études en Sciences Sociales de l’Université de Paris I (1981), réalisé sous la direction d’Emmanuel Le Roy Ladurie.\n\nSon ouvrage, Le Pays renversé, Amérindiens et Européens en Amérique du Nord-Est 1600-1664 (Éditions du Boréal, 1985 et 1991), également paru en anglais chez UBC Press, lui a mérité de prix Lionel-Groulx du meilleur livre d’histoire (1986) et le prix John-Porter du meilleur livre canadien en sciences sociales. Mentionnons également un ouvrage dont il est coauteur avec Jean-Pierre Sawaya : Les traités des Sept-Feux avec les Britanniques : droits et pièges d’un héritage colonial au Québec (Septentrion, 2001). Il a publié de nombreux articles dans diverses revues dont Recherches Amérindiennes au Québec. On y trouve notamment une histoire du commerce dans le village huron de Wendake (Lorette) et deux articles sur la Grande Paix de 1701. Ses recherches en cours portent sur les dynamiques foncière, scolaire et judiciaire dans les rapports entre Européens et Amérindiens.`
-            },
-            5: {
-                nom: "Jacques Des Rochers",
-                fauteuil: "Fauteuil #5",
-                img: "https://lh3.googleusercontent.com/d/1GqUX0fplaeQyNj8sCFzx7TA4_eoozGOO?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Laurier Lacroix (2005), Claude Galarneau (1978), Jean-Charles Bonenfant (1963), Jean Bruchési (1943), Francis-J. Audet (1935).\n\nJacques Des Rochers est conservateur principal de l’art québécois et canadien au Musée des beaux-arts de Montréal depuis 2023, après avoir été conservateur de l’art québécois et canadien avant 1945, depuis 2002. Il a développé le concept d’exposition des collections dont il est responsable au nouveau pavillon Claire et Marc Bourgie, inauguré en 2011, et dirigé à cette occasion la première publication d’envergure dédiée à ce corpus.  Il a été commissaire de plusieurs expositions, notamment L’Héritage artistique des Sulpiciens de Montréal (2007). Plus récemment, il a été co-commissaire de l’exposition et co-directeur de la publication Une modernité des années vingt. Montréal. Le Groupe de Beaver Hall (2015), de même que Riopelle. À la rencontre des territoires nordiques et des cultures autochtones (2020).Ses projets ont été plusieurs fois primés.`
-            },
-            6: {
-                nom: "Lucie Robert",
-                fauteuil: "Fauteuil #6",
-                img: "https://lh3.googleusercontent.com/d/18bCDdim7E0mlJRjMezb6X4qB1Ny7RC5K?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Olivier Maurault  (1935), Armand Yon (1966), Pierre Savard (1979), Bernard Andrès (1999).\n\n« La langue est la métaphore de l’histoire ». Lucie Robert, vous le savez, est ma collègue au Département d’Études littéraires de l’UQAM. Elle y fut même ma directrice durant quelques années. Un département où nous avons elle et moi enseigné les Lettres et la dramaturgie québécoises, mais aussi la sociocritique. C’est dire que nos intérêts académiques ont toujours convergé et qu’ils se recoupent encore. C’est pourquoi je me réjouis aujourd’hui de lui passer le relais à la Société des Dix, en vous adressant ces quelques mots de présentation.\n\nLucie a été formée à l’Université Laval où ses études doctorales ont porté sur le Manuel d’histoire littéraire de Camille Roy et sur l’institution littéraire au Québec. Elle a reçu deux fois le Prix Raymond-Klibansky, d’abord pour la publication de sa thèse, puis, en collaboration, pour sa participation au premier tome de La Vie littéraire au Québec. Ce tome, placé sous la direction de Maurice Lemire, portait sur ma période de prédilection : 1764-1805. Il est paru en 1991, à l’époque où je lançais moi-même le chantier de l’Archéologie du littéraire au Québec.\n\nFidèle artisane du vaste projet La Vie littéraire au Québec, initié par l’Université Laval, Lucie a co-dirigé avec Denis Saint-Jacques le tome V (sur le tournant du XXe s). Avant même La Vie littéraire au Québec, Lucie collaborait déjà au projet antérieur du Dictionnaire des œuvres littéraires du Québec (tomes 2 à 5, 8, 9).\n\nDans La Vie littéraire Lucie est responsable des sections sur les Biographies, l’histoire (comme genre littéraire), la vie théâtrale et les textes dramatiques. J’ajoute que, spécialiste de la dramaturgie québécoise, Lucie tient avec application, depuis plus de 30 ans, la chronique « Dramaturgie », dans Voix et images. Vous l’avez peut-être aussi entendu ses chroniques de dramaturgie à Radio-Canada.\n\nCe qu’on sait moins, car c’est secret (j’ai mes renseignements!), c’est que Lucie a fourni dans l’ombre (sans signature) la majeure partie des chapitres sur l’Éloquence religieuse, les Satires, les Pamphlets et la Polémique au XIXe siècle. Actuellement, elle s’occupe des radioromans, des causeries radiophoniques et de la Littérature jeunesse. Bientôt viendra, en plus de ces sujets, la littérature télévisuelle avec le prochain tome de La vie littéraire: 1948-1962.\n\nSpécialiste du XIXe siècle québécois, mais aussi de la première moitié du XXe, Lucie s’intéresse à l’histoire littéraire des femmes, mais, plus largement, aux Lettres et à la scène québécoises (en théâtre, elle « couvre » aussi toute la production contemporaine). Elle a dirigé d’importants projets subventionnés, dont le fameux CRILCQ (Centre interuniversitaire de recherche sur la littérature et la culture québécoises). Durant ces 10 dernières années, elle a aussi animé deux projets CRSH, l’un sur l’Histoire de la vie artistique au Québec de la fin du XIXe siècle à la Deuxième guerre mondiale, et l’autre sur la vie artistique au Québec (1895-1948).`
-            },
-            7: {
-                nom: "Jocelyne Mathieu",
-                fauteuil: "Fauteuil #7",
-                img: "https://lh3.googleusercontent.com/d/1_kWiRb8HH2k24RpRPjjKXeuMqdqo3PkU?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé  par Jean Simard (1991), Benoît Lacroix (1982), Robert-Lionel Séguin (1963), Antoine Roy (1953), Pierre Georges Roy (1935).\n\nJocelyne Mathieu est détentrice d’un doctorat en ethnologie de l’École des hautes études en sciences sociales de Paris et professeure titulaire en ethnologie du Québec et des francophones en Amérique du Nord au Département des sciences historiques à la Faculté des lettres et des sciences humaines de l’Université Laval à Québec. Comme professeure-chercheure, elle s’intéresse à la culture matérielle et aux coutumes, notamment en ce qui touche le costume et le textile, la vie domestique et quotidienne, les manières d’habiter, les arts populaires. Elle porte une attention toute spéciale à la vie des femmes, dans leurs témoignages oraux et écrits, entre autres dans la littérature personnelle. Directrice de plusieurs recherches de maitrise et de doctorat, l’Université Laval lui a décerné en 2014 un prix d’excellence en enseignement, volet «Encadrement aux cycles supérieurs», pour la qualité de sa supervision et la reconnaissance des étudiants diplômés. Elle a aussi été appelée à occuper plusieurs fonctions universitaires, notamment comme vice-doyenne aux études à la Faculté des lettres (1995-1997), adjointe au vice-rectorat aux études (1997-1999) et présidente de la Commission des études de l’Université Laval (1999-2007). Elle est membre de la Société des Dix depuis 2000.`
-            },
-            8: {
-                nom: "Louise Pothier",
-                fauteuil: "Fauteuil #8",
-                img: "https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Fernand Harvey (1997), Guy-Marie Oury (1983), Séraphin Marion (1962), Albert Tessier (1935).\n\nConservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier oeuvre en interprétation du patrimoine depuis plus de 25 ans. Cofondatrice et directrice de la revue québécoise d’archéologie Mémoires vives (1992-1996), elle a également publié plusieurs textes dans des revues d’archéologie et d’histoire et des ouvrages collectifs.\n\nAprès une dizaine d’années comme chargée de projets en exposition à Pointe-à-Callière, elle est maintenant responsable du volet archéologie et conservation dans le cadre du projet d’expansion du Musée, notamment pour la mise en valeur du Fort de Ville-Marie et pour les travaux de recherches archéologiques menés sur le site du marché Sainte-Anne/Parlement de la province du Canada. Elle dirige la collection « Archéologie du Québec », produite par Pointe-à-Callière en partenariat avec le ministère de la Culture et des Communications, éditée par les Éditions de l’Homme. En 2019, elle a reçu le prix des Dix décerné par la Société des Dix pour souligner son engagement dans la recherche et sa contribution à l’histoire de Montréal et du Québec. La Société historique de Montréal a également remis sa médaille 2019 à Louise Pothier et son équipe d’archéologues à Pointe-à-Callière pour leur contribution à l’histoire de Montréal.`
-            },
-            9: {
-                nom: "Louis-Georges Harvey",
-                fauteuil: "Fauteuil #9",
-                img: "https://lh3.googleusercontent.com/d/1Kr7mis6M0ZDgAm1csJ6Yqv1ROyW2deDC?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marcel Moussette (1997), André Vachon (1970), Jacques Rousseau (1951), Aristide-Beaugrand-Champagne (1935).\n\nLouis-Georges Harvey est professeur titulaire au Département d’histoire de l’Université Bishop. Il y enseigne notamment l’histoire du Québec et des États-Unis, ainsi que l’histoire des Amériques dans une perspective comparative. Spécialiste de l’histoire politique et de l’histoire culturelle, il a publié de nombreux articles sur la diffusion de l’imprimé en Amérique au XVIIIe et XIXe siècle et sur le discours politique au Québec et aux États-Unis avant 1840.\n\nSon ouvrage Le Printemps de l’Amérique française, Américanité, anticolonialisme et républicanisme dans le discours politique québécois, 1805-1837 (Boréal, 2005) a contesté les interprétations dominantes du mouvement patriote. Il travaille actuellement sur le discours politique des Anglophones du Bas-Canada.`
-            },
-            10: {
-                nom: "Dominique Deslandres",
-                fauteuil: "Fauteuil #10",
-                img: "https://lh3.googleusercontent.com/d/1rpl3xNu6xh85o6h4B_WOVOBXSZG-uIQL?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marie-Thérèse Lefebvre (2002), Michel Lessard (1994), André Sévigny (1988), Sylvio LeBlond (1969), Léon Trépanier (1954), Maréchal Nantel (1940), Montarville Boucher de la Bruère (1935).\n\nLa Société des Dix a accueilli en novembre 2017 Dominique Deslandres en remplacement de Marie-Thérèse Lefebvre, devenue membre émérite.\n\nProfesseure titulaire au Département d’histoire de l’Université de Montréal, elle consacre ses travaux à l’histoire comparée des mentalités socioreligieuses d’Europe et d’Amérique à l’époque moderne. Ses recherches portent aussi sur l’histoire comparée de la construction identitaire aux 16e-18e  siècles en Europe et en Amérique.\n\nParmi plusieurs publications de Dominique Deslandres, signalons son ouvrage Croire et faire croire. Les missions françaises au 17e siècle (Paris, Fayard, 2003) qui démontre les liens profonds unissant la perception de l’altérité et les représentations de l’identité moderne dans le contexte de la première mondialisation que constitue l’impérialisme missionnaire alors même que la France subissait une véritable colonisation interne. Elle rédige en ce moment une biographie de Marie Guyart de l’Incarnation, fondatrice du tout premier établissement d’enseignement féminin en Amérique, tout en poursuivant ses travaux sur les rôles des sexes, de la religion et de la politique dans l’histoire de l’expansion française moderne.`
-            }
-        };
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
 
-        // Données dynamiques des membres émérites et associés
-        const emeritesData = {
-            "Simon Langlois": "Simon Langlois est sociologue et professeur émérite du Département de sociologie de l’Université Laval. Il détient un doctorat de l’université René-Descartes (Sorbonne Paris V) et une maitrise et un baccalauréat en sociologie de l’Université Laval. Il est membre de l’Académie des sciences sociales de la Société royale du Canada qu’il a présidée pendant deux ans. Il a été coordonnateur d’un grand projet international sur les tendances comparées « Comparative Charting of Social Change », dont les ouvrages ont été publiés par McGill-Queen’s University Press.",
-            "Laurier Lacroix": "Laurier Lacroix est professeur émérite de l'Université du Québec à Montréal (UQAM) et critique d'art. Spécialiste de l'histoire de l'art au Québec, ses travaux pionniers sur la peinture, les institutions artistiques et la figure de Marc-Aurèle Fortin font autorité. Il a également dirigé d'importants projets d'exposition et de mise en valeur du patrimoine visuel québécois.",
-            "Bernard Andrès": "Bernard Andrès est professeur émérite au Département d'études littéraires de l'UQAM. Spécialiste de la littérature de la Nouvelle-France et du début du régime britannique, ses recherches portent sur les récits de voyage, la satire, la presse et les imprimés politiques. Il a dirigé de nombreux ouvrages collectifs et anime des projets de recherche et documentaires majeurs sur la littérature québécoise.",
-            "Fernand Harvey": "Fernand Harvey est historien et sociologue, chercheur émérite de l'Institut national de la recherche scientifique (INRS). Ses travaux novateurs sur l'histoire culturelle du Québec, le loisir, le mouvement ouvrier et la pensée sociale de Fernand Dumont ont profondément marqué l'historiographie québécoise contemporaine.",
-            "Gilles Gallichan": "Gilles Gallichan a été bibliothécaire et historien à la Bibliothèque de l'Assemblée nationale du Québec pendant de nombreuses années. Auteur d'ouvrages remarqués sur l'histoire du livre, des bibliothèques et des institutions politiques, il est un spécialiste incontournable de l'histoire culturelle et politique de Québec aux XIXe et XXe siècles.",
-            "Jean Simard": "Jean Simard est professeur émérite du Département des sciences historiques de l'Université Laval. Anthropologue et ethnologue, il a consacré l'essentiel de sa carrière à l'étude de l'art religieux, du patrimoine cultuel et des mentalités populaires au Québec à travers les siècles.",
-            "Marcel Moussette": "Marcel Moussette est professeur émérite du Département des sciences historiques de l'Université Laval et archéologue de renom. Ses recherches approfondies sur la culture matérielle, l'alimentation, l'habitat et les débuts de l'implantation française en Amérique ont grandement renouvelé l'archéologie historique québécoise.",
-            "Marie-Thérèse Lefebvre": "Marie-Thérèse Lefebvre est musicologue et professeure retraitée de la Faculté de musique de l'Université de Montréal. Spécialiste de l'histoire de la musique au Québec au XXe siècle, elle a publié des études de référence sur la vie musicale, les compositeurs modernes et la réception de la création artistique.",
-            "Mireille Barrière": "Mireille Barrière est une spécialiste de l'histoire culturelle et littéraire. Ses contributions approfondies à la connaissance des milieux intellectuels et artistiques du Québec ont enrichi de manière significative les archives et les publications de la Société des Dix.",
-            "Pierre Trépanier": "Pierre Trépanier est historien et professeur retraité du Département d'histoire de l'Université de Montréal. Ses recherches minutieuses sur l'histoire intellectuelle, religieuse et politique du Québec des XIXe et XXe siècles, notamment sur le catholicisme social et le nationalisme, constituent des repères historiographiques essentiels.",
-            "Roger LeMoine": "Roger LeMoine est un éminent spécialiste de la littérature québécoise et canadienne-française, particulièrement reconnu pour ses travaux critiques et philologiques sur l'œuvre d'Émile Nelligan et sur les figures marquantes de la poésie et des lettres du XIXe siècle.",
-            "Yvan Lamonde": "Yvan Lamonde est professeur émérite du Département d'histoire de l'Université McGill. Figure majeure de l'histoire intellectuelle du Québec, il est l'auteur d'œuvres magistrales sur l'histoire des idées, la laïcité, la lecture et la sociabilité intellectuelle de la Nouvelle-France à la Révolution tranquille."
-        };
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Accueil');
+        });
 
         function toggleSubmenu(id) {
             const submenu = document.getElementById(id);
@@ -1678,6 +805,11 @@
             }
         }
 
+        function setPageTitle(pageTitle) {
+            document.getElementById('current-page-title').innerText = pageTitle;
+            logPageVisit(pageTitle);
+        }
+
         function scrollNetflixSlider(direction) {
             const slider = document.getElementById('netflix-slider');
             const scrollAmount = 320;
@@ -1685,107 +817,6 @@
                 left: direction * scrollAmount,
                 behavior: 'smooth'
             });
-        }
-
-        function switchTab(viewId, pageTitle) {
-            document.getElementById('current-page-title').innerText = pageTitle;
-
-            const accueilView = document.getElementById('view-accueil');
-            const genericView = document.getElementById('view-generic');
-            const societe2026View = document.getElementById('view-societe-2026');
-            const membresView = document.getElementById('view-membres');
-            const prixView = document.getElementById('view-prix');
-            const genericTitle = document.getElementById('generic-title');
-            const genericContent = document.getElementById('generic-content');
-
-            // Masquer toutes les vues principales
-            accueilView.classList.add('hidden');
-            genericView.classList.add('hidden');
-            societe2026View.classList.add('hidden');
-            membresView.classList.add('hidden');
-            prixView.classList.add('hidden');
-
-            if (viewId === 'accueil') {
-                accueilView.classList.remove('hidden');
-            } else if (viewId === 'societe-2026') {
-                societe2026View.classList.remove('hidden');
-            } else if (viewId === 'membres') {
-                membresView.classList.remove('hidden');
-            } else if (viewId === 'prix') {
-                prixView.classList.remove('hidden');
-            } else {
-                genericView.classList.remove('hidden');
-                genericTitle.innerText = pageTitle;
-
-                // Injection dynamique de texte par défaut pour les autres onglets
-                genericContent.innerHTML = `
-                    <p class="text-sm leading-relaxed text-gray-700 text-justify">
-                        Fondée en 1935, la Société des Dix était à l’origine une académie d’historiens québécois intéressés par la recherche sur l’Amérique française. La Société a accueilli au fil des ans des spécialistes de diverses disciplines – archivistes, littéraires, musiciens, archéologues, sociologues, etc. – intéressés par l’histoire. Depuis l’Antiquité, les académies ont souvent retenu le nombre de dix membres comme idéal au sein d’un groupe, afin de varier les points de vue et permettre à tous de s’exprimer. Notre société s’inscrit dans cette longue tradition.
-                    </p>
-                    <p class="text-sm leading-relaxed text-gray-700 text-justify">
-                        Les membres de la Société des Dix sont choisis par cooptation. Ils sont élus à vie, mais ils peuvent se retirer librement. Depuis sa création, la Société a accueilli plus de 50 spécialistes qui ont occupé les différents Fauteuils.
-                    </p>
-                    <p class="text-sm leading-relaxed text-gray-700 text-justify">
-                        Les Dix font connaître leurs travaux dans <em>Les Cahiers des Dix</em>, un recueil annuel existant depuis 1936. Les Cahiers sont publiés par les Éditions La Liberté de Québec. La Société des Dix n’est soutenue par aucune subvention et les Amis des Dix apportent une contribution non négligeable à son rayonnement. La Société remet chaque année le Prix des Dix qui honore une personne qui a œuvré, souvent dans l’ombre, à la connaissance historique sur l’Amérique française.
-                    </p>
-                `;
-            }
-
-            document.getElementById('main-content').scrollTop = 0;
-        }
-
-        // Navigation rapide vers un lauréat du Prix des Dix
-        function scrollToPrix(year) {
-            const el = document.getElementById('prix-' + year);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                el.classList.add('ring-2', 'ring-gold-500', 'bg-gold-50/50');
-                setTimeout(() => {
-                    el.classList.remove('ring-2', 'ring-gold-500', 'bg-gold-50/50');
-                }, 2000);
-            }
-        }
-
-        // Filtrage dynamique des lauréats
-        function filterPrixList() {
-            const query = document.getElementById('prix-search').value.toLowerCase();
-            const container = document.getElementById('prix-quick-list');
-            const buttons = container.getElementsByTagName('button');
-            
-            for (let btn of buttons) {
-                const text = btn.innerText.toLowerCase();
-                if (text.includes(query)) {
-                    btn.style.display = "";
-                } else {
-                    btn.style.display = "none";
-                }
-            }
-        }
-
-        function openPrixDetailModal(year, name, imgSrc, text) {
-            document.getElementById('prix-modal-year').innerText = "Année " + year;
-            document.getElementById('prix-modal-name').innerText = name;
-            document.getElementById('prix-modal-img').style.backgroundImage = `url('${imgSrc}')`;
-            document.getElementById('prix-modal-text').innerText = text;
-            document.getElementById('prix-detail-modal').classList.remove('hidden');
-        }
-
-        function closePrixDetailModal() {
-            document.getElementById('prix-detail-modal').classList.add('hidden');
-        }
-
-        function openJoinModal() {
-            document.getElementById('join-modal').classList.remove('hidden');
-        }
-
-        function closeJoinModal() {
-            document.getElementById('join-modal').classList.add('hidden');
-        }
-
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            alert("Merci de votre intérêt envers la Société des Dix. Votre demande a bien été transmise à notre secrétariat.");
-            closeJoinModal();
         }
 
         function openVideoModal(title, videoSrc, synopsis) {
@@ -1804,6 +835,7 @@
             }
             
             modal.classList.remove('hidden');
+            logPageVisit('Vidéo : ' + title);
         }
 
         function closeVideoModal() {
@@ -1814,39 +846,9 @@
             modal.classList.add('hidden');
         }
 
-        function openMembreModal(id) {
-            const membre = membresData[id];
-            if (!membre) return;
-
-            document.getElementById('membre-modal-name').innerText = membre.nom;
-            document.getElementById('membre-modal-badge').innerText = membre.fauteuil;
-            document.getElementById('membre-modal-img').style.backgroundImage = `url('${membre.img}')`;
-            document.getElementById('membre-modal-bio').innerText = membre.bio;
-
-            document.getElementById('membre-modal').classList.remove('hidden');
-        }
-
-        function closeMembreModal() {
-            document.getElementById('membre-modal').classList.add('hidden');
-        }
-
-        function openEmeriteModal(name, imgSrc, badgeText) {
-            document.getElementById('emerite-modal-name').innerText = name;
-            document.getElementById('emerite-modal-badge').innerText = badgeText;
-            document.getElementById('emerite-modal-img').style.backgroundImage = `url('${imgSrc}')`;
-            
-            const bioText = emeritesData[name] || "Biographie en cours de rédaction pour ce membre émérite.";
-            document.getElementById('emerite-modal-bio').innerText = bioText;
-
-            document.getElementById('emerite-modal').classList.remove('hidden');
-        }
-
-        function closeEmeriteModal() {
-            document.getElementById('emerite-modal').classList.add('hidden');
-        }
-
         function openChantalModal() {
             document.getElementById('chantal-modal').classList.remove('hidden');
+            logPageVisit('Article : Nomination de Chantal Savoie');
         }
 
         function closeChantalModal() {
@@ -1855,6 +857,7 @@
 
         function openLangloisModal() {
             document.getElementById('langlois-modal').classList.remove('hidden');
+            logPageVisit('Article : Archives Wendat - Simon Langlois');
         }
 
         function closeLangloisModal() {
@@ -1863,11 +866,36 @@
 
         function openHarveyModal() {
             document.getElementById('harvey-modal').classList.remove('hidden');
+            logPageVisit('Article : Hommage à Fernand Harvey');
         }
 
         function closeHarveyModal() {
             document.getElementById('harvey-modal').classList.add('hidden');
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const maintenant = new Date();
+            const moisPrecedentDate = new Date(maintenant.getFullYear(), maintenant.getMonth() - 1, 1);
+
+            const formateurMois = new Intl.DateTimeFormat('fr-CA', { month: 'long' });
+            const capitaliser = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
+            const moisPrecedent = capitaliser(formateurMois.format(moisPrecedentDate));
+            const moisActuel = capitaliser(formateurMois.format(maintenant));
+            const anneeEnCours = maintenant.getFullYear();
+
+            const cible = document.getElementById('filtre-mois-annee');
+            if (cible) {
+                cible.textContent = `Filtre : ${moisPrecedent} - ${moisActuel} ${anneeEnCours}`;
+            }
+        });
+
+document.addEventListener('DOMContentLoaded', () => {
+    const anneeSpan = document.getElementById('annee-index-cahiers');
+    if (anneeSpan) {
+        anneeSpan.textContent = new Date().getFullYear();
+    }
+});
     </script>
 </body>
 </html>
