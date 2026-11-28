@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#fcfbf9]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Société des Dix - Vidéos & Conférences</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .academic-shadow {
+            box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
+        
+        <div class="flex flex-col">
+            <!-- Branding / Logo -->
+            <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
+                <div class="w-16 h-16 rounded-full bg-burgundy-800 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40">
+                    X
+                </div>
+                <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+                <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
+                <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+            </div>
+
+            <!-- Navigation Principale -->
+            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
+                <a href="https://societedesdix.com/index.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-house w-5 text-center text-gray-500"></i>
+                    <span>Accueil</span>
+                </a>
+
+                <!-- Menu Déroulant: Société des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
+                            <span>Société des Dix</span>
+                        </div>
+                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                    </div>
+                </div>
+
+                <!-- Menu Déroulant: Les Cahiers des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Les Cahiers des Dix</span>
+                        </div>
+                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
+                        <a href="https://societedesdix.com/cahiers-numerises.html?titre=Num%C3%A9ros%20num%C3%A9ris%C3%A9s%20%3A%201936%20%C3%A0%20aujourd%27hui" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                    </div>
+                </div>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Événements</span>
+                </a>
+
+                <!-- Vidéos (Élément actif) -->
+                <button onclick="setPageTitle('Vidéos & Conférences')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-burgundy-800"></i>
+                    <span>Vidéos</span>
+                </button>
+
+                <!-- Nous joindre -->
+                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
+                    <span>Nous joindre</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Bas de la Sidebar -->
+        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
+                <span>Nous rejoindre</span>
+            </a>
+            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        </div>
+    </aside>
+
+    <!-- ZONE DE CONTENU PRINCIPALE -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- BARRE FIXE EN HAUT -->
+        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-4">
+                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
+                    Vidéos & Conférences
+                </span>
+                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
+                    Médiathèque savante des Dix
+                </span>
+            </div>
+
+            <!-- Actions du Header -->
+            <div class="flex items-center gap-3">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                    <span>Soutenir la recherche des Dix</span>
+                </a>
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- ESPACE DE CONTENU DYNAMIQUE -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 fade-in" id="main-content">
+            
+            <!-- 1. LECTEUR PRINCIPAL & SYNOPSIS DÉTAILLÉ -->
+            <section class="bg-white rounded-2xl border border-academic-border academic-shadow overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Zone Vidéo Intégrée avec Vignette d'ouverture -->
+                    <div id="featured-player-container" class="lg:col-span-7 bg-gray-950 relative min-h-[300px] md:min-h-[400px] overflow-hidden">
+                        <iframe id="featured-video-iframe" class="w-full h-full min-h-[300px] md:min-h-[400px]" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+
+                        <!-- Aperçu de la vignette à l'ouverture de la page -->
+                        <div id="featured-poster-overlay" onclick="playFeaturedVideo()" class="absolute inset-0 z-10 cursor-pointer group bg-gray-950 flex items-center justify-center">
+                            <img id="featured-poster-img" src="" alt="" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25 pointer-events-none"></div>
+                            <button type="button" aria-label="Lire la vidéo" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 shrink-0 aspect-square rounded-full bg-burgundy-800/95 text-gold-400 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl border-2 border-gold-400/60">
+                                <i class="fa-solid fa-play text-xl leading-none translate-x-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zone Synopsis & Métadonnées Iconographiques -->
+                    <div class="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between bg-[#fdfcfb] border-t lg:border-t-0 lg:border-l border-academic-border">
+                        <div class="space-y-4">
+                            <!-- En-tête thématique avec icône sujet + badge représentation -->
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span id="featured-category-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-burgundy-800 text-white shadow-sm">
+                                    <i id="featured-category-icon" class="fa-solid fa-landmark text-gold-400"></i>
+                                    <span id="featured-category-text">Présentation</span>
+                                </span>
+                                <span id="featured-context-badge" class="inline-flex items-center gap-1.5 text-xs font-medium text-academic-muted bg-white border border-academic-border px-2.5 py-1 rounded-full">
+                                    <i id="featured-context-icon" class="fa-solid fa-user-tie text-burgundy-800"></i>
+                                    <span id="featured-context-text">Séance inaugurale</span>
+                                </span>
+                            </div>
+
+                            <!-- Titre de la capsule -->
+                            <h2 id="featured-title" class="font-serif text-2xl md:text-3xl font-bold text-burgundy-900 leading-tight">
+                                Christian - Ouverture
+                            </h2>
+
+                            <div class="w-14 h-0.5 bg-gold-500"></div>
+
+                            <!-- Bloc Synopsis -->
+                            <div class="space-y-1.5">
+                                <p class="text-[11px] uppercase tracking-wider font-bold text-gold-600 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-align-left"></i> Synopsis de la capsule
+                                </p>
+                                <p id="featured-synopsis" class="text-sm text-gray-700 leading-relaxed text-justify">
+                                    Introduction et ouverture de la session de recherche et des réflexions de la Société des Dix.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Actions complémentaires du lecteur -->
+                        <div class="mt-6 pt-4 border-t border-academic-border flex items-center justify-between gap-3">
+                            <span id="featured-index-indicator" class="text-xs font-medium text-academic-muted">
+                                Capsule 1 sur 7
+                            </span>
+                            <button onclick="openFullscreenModal()" class="px-4 py-2 bg-burgundy-50 hover:bg-burgundy-800 text-burgundy-800 hover:text-white border border-burgundy-200 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i>
+                                <span>Mode cinéma plein écran</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. BARRE DE NAVIGATION THÉMATIQUE & RECHERCHE ICONOGRAPHIQUE -->
+            <section class="bg-white rounded-2xl border border-academic-border p-4 md:p-5 academic-shadow space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy-800 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-gold-500"></i>
+                            Explorer par thématique ou sujet traité
+                        </h3>
+                        <p class="text-xs text-academic-muted">Sélectionnez un domaine historique ou utilisez la recherche rapide</p>
+                    </div>
+
+                    <!-- Champ de recherche -->
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                        <input type="text" id="video-search" oninput="filterVideos()" placeholder="Rechercher un sujet, un lieu, un nom..." class="w-full pl-9 pr-4 py-2 text-xs bg-[#fcfbf9] border border-academic-border rounded-full focus:outline-none focus:border-burgundy-800 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Filtres avec icônes représentatives -->
+                <div id="category-filters" class="flex flex-wrap gap-2 pt-1">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+            </section>
+
+            <!-- 3. SLIDER VIDÉO INTERACTIF (CARROUSEL HORIZONTAL) -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between border-b border-academic-border pb-3">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
+                            <i class="fa-solid fa-film text-gold-500 text-lg"></i>
+                            Catalogue des Vidéos des Dix
+                        </h3>
+                        <p class="text-xs text-academic-muted">Cliquez sur une vignette pour charger la vidéo et son synopsis dans le lecteur supérieur</p>
+                    </div>
+                    
+                    <!-- Boutons de contrôle du slider -->
+                    <div class="flex items-center gap-2">
+                        <span id="results-count" class="text-xs font-medium text-academic-muted mr-2 hidden sm:inline">7 capsules</span>
+                        <button onclick="scrollVideoSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button onclick="scrollVideoSlider(1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conteneur du Slider -->
+                <div id="video-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
+                    <!-- Cartes vidéo injectées dynamiquement -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- TRÈS GRANDE FENÊTRE MODALE : MODE CINÉMA PLEIN ÉCRAN -->
+    <div id="video-modal" onclick="if(event.target === this) closeVideoModal()" class="fixed inset-0 bg-black/92 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4 md:p-6">
+        <div class="bg-gray-950 border border-gray-800 rounded-2xl w-[97vw] h-[94vh] max-w-[1920px] overflow-hidden shadow-2xl relative flex flex-col lg:flex-row">
+            <!-- Bouton de fermeture en haut à droite -->
+            <button onclick="closeVideoModal()" title="Fermer (Échap)" aria-label="Fermer le mode cinéma" class="absolute top-4 right-4 text-gray-300 hover:text-white hover:bg-burgundy-800 text-xl z-30 bg-black/75 border border-gray-700 w-11 h-11 rounded-full flex items-center justify-center transition-all shadow-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <!-- Zone vidéo ultra-large (75% de la largeur sur grand écran) -->
+            <div class="w-full lg:w-[75%] h-[58%] lg:h-full bg-black flex items-center justify-center relative">
+                <iframe id="modal-video-iframe" class="w-full h-full" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+
+            <!-- Panneau latéral du synopsis (25% de la largeur sur grand écran) -->
+            <div class="w-full lg:w-[25%] h-[42%] lg:h-full p-6 md:p-8 lg:pt-16 flex flex-col justify-between bg-gray-900 border-t lg:border-t-0 lg:border-l border-gray-800 text-gray-100 overflow-y-auto">
+                <div class="space-y-4">
+                    <span id="modal-video-badge" class="inline-flex items-center gap-2 px-3 py-1 bg-burgundy-800 text-gold-400 text-xs font-bold rounded-full uppercase tracking-wider shadow">
+                        Synopsis officiel
+                    </span>
+                    <h3 id="modal-video-title" class="font-serif text-2xl xl:text-3xl font-bold text-white leading-snug">Titre de la vidéo</h3>
+                    <div class="w-14 h-0.5 bg-gold-400 opacity-80"></div>
+                    <p id="modal-video-synopsis" class="text-sm xl:text-base text-gray-300 leading-relaxed text-justify"></p>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-gray-800 flex items-center justify-between gap-3 text-xs text-gray-400">
+                    <span>Société des Dix &copy; 2026</span>
+                    <button onclick="closeVideoModal()" class="px-4 py-2.5 bg-burgundy-800 hover:bg-burgundy-700 text-white rounded-lg transition-colors font-semibold inline-flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-compress"></i>
+                        <span>Quitter le plein écran</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+
+        // Base de données complète des vidéos
+        const videosData = [
+            {
+                id: 1,
+                title: "Christian - Ouverture",
+                modalTitle: "Christian - Présentation",
+                category: "Présentation",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Séance inaugurale",
+                src: "https://drive.google.com/file/d/1DbZarBy6JumAvxs3_-DLe2FQ08Ouy1KL/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1n3Yb-ppS7WydFoVDYlKwuTyGVStaYVEZ",
+                synopsis: "Introduction et ouverture de la session de recherche et des réflexions de la Société des Dix.",
+                subjectIcon: "fa-microphone-lines",
+                representationIcon: "fa-user-tie",
+                representationLabel: "Orateur & Ouverture"
+            },
+            {
+                id: 2,
+                title: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
+                modalTitle: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
+                category: "Patrimoine Local",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Chronique régionale",
+                src: "https://drive.google.com/file/d/1k2dn10elwx5kZlGHEiCZROdvZUOCaYde/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1yYjgtOBqthYC9J0X2RkmMdlKL09K74Bb",
+                synopsis: "Récit historique et humain centré sur l’établissement et l’aventure spirituelle du tout premier curé de Sainte-Pétronille à l’Île d’Orléans.",
+                subjectIcon: "fa-church",
+                representationIcon: "fa-map-location-dot",
+                representationLabel: "Île d'Orléans & Clergé"
+            },
+            {
+                id: 3,
+                title: "Alfred Maugard et la vie théâtrale à Québec en 1871",
+                modalTitle: "Alfred Maugard et la vie théâtrale à Québec en 1871",
+                category: "Entretien",
+                categoryBadgeClass: "bg-gold-600 text-white",
+                subtitle: "Histoire culturelle",
+                src: "https://drive.google.com/file/d/1SK5DUMWsoMeYoSCazvF780InAgV468_J/preview",
+                thumb: "https://lh3.googleusercontent.com/d/14SZ6Q7Urt2X45UhNnghAvo5c6l_cjK8P",
+                synopsis: "Exploration de la vie théâtrale à Québec en 1871 à travers les archives et les contributions d’Alfred Maugard.",
+                subjectIcon: "fa-masks-theater",
+                representationIcon: "fa-scroll",
+                representationLabel: "Scène & Archives 1871"
+            },
+            {
+                id: 4,
+                title: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
+                modalTitle: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
+                category: "Symposium",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Patrimoine religieux",
+                src: "https://drive.google.com/file/d/1ZNwPBHdS4T6GaZ_E9D8hdzxJAaEL57m-/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1Y8-W5CjXLVaYwz23QsO-OhLTsWKaZjyL",
+                synopsis: "Analyse artistique et historique de la saga entourant les tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal.",
+                subjectIcon: "fa-palette",
+                representationIcon: "fa-place-of-worship",
+                representationLabel: "Art sacré & Montréal"
+            },
+            {
+                id: 5,
+                title: "Les lois de 1836 : la dernière communion des Patriotes et des Bureaucrates",
+                modalTitle: "Les lois de 1836 : la dernière communion des Patriotes et des Bureaucrates",
+                category: "Histoire Politique",
+                categoryBadgeClass: "bg-emerald-700 text-white",
+                subtitle: "Conférence historique",
+                src: "https://drive.google.com/file/d/1ZPzYe3naPuUvD4GI0QOVH5e8xhSzdj83/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1TWFnAUokvsSzcm4ArVoehztK6vwNhUbe",
+                synopsis: "Étude politique et historique sur les lois de 1836 et les tensions de l’époque entre Patriotes et Bureaucrates.",
+                subjectIcon: "fa-scale-balanced",
+                representationIcon: "fa-landmark-dome",
+                representationLabel: "Parlement & 1836"
+            },
+            {
+                id: 6,
+                title: "La société de participation : la grande utopie des années 60-70",
+                modalTitle: "La société de participation : la grande utopie des années 60-70",
+                category: "Sociologie",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Séminaire sociologique",
+                src: "https://drive.google.com/file/d/1x_L-t3UI1nwh5Aqx0c1NK5jhpMINub-p/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1QZ3Tu0fdqdaVhxQxT_Q8erBje78kAEC_",
+                synopsis: "Retour critique sur le concept de société de participation, considérée comme la grande utopie des mouvements sociaux des années 1960-1970.",
+                subjectIcon: "fa-people-arrows",
+                representationIcon: "fa-bullhorn",
+                representationLabel: "Mouvements sociaux"
+            },
+            {
+                id: 7,
+                title: "Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain",
+                modalTitle: "Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain",
+                category: "Histoire Maritime",
+                categoryBadgeClass: "bg-gold-600 text-white",
+                subtitle: "Conférence magistrale",
+                src: "https://drive.google.com/file/d/1XgMDL2rcwvvqXD8quZoVqp4TbkRnSv9o/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1kM7tMry0vZgRnu4AT4IWZV0ExUdlgtXm",
+                synopsis: "Épopée cartographique et maritime retraçant les traversées de l’Atlantique de Jacques Cartier jusqu’à Samuel de Champlain.",
+                subjectIcon: "fa-compass",
+                representationIcon: "fa-ship",
+                representationLabel: "Navigation & Cartes"
+            }
+        ];
+
+        let currentVideo = videosData[0];
+        let activeCategory = "Toutes";
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ date: dateStr, heure: heureStr, page: pageName })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function setPageTitle(pageTitle) {
+            document.getElementById('current-page-title').innerText = pageTitle;
+            logPageVisit(pageTitle);
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            const categories = [
+                { name: "Toutes", icon: "fa-layer-group" },
+                { name: "Présentation", icon: "fa-microphone-lines" },
+                { name: "Patrimoine Local", icon: "fa-church" },
+                { name: "Entretien", icon: "fa-masks-theater" },
+                { name: "Symposium", icon: "fa-palette" },
+                { name: "Histoire Politique", icon: "fa-scale-balanced" },
+                { name: "Sociologie", icon: "fa-people-arrows" },
+                { name: "Histoire Maritime", icon: "fa-compass" }
+            ];
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat.name;
+                return `
+                    <button onclick="selectCategory('${cat.name}')" 
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                            isActive 
+                            ? 'bg-burgundy-800 text-white border-burgundy-800 shadow-sm' 
+                            : 'bg-[#fcfbf9] text-gray-700 border-academic-border hover:border-burgundy-800/40 hover:text-burgundy-800'
+                        }">
+                        <i class="fa-solid ${cat.icon} ${isActive ? 'text-gold-400' : 'text-burgundy-800/70'}"></i>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catName) {
+            activeCategory = catName;
+            renderCategoryFilters();
+            filterVideos();
+        }
+
+        function updateFeaturedPoster(video, showPoster) {
+            const posterOverlay = document.getElementById('featured-poster-overlay');
+            const posterImg = document.getElementById('featured-poster-img');
+            if (!posterOverlay || !posterImg || !video) return;
+
+            posterImg.src = video.thumb;
+            posterImg.alt = video.title;
+
+            if (showPoster) {
+                posterOverlay.classList.remove('hidden');
+            } else {
+                posterOverlay.classList.add('hidden');
+            }
+        }
+
+        function playFeaturedVideo() {
+            if (!currentVideo) return;
+            selectFeaturedVideo(currentVideo.id, true);
+        }
+
+        function selectFeaturedVideo(videoId, autoplay = false) {
+            const video = videosData.find(v => v.id === videoId);
+            if (!video) return;
+
+            currentVideo = video;
+
+            const iframe = document.getElementById('featured-video-iframe');
+            updateFeaturedPoster(video, !autoplay);
+
+            if (autoplay) {
+                const src = video.src + (video.src.includes('?') ? '&autoplay=1' : '?autoplay=1');
+                iframe.src = src;
+                logPageVisit('Vidéo : ' + video.modalTitle);
+            } else {
+                iframe.src = '';
+            }
+
+            document.getElementById('featured-title').innerText = video.title;
+            document.getElementById('featured-synopsis').innerText = video.synopsis;
+            document.getElementById('featured-category-text').innerText = video.category;
+            document.getElementById('featured-category-icon').className = `fa-solid ${video.subjectIcon} text-gold-400`;
+            document.getElementById('featured-context-text').innerText = video.representationLabel;
+            document.getElementById('featured-context-icon').className = `fa-solid ${video.representationIcon} text-burgundy-800`;
+            document.getElementById('featured-index-indicator').innerText = `Capsule ${video.id} sur ${videosData.length} — ${video.subtitle}`;
+
+            filterVideos();
+        }
+
+        function filterVideos() {
+            const searchQuery = document.getElementById('video-search').value.toLowerCase().trim();
+            const slider = document.getElementById('video-slider');
+
+            const filtered = videosData.filter(video => {
+                const matchesCat = activeCategory === "Toutes" || video.category === activeCategory;
+                const matchesText = !searchQuery || 
+                    video.title.toLowerCase().includes(searchQuery) || 
+                    video.synopsis.toLowerCase().includes(searchQuery) ||
+                    video.subtitle.toLowerCase().includes(searchQuery) ||
+                    video.representationLabel.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesText;
+            });
+
+            document.getElementById('results-count').innerText = `${filtered.length} capsule${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                slider.innerHTML = `
+                    <div class="w-full py-12 text-center bg-white rounded-xl border border-dashed border-academic-border text-academic-muted">
+                        <i class="fa-solid fa-film text-2xl text-gold-500 mb-2"></i>
+                        <p class="font-serif text-lg">Aucune capsule vidéo ne correspond à votre recherche.</p>
+                        <button onclick="resetFilters()" class="mt-3 px-4 py-1.5 text-xs font-semibold bg-burgundy-800 text-white rounded-full">
+                            Réinitialiser les filtres
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            slider.innerHTML = filtered.map(video => {
+                const isSelected = currentVideo && currentVideo.id === video.id;
+                return `
+                    <article onclick="selectFeaturedVideo(${video.id}, true)" 
+                        class="shrink-0 w-72 md:w-80 bg-white rounded-xl border-2 ${isSelected ? 'border-burgundy-800 ring-2 ring-gold-400/40' : 'border-academic-border'} overflow-hidden academic-shadow group hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-44 bg-gray-900 overflow-hidden">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" style="background-image: url('${video.thumb}');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25"></div>
+                                
+                                <span class="absolute top-3 left-3 ${video.categoryBadgeClass} text-[10px] font-bold px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 shadow">
+                                    <i class="fa-solid ${video.subjectIcon}"></i>
+                                    <span>${video.category}</span>
+                                </span>
+
+                                <div title="${video.representationLabel}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-burgundy-800 flex items-center justify-center shadow-md border border-gold-400/50">
+                                    <i class="fa-solid ${video.representationIcon} text-xs"></i>
+                                </div>
+
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-12 h-12 rounded-full ${isSelected ? 'bg-gold-500 text-burgundy-900' : 'bg-burgundy-800/90 text-gold-400'} flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/50">
+                                        <i class="fa-solid ${isSelected ? 'fa-volume-high' : 'fa-play'} text-sm ${isSelected ? '' : 'pl-0.5'}"></i>
+                                    </div>
+                                </div>
+
+                                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] text-gray-200">
+                                    <span class="font-medium truncate">${video.representationLabel}</span>
+                                    ${isSelected ? '<span class="bg-gold-500 text-burgundy-950 font-bold px-2 py-0.5 rounded">En cours</span>' : ''}
+                                </div>
+                            </div>
+
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] text-gold-600 font-semibold">
+                                    <span>${video.subtitle}</span>
+                                    <span>#${video.id}</span>
+                                </div>
+                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-2 leading-snug">
+                                    ${video.title}
+                                </h4>
+                                <p class="text-[11px] text-academic-muted line-clamp-3 leading-relaxed">
+                                    ${video.synopsis}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-2.5 bg-[#fdfcfb] border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold text-burgundy-800">
+                            <span>${isSelected ? 'Lecture active' : 'Visionner & lire le synopsis'}</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function resetFilters() {
+            activeCategory = "Toutes";
+            document.getElementById('video-search').value = "";
+            renderCategoryFilters();
+            filterVideos();
+        }
+
+        function scrollVideoSlider(direction) {
+            const slider = document.getElementById('video-slider');
+            slider.scrollBy({
+                left: direction * 340,
+                behavior: 'smooth'
+            });
+        }
+
+        // Ouverture du mode cinéma dans une très grande fenêtre modale
+        function openFullscreenModal() {
+            if (!currentVideo) return;
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('modal-video-iframe');
+            
+            document.getElementById('modal-video-title').innerText = currentVideo.modalTitle;
+            document.getElementById('modal-video-synopsis').innerText = currentVideo.synopsis;
+            document.getElementById('modal-video-badge').innerHTML = `<i class="fa-solid ${currentVideo.subjectIcon}"></i> ${currentVideo.category}`;
+
+            // Pause du lecteur principal en arrière-plan et retour de la vignette
+            document.getElementById('featured-video-iframe').src = '';
+            updateFeaturedPoster(currentVideo, true);
+
+            let finalSrc = currentVideo.src;
+            finalSrc += finalSrc.includes('?') ? '&autoplay=1' : '?autoplay=1';
+            iframe.src = finalSrc;
+
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            document.getElementById('modal-video-iframe').src = '';
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Fermeture avec la touche Échap
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('video-modal');
+                if (!modal.classList.contains('hidden')) {
+                    closeVideoModal();
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Vidéos & Conférences');
+            renderCategoryFilters();
+            selectFeaturedVideo(1, false);
+        });
+    </script>
+</body>
+</html>
