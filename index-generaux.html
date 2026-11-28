@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#fcfbf9]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Société des Dix - Index généraux (1936-2025)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Animation douce sur les liens de la carte conceptuelle */
+        .concept-branch {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 28s linear infinite;
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -200; }
+        }
+        .concept-node {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .concept-node:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
+        
+        <!-- Haut de la Sidebar : Logo & En-tête -->
+        <div class="flex flex-col">
+            <!-- Branding / Logo -->
+            <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
+                <div class="w-16 h-16 rounded-full bg-burgundy-800 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40">
+                    X
+                </div>
+                <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+                <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
+                <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+            </div>
+
+            <!-- Navigation Principale -->
+            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
+                <!-- Accueil -->
+                <a href="https://societedesdix.com/index.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid font-normal fa-house w-5 text-center text-gray-500"></i>
+                    <span>Accueil</span>
+                </a>
+
+                <!-- Menu Déroulant: Société des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
+                            <span>Société des Dix</span>
+                        </div>
+                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                    </div>
+                </div>
+
+                <!-- Menu Déroulant: Les Cahiers des Dix (Ouvert et actif sur Index généraux) -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50/60 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-burgundy-800"></i>
+                            <span>Les Cahiers des Dix</span>
+                        </div>
+                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 rotate-180 transition-transform"></i>
+                    </button>
+                    <div id="sub-cahiers" class="pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
+                        <a href="https://societedesdix.com/cahiers-numerises.html?titre=Num%C3%A9ros%20num%C3%A9ris%C3%A9s%20%3A%201936%20%C3%A0%20aujourd%27hui" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded bg-burgundy-50 text-burgundy-800 font-semibold border-l-2 border-burgundy-800">Index généraux</a>
+                    </div>
+                </div>
+
+                <!-- La recherche des Dix -->
+                <a href="https://societedesdix.com/recherche-des-dix.html?titre=La%20recherche%20des%20Dix%20%28Chroniques%29" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
+                    <span>La recherche des Dix</span>
+                </a>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Événements</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+                <!-- Nous joindre -->
+                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
+                    <span>Nous joindre</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
+        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
+                <span>Nous rejoindre</span>
+            </a>
+            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        </div>
+    </aside>
+
+    <!-- ZONE DE CONTENU PRINCIPALE -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
+        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-4">
+                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
+                    Index généraux
+                </span>
+                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
+                    Les Cahiers des Dix (1936–2025)
+                </span>
+            </div>
+
+            <!-- Actions du Header -->
+            <div class="flex items-center gap-3">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                    <span>Soutenir la recherche des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- ESPACE DE CONTENU DYNAMIQUE (ZONE D'AFFICHAGE) -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8" id="main-content">
+            <div class="max-w-6xl mx-auto fade-in space-y-6">
+
+                <!-- En-tête éditorial de la section -->
+                <section class="bg-white border border-academic-border rounded-2xl p-6 md:p-8 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-burgundy-800"></div>
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-gold-600 font-semibold mb-1">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Instruments de recherche bibliographique</span>
+                            </div>
+                            <h2 class="font-serif text-3xl md:text-4xl font-bold text-burgundy-800">
+                                Index généraux
+                            </h2>
+                            <p class="text-sm text-academic-muted mt-2 max-w-3xl leading-relaxed">
+                                Consultation intégrale des répertoires cumulatifs couvrant quatre-vingt-dix années de publication des <em>Cahiers des Dix</em> (1936–2025). Sélectionnez un pôle de la carte conceptuelle ci-dessous pour ouvrir le document PDF correspondant.
+                            </p>
+                        </div>
+
+                        <!-- Cartouche de crédit scientifique -->
+                        <div class="shrink-0 bg-[#fdfcfb] border border-gold-400/50 rounded-xl px-4 py-3 flex items-center gap-3 shadow-xs">
+                            <div class="w-10 h-10 rounded-full bg-burgundy-50 text-burgundy-800 flex items-center justify-center border border-burgundy-200">
+                                <i class="fa-solid fa-feather-pointed text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-academic-muted font-semibold">Recension établie par</p>
+                                <p class="font-serif text-lg font-bold text-burgundy-800 leading-tight">Gilles Gallichan</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARTE CONCEPTUELLE INTERACTIVE -->
+                <section class="bg-white border border-academic-border rounded-2xl p-6 md:p-10 shadow-sm relative overflow-hidden">
+                    <!-- Fond quadrillé subtil type papier d'archives -->
+                    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#6b1d2f 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                    <div class="relative z-10 flex flex-col items-center">
+                        <!-- NŒUD CENTRAL (RACINE DE LA CARTE CONCEPTUELLE) -->
+                        <div class="bg-burgundy-800 text-white rounded-2xl px-7 py-5 shadow-lg border-2 border-gold-400/60 max-w-md text-center relative">
+                            <span class="inline-block text-[10px] uppercase tracking-widest bg-burgundy-900/80 text-gold-400 px-3 py-0.5 rounded-full font-semibold mb-2 border border-gold-400/30">
+                                Corpus cumulatif • 1936–2025
+                            </span>
+                            <h3 class="font-serif text-2xl md:text-3xl font-bold tracking-wide">
+                                Index généraux<br>des Cahiers des Dix
+                            </h3>
+                            <p class="text-xs text-burgundy-100 mt-1.5">
+                                Recension effectuée par <strong class="text-gold-400 font-semibold">Gilles Gallichan</strong>
+                            </p>
+                        </div>
+
+                        <!-- CONNECTEURS SVG (BRANCHES DE LA CARTE CONCEPTUELLE SUR ÉCRAN MOYEN/LARGE) -->
+                        <div class="hidden lg:block w-full max-w-4xl h-20 -my-1 pointer-events-none">
+                            <svg viewBox="0 0 900 80" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                                <!-- Branche gauche -->
+                                <path d="M 450 0 C 450 42, 150 32, 150 80" fill="none" stroke="#c59b27" stroke-width="2" class="concept-branch" />
+                                <circle cx="150" cy="80" r="4.5" fill="#6b1d2f" stroke="#c59b27" stroke-width="2" />
+
+                                <!-- Branche centrale -->
+                                <path d="M 450 0 L 450 80" fill="none" stroke="#c59b27" stroke-width="2" class="concept-branch" />
+                                <circle cx="450" cy="80" r="4.5" fill="#6b1d2f" stroke="#c59b27" stroke-width="2" />
+
+                                <!-- Branche droite -->
+                                <path d="M 450 0 C 450 42, 750 32, 750 80" fill="none" stroke="#c59b27" stroke-width="2" class="concept-branch" />
+                                <circle cx="750" cy="80" r="4.5" fill="#6b1d2f" stroke="#c59b27" stroke-width="2" />
+
+                                <!-- Point d'ancrage central -->
+                                <circle cx="450" cy="0" r="5" fill="#d4af37" />
+                            </svg>
+                        </div>
+
+                        <!-- Connecteur vertical mobile -->
+                        <div class="lg:hidden h-8 w-0.5 bg-gold-500/70 my-1"></div>
+
+                        <!-- LES 3 NŒUDS ENFANTS (DOCUMENTS PDF) -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full max-w-5xl">
+
+                            <!-- NŒUD 1 : Index analytique -->
+                            <button type="button"
+                                onclick="openPdfModal('Index analytique / 1936-2025', 'https://github.com/sociocamera/societedesdix/blob/PDF/index-general-2025.pdf', 'Index thématique, onomastique et analytique de l’ensemble des études publiées dans les Cahiers des Dix.')"
+                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="w-11 h-11 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors flex items-center justify-center text-lg border border-burgundy-100">
+                                            <i class="fa-solid fa-sitemap"></i>
+                                        </span>
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
+                                            1936–2025
+                                        </span>
+                                    </div>
+                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 group-hover:text-burgundy-900 leading-snug">
+                                        Index analytique
+                                    </h4>
+                                    <p class="text-xs text-academic-muted mt-2 leading-relaxed">
+                                        Repérage systématique par sujets, lieux, personnages historiques et notions clés recensés par Gilles Gallichan.
+                                    </p>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-academic-border flex items-center justify-between text-xs font-semibold text-burgundy-800">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-file-pdf text-burgundy-700 text-sm"></i>
+                                        Consulter le PDF
+                                    </span>
+                                    <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- NŒUD 2 : Répertoire des articles par auteurs -->
+                            <button type="button"
+                                onclick="openPdfModal('Répertoire des articles par auteurs / 1936-2025', 'https://github.com/sociocamera/societedesdix/blob/PDF/liste-1936-2025.pdf', 'Bibliographie complète des contributions classées par ordre alphabétique des auteurs (1936–2025).')"
+                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="w-11 h-11 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors flex items-center justify-center text-lg border border-burgundy-100">
+                                            <i class="fa-solid fa-list-ul"></i>
+                                        </span>
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
+                                            1936–2025
+                                        </span>
+                                    </div>
+                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 group-hover:text-burgundy-900 leading-snug">
+                                        Répertoire des articles par auteurs
+                                    </h4>
+                                    <p class="text-xs text-academic-muted mt-2 leading-relaxed">
+                                        Liste détaillée des titres, numéros de cahiers, années de parution et paginations attribués à chaque contributeur.
+                                    </p>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-academic-border flex items-center justify-between text-xs font-semibold text-burgundy-800">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-file-pdf text-burgundy-700 text-sm"></i>
+                                        Consulter le PDF
+                                    </span>
+                                    <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- NŒUD 3 : Nombre d’articles et de notices nécrologiques par auteurs -->
+                            <button type="button"
+                                onclick="openPdfModal('Nombre d’articles et de notices nécrologiques par auteurs / 1936-2025', 'https://github.com/sociocamera/societedesdix/blob/PDF/auteurs-liste-1936-2025.pdf', 'Tableau statistique des contributions et des notices biographiques ou nécrologiques par auteur.')"
+                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="w-11 h-11 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors flex items-center justify-center text-lg border border-burgundy-100">
+                                            <i class="fa-solid fa-chart-column"></i>
+                                        </span>
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
+                                            1936–2025
+                                        </span>
+                                    </div>
+                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 group-hover:text-burgundy-900 leading-snug">
+                                        Nombre d’articles et de notices nécrologiques par auteurs
+                                    </h4>
+                                    <p class="text-xs text-academic-muted mt-2 leading-relaxed">
+                                        Synthèse quantitative des articles publiés et des hommages nécrologiques rédigés au fil des décennies.
+                                    </p>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-academic-border flex items-center justify-between text-xs font-semibold text-burgundy-800">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-file-pdf text-burgundy-700 text-sm"></i>
+                                        Consulter le PDF
+                                    </span>
+                                    <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                        </div>
+
+                        <!-- Note méthodologique en pied de carte -->
+                        <div class="mt-8 text-center text-xs text-academic-muted flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-info text-gold-600"></i>
+                            <span>Cliquez sur l'un des trois nœuds de la carte pour visualiser le fichier PDF directement dans une fenêtre de lecture.</span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- FENÊTRE MODALE DE MOYENNE DIMENSION POUR LECTURE DES PDF -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-pdf-title">
+        <!-- Conteneur modal de moyenne dimension (max-w-4xl, hauteur 82vh) -->
+        <div class="bg-white border border-academic-border rounded-2xl shadow-2xl w-full max-w-4xl h-[82vh] flex flex-col overflow-hidden fade-in">
+            
+            <!-- En-tête de la modale -->
+            <div class="px-6 py-4 bg-[#fdfcfb] border-b border-academic-border flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                        <i class="fa-regular fa-file-pdf"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="modal-pdf-title" class="font-serif text-xl font-bold text-burgundy-800 truncate">
+                            Titre du document
+                        </h3>
+                        <p id="modal-pdf-subtitle" class="text-xs text-academic-muted truncate">
+                            Recension effectuée par Gilles Gallichan
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Actions de la modale -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="modal-pdf-download" href="#" target="_blank" rel="noopener noreferrer"
+                       class="px-3.5 py-1.5 text-xs font-semibold bg-burgundy-50 hover:bg-burgundy-100 text-burgundy-800 border border-burgundy-200 rounded-lg transition-colors inline-flex items-center gap-1.5"
+                       title="Ouvrir ou télécharger le fichier PDF brut">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden sm:inline">Télécharger le PDF</span>
+                    </a>
+                    <button type="button" onclick="closePdfModal()"
+                            class="w-8 h-8 rounded-lg text-gray-500 hover:text-burgundy-800 hover:bg-gray-100 flex items-center justify-center transition-colors"
+                            aria-label="Fermer la fenêtre">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Corps de la modale : Visionneuse PDF -->
+            <div class="flex-1 bg-gray-100 relative">
+                <!-- Indicateur de chargement -->
+                <div id="pdf-loader" class="absolute inset-0 flex flex-col items-center justify-center text-academic-muted bg-[#fcfbf9] z-10">
+                    <i class="fa-solid fa-circle-notch fa-spin text-2xl text-burgundy-800 mb-2"></i>
+                    <span class="text-xs font-medium">Chargement du répertoire PDF en cours…</span>
+                </div>
+
+                <iframe id="modal-pdf-frame"
+                        src=""
+                        class="w-full h-full border-0 relative z-20"
+                        title="Visionneuse PDF"
+                        onload="document.getElementById('pdf-loader').classList.add('hidden')">
+                </iframe>
+            </div>
+
+            <!-- Pied de la modale -->
+            <div class="px-6 py-2.5 bg-[#fdfcfb] border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted shrink-0">
+                <span>Société des Dix • Recension de Gilles Gallichan (1936–2025)</span>
+                <button type="button" onclick="closePdfModal()" class="font-semibold text-burgundy-800 hover:underline">
+                    Fermer l'aperçu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Index généraux');
+        });
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        /**
+         * Convertit une URL GitHub (/blob/...) en URL brute (raw.githubusercontent.com)
+         * afin de permettre l'affichage dans une fenêtre modale sans blocage X-Frame-Options.
+         */
+        function toRawGithubUrl(githubBlobUrl) {
+            return githubBlobUrl
+                .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+                .replace('/blob/', '/');
+        }
+
+        function openPdfModal(title, githubUrl, description) {
+            const modal = document.getElementById('pdf-modal');
+            const titleEl = document.getElementById('modal-pdf-title');
+            const subtitleEl = document.getElementById('modal-pdf-subtitle');
+            const downloadEl = document.getElementById('modal-pdf-download');
+            const iframeEl = document.getElementById('modal-pdf-frame');
+            const loaderEl = document.getElementById('pdf-loader');
+
+            const rawPdfUrl = toRawGithubUrl(githubUrl);
+            // Utilisation de Google Docs Viewer pour un affichage PDF universel et fluide en iframe
+            const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(rawPdfUrl);
+
+            titleEl.textContent = title;
+            subtitleEl.textContent = description || 'Recension effectuée par Gilles Gallichan';
+            downloadEl.href = rawPdfUrl;
+
+            loaderEl.classList.remove('hidden');
+            iframeEl.src = viewerUrl;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            logPageVisit('Index généraux - ' + title);
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            const iframeEl = document.getElementById('modal-pdf-frame');
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            iframeEl.src = '';
+        }
+
+        // Fermeture de la modale au clic sur l'arrière-plan sombre
+        document.getElementById('pdf-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePdfModal();
+            }
+        });
+
+        // Fermeture de la modale avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !document.getElementById('pdf-modal').classList.contains('hidden')) {
+                closePdfModal();
+            }
+        });
+    </script>
+</body>
+</html>
