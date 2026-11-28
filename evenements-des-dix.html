@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#fcfbf9]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Société des Dix - Fondée en 1935</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animation de transition douce pour les vues */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .theme-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .theme-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(107, 29, 47, 0.12);
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
+        
+        <!-- Haut de la Sidebar : Logo & En-tête -->
+        <div class="flex flex-col">
+            <!-- Branding / Logo -->
+            <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
+                <div class="w-16 h-16 rounded-full bg-burgundy-800 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40">
+                    X
+                </div>
+                <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+                <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
+                <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+            </div>
+
+            <!-- Navigation Principale -->
+            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
+                <!-- Accueil -->
+                <button onclick="setPageTitle('Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
+                    <i class="fa-solid font-normal fa-house w-5 text-center text-burgundy-800"></i>
+                    <span>Accueil</span>
+                </button>
+
+                <!-- Menu Déroulant: Société des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
+                            <span>Société des Dix</span>
+                        </div>
+                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                    </div>
+                </div>
+
+                <!-- Menu Déroulant: Les Cahiers des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Les Cahiers des Dix</span>
+                        </div>
+                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
+                        <a href="https://societedesdix.com/cahiers-numerises.html?titre=Num%C3%A9ros%20num%C3%A9ris%C3%A9s%20%3A%201936%20%C3%A0%20aujourd%27hui" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                    </div>
+                </div>
+
+                <!-- La recherche des Dix -->
+                <a href="https://societedesdix.com/recherche-des-dix.html?titre=La%20recherche%20des%20Dix%20%28Chroniques%29" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
+                    <span>La recherche des Dix</span>
+                </a>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Événements</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+                <!-- Nous joindre -->
+                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
+                    <span>Nous joindre</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
+        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
+                <span>Nous rejoindre</span>
+            </a>
+            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        </div>
+    </aside>
+
+    <!-- ZONE DE CONTENU PRINCIPALE -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
+        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-4">
+                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
+                    Accueil
+                </span>
+                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
+                    Société d'histoire et d'érudition
+                </span>
+            </div>
+
+            <!-- Actions du Header -->
+            <div class="flex items-center gap-3">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                    <span>Soutenir la recherche des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- ESPACE DE CONTENU DYNAMIQUE -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8" id="main-content">
+            <div class="max-w-7xl mx-auto space-y-8 fade-in">
+                
+                <!-- En-tête éditorial de la section -->
+                <div class="bg-white border border-academic-border rounded-2xl p-6 md:p-8 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-burgundy-800"></div>
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-600 mb-1.5">
+                                <i class="fa-solid fa-star text-gold-500"></i>
+                                <span>À la une — Actualités & Publications</span>
+                            </div>
+                            <h2 class="font-serif text-3xl md:text-4xl font-bold text-burgundy-800">
+                                Explorer la mémoire et l'histoire
+                            </h2>
+                            <p class="text-sm text-academic-muted mt-2 max-w-3xl leading-relaxed">
+                                Synthèse thématique des actualités de la Société des Dix : <span id="auto-events-summary" class="text-academic-text font-medium">recensement en cours...</span>
+                            </p>
+                        </div>
+                        <div class="shrink-0 flex items-center gap-2 bg-burgundy-50 border border-burgundy-100 px-4 py-2.5 rounded-xl">
+                            <i class="fa-solid fa-landmark text-burgundy-800 text-lg"></i>
+                            <div class="text-xs">
+                                <div class="font-bold text-burgundy-800">4 grands thèmes</div>
+                                <div class="text-academic-muted">Source : societedesdix.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRILLE DES 4 THÈMES EN CASES BIEN DISTINCTES -->
+                <div id="events-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-7">
+
+                    <!-- =========================================================
+                         THÈME 1 : RAYONNEMENT & DIFFUSION (SALON DU LIVRE / SODEP)
+                         Infographie : CONTEXTE (Salon du livre de Montréal & SODEP)
+                    ========================================================== -->
+                    <section class="theme-card bg-white border border-academic-border rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <!-- Bandeau supérieur du thème -->
+                        <div class="px-6 py-4 bg-burgundy-800 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/40 flex items-center justify-center text-gold-400 text-lg">
+                                    <i class="fa-solid fa-book-open-reader"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Thème 01 • Rayonnement & Diffusion</span>
+                                    <h3 class="font-serif text-xl font-bold leading-tight">Les Cahiers des Dix au Salon du livre</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-medium">19–23 nov. 2025</span>
+                        </div>
+
+                        <!-- Infographie : CONTEXTE (Pavillon culturel / Kiosque SODEP) -->
+                        <div class="bg-gradient-to-br from-[#fdf8f6] via-[#fbf4f2] to-[#f7ece9] border-b border-academic-border p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-burgundy-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-map-location-dot text-gold-600"></i>
+                                    Infographie • Contexte événementiel & éditorial
+                                </span>
+                                <span class="text-[11px] text-academic-muted">Partenariat SODEP (fondée en 1978)</span>
+                            </div>
+                            <svg viewBox="0 0 460 135" class="w-full h-32 rounded-xl bg-white/80 border border-burgundy-100 p-2" role="img" aria-label="Infographie du contexte : Kiosque SODEP au Salon du livre de Montréal">
+                                <!-- Arrière-plan architectural du Salon -->
+                                <rect x="10" y="15" width="440" height="105" rx="10" fill="#fcfbf9" stroke="#e8e5e0" stroke-width="1.5"/>
+                                <!-- Arche du Salon du livre -->
+                                <path d="M 35 105 L 35 42 Q 115 20 195 42 L 195 105" fill="#fdf2f4" stroke="#6b1d2f" stroke-width="2"/>
+                                <rect x="55" y="34" width="120" height="18" rx="4" fill="#6b1d2f"/>
+                                <text x="115" y="46" text-anchor="middle" fill="#d4af37" font-size="8.5" font-weight="bold" font-family="Inter, sans-serif">KIOSQUE SODEP</text>
+                                <!-- Présentoir de revues -->
+                                <rect x="52" y="64" width="32" height="36" rx="3" fill="#ffffff" stroke="#8b2035" stroke-width="1.5"/>
+                                <line x1="58" y1="73" x2="78" y2="73" stroke="#d4af37" stroke-width="2"/>
+                                <line x1="58" y1="80" x2="75" y2="80" stroke="#656260" stroke-width="1.2"/>
+                                <rect x="99" y="64" width="32" height="36" rx="3" fill="#6b1d2f"/>
+                                <text x="115" y="85" text-anchor="middle" fill="#ffffff" font-size="9" font-family="Georgia, serif" font-weight="bold">X</text>
+                                <rect x="146" y="64" width="32" height="36" rx="3" fill="#ffffff" stroke="#8b2035" stroke-width="1.5"/>
+                                <line x1="152" y1="73" x2="172" y2="73" stroke="#d4af37" stroke-width="2"/>
+                                <line x1="152" y1="80" x2="169" y2="80" stroke="#656260" stroke-width="1.2"/>
+                                
+                                <!-- Flèche de connexion -->
+                                <path d="M 205 68 L 235 68" stroke="#c59b27" stroke-width="2" stroke-dasharray="3,2"/>
+                                <polygon points="235,64 243,68 235,72" fill="#c59b27"/>
+
+                                <!-- Repères clés du contexte -->
+                                <rect x="250" y="26" width="188" height="24" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                <circle cx="264" cy="38" r="5" fill="#6b1d2f"/>
+                                <text x="275" y="41" fill="#2c2a29" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Salon du livre de Montréal</text>
+
+                                <rect x="250" y="56" width="188" height="24" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                <circle cx="264" cy="68" r="5" fill="#d4af37"/>
+                                <text x="275" y="71" fill="#2c2a29" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Revues culturelles du Québec</text>
+
+                                <rect x="250" y="86" width="188" height="24" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                <circle cx="264" cy="98" r="5" fill="#8b2035"/>
+                                <text x="275" y="101" fill="#2c2a29" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">D. Deslandres &amp; J. Des Rochers</text>
+                            </svg>
+                        </div>
+
+                        <!-- Contenu textuel structuré -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3 text-sm text-academic-text leading-relaxed">
+                                <p>
+                                    Du <strong>19 au 23 novembre 2025</strong>, <em>Les Cahiers des Dix</em> ont été présentés au kiosque de la <strong>SODEP</strong> (Société de développement des périodiques culturels québécois, fondée en 1978) lors du Salon du livre de Montréal.
+                                </p>
+                                <p class="text-academic-muted">
+                                    Deux sociétaires, <strong>Dominique Deslandres</strong> (fauteuil n° 10) et <strong>Jacques Des Rochers</strong> (fauteuil n° 5), y ont représenté la revue, qui figurera désormais parmi les revues culturelles exposées par la SODEP dans les différents salons du livre à travers le Québec.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-2 text-burgundy-800 font-medium">
+                                    <i class="fa-solid fa-layer-group text-gold-600"></i>
+                                    <span>Projet collectif annuel des sociétaires</span>
+                                </div>
+                                <a href="#modal-theme-1" onclick="openEventModal(event, 'Les Cahiers des Dix au Salon du livre', 'Thème 01 • Rayonnement & Diffusion')" class="text-burgundy-800 hover:text-gold-600 font-semibold inline-flex items-center gap-1 cursor-pointer">
+                                    <span>Voir l'article</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =========================================================
+                         THÈME 2 : HOMMAGE & MÉMOIRE (CAHIER 79 - YVAN LAMONDE)
+                         Infographie : OBJET (Le Cahier 79 & la plume d'archives)
+                    ========================================================== -->
+                    <section class="theme-card bg-white border border-academic-border rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <!-- Bandeau supérieur du thème -->
+                        <div class="px-6 py-4 bg-burgundy-800 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/40 flex items-center justify-center text-gold-400 text-lg">
+                                    <i class="fa-solid fa-book-bookmark"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Thème 02 • Hommage & Publication</span>
+                                    <h3 class="font-serif text-xl font-bold leading-tight">Cahier 79 : Hommage à Yvan Lamonde</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-medium">Cahier n° 79</span>
+                        </div>
+
+                        <!-- Infographie : OBJET (Ouvrage patrimonial Cahier 79 & Médaillon) -->
+                        <div class="bg-gradient-to-br from-[#fcf9f2] via-[#faf4e8] to-[#f4ebd9] border-b border-academic-border p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-burgundy-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cube text-gold-600"></i>
+                                    Infographie • Objet éditorial & mémoire académique
+                                </span>
+                                <span class="text-[11px] text-academic-muted">Membre régulier (2000–2015)</span>
+                            </div>
+                            <svg viewBox="0 0 460 135" class="w-full h-32 rounded-xl bg-white/80 border border-amber-200/70 p-2" role="img" aria-label="Infographie de l'objet : Le Cahier des Dix numéro 79">
+                                <!-- Livre / Cahier 79 en 3D stylisé -->
+                                <g transform="translate(38, 16)">
+                                    <!-- Tranche et couverture arrière -->
+                                    <rect x="8" y="6" width="76" height="96" rx="4" fill="#4a121e"/>
+                                    <!-- Pages -->
+                                    <rect x="12" y="8" width="70" height="92" rx="2" fill="#fcfbf9" stroke="#d4af37" stroke-width="1"/>
+                                    <!-- Couverture avant -->
+                                    <rect x="0" y="0" width="76" height="96" rx="4" fill="#6b1d2f" stroke="#d4af37" stroke-width="1.5"/>
+                                    <rect x="7" y="7" width="62" height="82" rx="2" fill="none" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2,2"/>
+                                    <text x="38" y="25" text-anchor="middle" fill="#d4af37" font-size="7" letter-spacing="1" font-family="Inter, sans-serif">LES CAHIERS</text>
+                                    <text x="38" y="35" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold" font-family="Georgia, serif">DES DIX</text>
+                                    <circle cx="38" cy="54" r="13" fill="#4a121e" stroke="#d4af37" stroke-width="1.2"/>
+                                    <text x="38" y="58" text-anchor="middle" fill="#d4af37" font-size="11" font-weight="bold" font-family="Georgia, serif">79</text>
+                                    <text x="38" y="80" text-anchor="middle" fill="#fbe5e9" font-size="6.5" font-family="Inter, sans-serif">ÉDITION ANNUELLE</text>
+                                </g>
+
+                                <!-- Plume d'érudit à côté du livre -->
+                                <g transform="translate(132, 24)">
+                                    <path d="M 10 82 Q 22 45 48 10 Q 32 48 22 82 Z" fill="#d4af37" opacity="0.85"/>
+                                    <line x1="8" y1="86" x2="46" y2="12" stroke="#6b1d2f" stroke-width="1.8" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Cartouches chronologiques -->
+                                <rect x="200" y="22" width="235" height="27" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                <text x="212" y="39" fill="#6b1d2f" font-size="9.5" font-weight="bold" font-family="Inter, sans-serif">2000 – 2015 :</text>
+                                <text x="282" y="39" fill="#2c2a29" font-size="9.5" font-family="Inter, sans-serif">Membre régulier des Dix</text>
+
+                                <rect x="200" y="55" width="235" height="27" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                <text x="212" y="72" fill="#6b1d2f" font-size="9.5" font-weight="bold" font-family="Inter, sans-serif">Après 2015 :</text>
+                                <text x="282" y="72" fill="#2c2a29" font-size="9.5" font-family="Inter, sans-serif">Engagement continu au sein de l'académie</text>
+
+                                <rect x="200" y="88" width="235" height="27" rx="6" fill="#fdf2f4" stroke="#fbe5e9"/>
+                                <text x="212" y="105" fill="#8b2035" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Hommage liminaire : Yvan Lamonde</text>
+                            </svg>
+                        </div>
+
+                        <!-- Contenu textuel structuré -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3 text-sm text-academic-text leading-relaxed">
+                                <p>
+                                    L'ouverture du <strong>Cahier 79</strong> rend un hommage appuyé à l'historien <strong>Yvan Lamonde</strong> : <em>« Une pensée de prime abord pour Yvan Lamonde »</em>.
+                                </p>
+                                <p class="text-academic-muted">
+                                    Membre régulier de la Société des Dix de <strong>2000 à 2015</strong>, il est demeuré profondément actif et engagé au sein de la « petite académie » jusqu'à son décès, marquant durablement l'histoire intellectuelle et culturelle du Québec.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-2 text-burgundy-800 font-medium">
+                                    <i class="fa-solid fa-feather-pointed text-gold-600"></i>
+                                    <span>Mémoire des sociétaires</span>
+                                </div>
+                                <a href="#modal-theme-2" onclick="openEventModal(event, 'Cahier 79 : Hommage à Yvan Lamonde', 'Thème 02 • Hommage & Publication')" class="text-burgundy-800 hover:text-gold-600 font-semibold inline-flex items-center gap-1 cursor-pointer">
+                                    <span>Consulter la note</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =========================================================
+                         THÈME 3 : VIE DE L'ACADÉMIE (NOMINATION AU FAUTEUIL #5)
+                         Infographie : PERSONNE (Jacques Des Rochers & Fauteuil #5)
+                    ========================================================== -->
+                    <section class="theme-card bg-white border border-academic-border rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <!-- Bandeau supérieur du thème -->
+                        <div class="px-6 py-4 bg-burgundy-800 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/40 flex items-center justify-center text-gold-400 text-lg">
+                                    <i class="fa-solid fa-chair"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Thème 03 • Vie de l'Académie</span>
+                                    <h3 class="font-serif text-xl font-bold leading-tight">Jacques Des Rochers au Fauteuil n° 5</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-medium">Fauteuil # 5</span>
+                        </div>
+
+                        <!-- Infographie : PERSONNE (Portrait symbolique & Fauteuil académique) -->
+                        <div class="bg-gradient-to-br from-[#f8f7fc] via-[#f3f1f9] to-[#ece9f5] border-b border-academic-border p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-burgundy-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-tie text-gold-600"></i>
+                                    Infographie • Personnalité élue & Fauteuil académique
+                                </span>
+                                <span class="text-[11px] text-academic-muted">Cooptation • 2025</span>
+                            </div>
+                            <svg viewBox="0 0 460 135" class="w-full h-32 rounded-xl bg-white/85 border border-slate-200 p-2" role="img" aria-label="Infographie de la personne : Jacques Des Rochers nommé au fauteuil numéro 5">
+                                <!-- Médaillon Personne -->
+                                <circle cx="66" cy="67" r="46" fill="#fdf2f4" stroke="#6b1d2f" stroke-width="2"/>
+                                <circle cx="66" cy="67" r="41" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
+                                <!-- Silhouette buste académique -->
+                                <circle cx="66" cy="52" r="14" fill="#6b1d2f"/>
+                                <path d="M 41 94 C 41 76, 91 76, 91 94" fill="#6b1d2f"/>
+                                <!-- Col / Cravate dorée -->
+                                <polygon points="66,70 62,82 66,88 70,82" fill="#d4af37"/>
+                                
+                                <!-- Badge Fauteuil #5 -->
+                                <rect x="128" y="20" width="110" height="94" rx="10" fill="#6b1d2f"/>
+                                <text x="183" y="42" text-anchor="middle" fill="#d4af37" font-size="8.5" font-weight="bold" letter-spacing="1" font-family="Inter, sans-serif">FAUTEUIL</text>
+                                <text x="183" y="75" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="bold" font-family="Georgia, serif">#5</text>
+                                <text x="183" y="96" text-anchor="middle" fill="#fbe5e9" font-size="8" font-family="Inter, sans-serif">Succède à L. Lacroix</text>
+
+                                <!-- Détails biographiques -->
+                                <rect x="252" y="20" width="192" height="42" rx="8" fill="#ffffff" stroke="#e8e5e0"/>
+                                <text x="264" y="37" fill="#6b1d2f" font-size="10" font-weight="bold" font-family="Inter, sans-serif">Jacques Des Rochers</text>
+                                <text x="264" y="51" fill="#656260" font-size="8.5" font-family="Inter, sans-serif">Conservateur principal • MBAM</text>
+
+                                <rect x="252" y="70" width="192" height="44" rx="8" fill="#ffffff" stroke="#e8e5e0"/>
+                                <text x="264" y="87" fill="#2c2a29" font-size="9" font-weight="600" font-family="Inter, sans-serif">Art québécois et canadien</text>
+                                <text x="264" y="101" fill="#656260" font-size="8.5" font-family="Inter, sans-serif">Musée des beaux-arts de Montréal</text>
+                            </svg>
+                        </div>
+
+                        <!-- Contenu textuel structuré -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3 text-sm text-academic-text leading-relaxed">
+                                <p>
+                                    La Société des Dix a annoncé la nomination de <strong>Jacques Des Rochers</strong> au <strong>fauteuil n° 5</strong> (occupé précédemment par Laurier Lacroix).
+                                </p>
+                                <p class="text-academic-muted">
+                                    Conservateur principal de l'art québécois et canadien au <strong>Musée des beaux-arts de Montréal (MBAM)</strong>, il apporte à l'académie son expertise reconnue en histoire de l'art, en muséologie et en recherche iconographique.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-2 text-burgundy-800 font-medium">
+                                    <i class="fa-solid fa-building-columns text-gold-600"></i>
+                                    <span>Histoire de l'art & patrimoine</span>
+                                </div>
+                                <a href="#modal-theme-3" onclick="openEventModal(event, 'Jacques Des Rochers au Fauteuil n° 5', 'Thème 03 • Vie de l\'Académie')" class="text-burgundy-800 hover:text-gold-600 font-semibold inline-flex items-center gap-1 cursor-pointer">
+                                    <span>Fiche du fauteuil #5</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =========================================================
+                         THÈME 4 : DISTINCTION & TRANSMISSION (LE PRIX DES DIX)
+                         Infographie : OBJET & CONTEXTE (Médaille du Prix des Dix & Vocation éducative)
+                    ========================================================== -->
+                    <section class="theme-card bg-white border border-academic-border rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <!-- Bandeau supérieur du thème -->
+                        <div class="px-6 py-4 bg-burgundy-800 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/40 flex items-center justify-center text-gold-400 text-lg">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Thème 04 • Distinction & Transmission</span>
+                                    <h3 class="font-serif text-xl font-bold leading-tight">Le Prix des Dix & Vocation éducative</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-medium">Relancé en 2001</span>
+                        </div>
+
+                        <!-- Infographie : OBJET (La Médaille des Dix & Ruban d'honneur) -->
+                        <div class="bg-gradient-to-br from-[#fdfbf4] via-[#fbf6e4] to-[#f6edd1] border-b border-academic-border p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-burgundy-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-medal text-gold-600"></i>
+                                    Infographie • Objet honorifique & impact social
+                                </span>
+                                <span class="text-[11px] text-academic-muted">Vocation éducative et sociale</span>
+                            </div>
+                            <svg viewBox="0 0 460 135" class="w-full h-32 rounded-xl bg-white/85 border border-amber-200/80 p-2" role="img" aria-label="Infographie de l'objet : La médaille du Prix des Dix">
+                                <!-- Ruban et Médaille des Dix -->
+                                <g transform="translate(36, 12)">
+                                    <!-- Ruban bourgogne -->
+                                    <polygon points="22,0 42,0 52,42 32,42" fill="#6b1d2f"/>
+                                    <polygon points="62,0 42,0 32,42 52,42" fill="#8b2035"/>
+                                    <!-- Anneau -->
+                                    <circle cx="42" cy="45" r="5" fill="none" stroke="#c59b27" stroke-width="2.5"/>
+                                    <!-- Médaille d'or -->
+                                    <circle cx="42" cy="76" r="28" fill="#d4af37" stroke="#aa820a" stroke-width="2"/>
+                                    <circle cx="42" cy="76" r="22" fill="#6b1d2f" stroke="#fcfbf9" stroke-width="1"/>
+                                    <text x="42" y="73" text-anchor="middle" fill="#d4af37" font-size="6.5" font-weight="bold" font-family="Inter, sans-serif">PRIX DES</text>
+                                    <text x="42" y="86" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold" font-family="Georgia, serif">DIX</text>
+                                </g>
+
+                                <!-- Piliers de la distinction -->
+                                <g transform="translate(135, 18)">
+                                    <rect x="0" y="0" width="305" height="28" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                    <circle cx="16" cy="14" r="6" fill="#d4af37"/>
+                                    <text x="29" y="17" fill="#2c2a29" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Saluer les initiatives originales (« se jeter à l'eau »)</text>
+
+                                    <rect x="0" y="35" width="305" height="28" rx="6" fill="#ffffff" stroke="#e8e5e0"/>
+                                    <circle cx="16" cy="49" r="6" fill="#6b1d2f"/>
+                                    <text x="29" y="52" fill="#2c2a29" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Valoriser la vocation éducative et sociale de l'histoire</text>
+
+                                    <rect x="0" y="70" width="305" height="28" rx="6" fill="#fdf2f4" stroke="#fbe5e9"/>
+                                    <circle cx="16" cy="84" r="6" fill="#8b2035"/>
+                                    <text x="29" y="87" fill="#6b1d2f" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Recherche et diffusion : Québec &amp; Amérique française</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Contenu textuel structuré -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3 text-sm text-academic-text leading-relaxed">
+                                <p>
+                                    Dans la section suivant les actualités à la une, la Société des Dix met en lumière la portée du <strong>Prix des Dix</strong> et les projets historiques à forte <strong>vocation éducative et sociale</strong>.
+                                </p>
+                                <p class="text-academic-muted">
+                                    Cette distinction entend <em>« saluer et faire connaître celles et ceux qui se lancent dans des projets originaux un peu comme on se jette à l'eau »</em> pour faire rayonner l'histoire du Québec et de l'Amérique française.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-2 text-burgundy-800 font-medium">
+                                    <i class="fa-solid fa-graduation-cap text-gold-600"></i>
+                                    <span>Transmission & médiation culturelle</span>
+                                </div>
+                                <a href="#modal-theme-4" onclick="openEventModal(event, 'Le Prix des Dix & Vocation éducative', 'Thème 04 • Distinction & Transmission')" class="text-burgundy-800 hover:text-gold-600 font-semibold inline-flex items-center gap-1 cursor-pointer">
+                                    <span>Découvrir le Prix des Dix</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Bandeau synthèse inférieur : L'esprit des Cahiers des Dix -->
+                <div class="bg-white border border-academic-border rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-burgundy-50 border border-burgundy-200 flex items-center justify-center text-burgundy-800 shrink-0">
+                            <i class="fa-solid fa-scroll text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-burgundy-800">Un projet collectif depuis 1935</h4>
+                            <p class="text-xs text-academic-muted leading-relaxed">
+                                « Les Cahiers des Dix sont bien plus qu'une publication annuelle. C'est le projet commun des membres de la Société des Dix. »
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="https://societedesdix.com/cahiers.html/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-semibold bg-burgundy-50 hover:bg-burgundy-100 text-burgundy-800 border border-burgundy-200 rounded-lg transition-colors">
+                            Explorer les Cahiers
+                        </a>
+                        <a href="https://societedesdix.com/videos.html/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-play text-gold-400"></i>
+                            <span>Vidéos & Capsules</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- FENÊTRE MODALE DYNAMIQUE POUR LES ÉVÉNEMENTS -->
+    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-event-title" onclick="handleModalBackdropClick(event)">
+        <div class="bg-white border border-academic-border rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden fade-in">
+            <!-- En-tête de la modale -->
+            <div class="px-6 py-4 bg-burgundy-800 text-white flex items-center justify-between">
+                <div>
+                    <span id="modal-event-badge" class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Actualité des Dix</span>
+                    <h3 id="modal-event-title" class="font-serif text-xl font-bold leading-snug mt-0.5">Titre de l'événement</h3>
+                </div>
+                <button onclick="closeEventModal()" aria-label="Fermer la fenêtre" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Corps de la modale -->
+            <div class="p-8 text-center space-y-3 bg-[#fcfbf9]">
+                <div class="w-12 h-12 mx-auto rounded-full bg-burgundy-50 border border-burgundy-200 flex items-center justify-center text-burgundy-800">
+                    <i class="fa-solid fa-hourglass-half text-gold-600 text-lg"></i>
+                </div>
+                <p class="font-serif text-2xl font-semibold text-burgundy-800">Contenu disponible sous peu</p>
+                <p class="text-xs text-academic-muted">La fiche détaillée de cet événement est en cours de préparation éditoriale.</p>
+            </div>
+            <!-- Pied de la modale -->
+            <div class="px-6 py-3.5 bg-white border-t border-academic-border flex justify-end">
+                <button onclick="closeEventModal()" class="px-4 py-2 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        // Recensement automatisé des 4 premiers événements affichés dans la grille
+        function recenserPremiersEvenements() {
+            const summaryContainer = document.getElementById('auto-events-summary');
+            if (!summaryContainer) return;
+
+            const cards = Array.from(document.querySelectorAll('#events-grid .theme-card')).slice(0, 4);
+            const titres = cards
+                .map(card => card.querySelector('h3')?.textContent.trim())
+                .filter(Boolean);
+
+            if (titres.length === 0) {
+                summaryContainer.textContent = "aucun événement répertorié pour le moment.";
+                return;
+            }
+
+            if (titres.length === 1) {
+                summaryContainer.textContent = `${titres[0]}.`;
+            } else {
+                const derniers = titres.pop();
+                summaryContainer.textContent = `${titres.join(', ')} et ${derniers}.`;
+            }
+        }
+
+        // Gestion de la fenêtre modale par événement
+        function openEventModal(event, title, badge) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById('event-modal');
+            document.getElementById('modal-event-title').textContent = title;
+            document.getElementById('modal-event-badge').textContent = badge || 'Actualité des Dix';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById('event-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === 'event-modal') {
+                closeEventModal();
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeEventModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Accueil');
+            recenserPremiersEvenements();
+        });
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function setPageTitle(pageTitle) {
+            document.getElementById('current-page-title').innerText = pageTitle;
+            logPageVisit(pageTitle);
+        }
+    </script>
+</body>
+</html>
