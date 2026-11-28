@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#fcfbf9]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Société des Dix - Numéros numérisés (1936 à aujourd'hui)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            200: '#f5ccd4',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            50: '#fbf8ee',
+                            100: '#f5edd3',
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animation de transition douce pour les vues */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animations infographiques subtiles */
+        @keyframes pulseFlow {
+            0%, 100% { stroke-dashoffset: 24; }
+            50% { stroke-dashoffset: 0; }
+        }
+        .concept-flow-line {
+            stroke-dasharray: 6 6;
+            animation: pulseFlow 3s linear infinite;
+        }
+        .concept-node {
+            transition: transform 0.25s ease, filter 0.25s ease;
+            cursor: pointer;
+        }
+        .concept-node:hover {
+            filter: drop-shadow(0 6px 12px rgba(107, 29, 47, 0.16));
+        }
+
+        /* Barre de défilement élégante */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcfbf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dcd6ce;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b1d2f;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
+        
+        <!-- Haut de la Sidebar : Logo & En-tête -->
+        <div class="flex flex-col">
+            <!-- Branding / Logo -->
+            <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
+                <div class="w-16 h-16 rounded-full bg-burgundy-800 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40">
+                    X
+                </div>
+                <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+                <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
+                <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+            </div>
+
+            <!-- Navigation Principale -->
+            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
+                <!-- Accueil -->
+                <button onclick="setPageTitle('Accueil')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid font-normal fa-house w-5 text-center text-gray-500"></i>
+                    <span>Accueil</span>
+                </button>
+
+                <!-- Menu Déroulant: Société des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
+                            <span>Société des Dix</span>
+                        </div>
+                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                    </div>
+                </div>
+
+                <!-- Menu Déroulant: Les Cahiers des Dix (Actif) -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50/70 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-burgundy-800"></i>
+                            <span>Les Cahiers des Dix</span>
+                        </div>
+                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 rotate-180 transition-transform"></i>
+                    </button>
+                    <div id="sub-cahiers" class="pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
+                        <a href="#catalogue-numeros" onclick="setPageTitle('Numéros numérisés : 1936 à aujourd\'hui')" class="block w-full text-left py-2 px-2.5 rounded bg-burgundy-50 text-burgundy-800 font-semibold border-l-2 border-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                    </div>
+                </div>
+
+                <!-- La recherche des Dix -->
+                <a href="https://societedesdix.com/recherche-des-dix.html?titre=La%20recherche%20des%20Dix%20%28Chroniques%29" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
+                    <span>La recherche des Dix</span>
+                </a>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Événements</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+                <!-- Nous joindre -->
+                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
+                    <span>Nous joindre</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
+        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
+                <span>Nous rejoindre</span>
+            </a>
+            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        </div>
+    </aside>
+
+    <!-- ZONE DE CONTENU PRINCIPALE -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
+        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-4">
+                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
+                    Numéros numérisés (1936 à aujourd'hui)
+                </span>
+                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
+                    Les Cahiers des Dix
+                </span>
+            </div>
+
+            <!-- Actions du Header -->
+            <div class="flex items-center gap-3">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                    <span>Soutenir la recherche des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- ESPACE DE CONTENU DYNAMIQUE -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8" id="main-content">
+
+            <!-- 1. BANNIÈRE D'INTRODUCTION & REMERCIEMENTS OFFICIELS -->
+            <section class="fade-in bg-white border border-academic-border rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-burgundy-900 via-burgundy-800 to-burgundy-900 px-8 py-7 text-white relative overflow-hidden">
+                    <!-- Motif décoratif discret en arrière-plan -->
+                    <div class="absolute right-6 top-1/2 -translate-y-1/2 font-serif text-[140px] font-bold text-gold-400/10 select-none pointer-events-none">
+                        X
+                    </div>
+                    <div class="relative z-10 max-w-4xl">
+                        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2">
+                            <i class="fa-solid fa-landmark"></i>
+                            <span>Patrimoine historiographique numérisé</span>
+                        </div>
+                        <p class="text-burgundy-100 text-sm md:text-base mt-2 font-light">
+                            Accès libre et intégral à plus de huit décennies de travaux érudits consacrés à l'histoire du Québec et de l'Amérique française.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Encadré des remerciements & lien Érudit -->
+                <div class="p-6 md:p-8 bg-[#fdfcfb] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-gold-50 border border-gold-400/40 text-gold-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-award text-lg"></i>
+                            </div>
+                            <div class="text-sm md:text-[15px] leading-relaxed text-academic-text">
+                                <p>
+                                    Les membres de la <strong>Société des Dix</strong> tiennent à remercier le président de l'Assemblée nationale du Québec, <strong>M. François Paradis</strong>. Celui-ci, par l'entremise du <em>Programme de rayonnement de l'Assemblée nationale et de la démocratie représentative</em>, a eu la générosité de contribuer largement au financement de la numérisation et de la mise en ligne sur <strong>Érudit</strong> des <span class="font-semibold text-burgundy-800">N° 1 à 34</span> des <em>Cahiers des Dix</em>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col justify-end gap-3 border-t lg:border-t-0 lg:border-l border-academic-border pt-4 lg:pt-0 lg:pl-6">
+                        <a href="https://www.erudit.org/fr/revues/cdd/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-xl font-medium text-sm shadow-sm hover:shadow transition-all flex items-center justify-between group">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-book-open-reader text-gold-400"></i>
+                                <span>Consulter sur Érudit (erudit.org)</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gold-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </a>
+                        <span class="text-[11px] text-academic-muted text-center">
+                            Collection complète accessible gratuitement en ligne
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+<!-- 3. INDICATEURS CLÉS DE LA COLLECTION -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="#catalogue-numeros" class="group bg-white border border-academic-border hover:border-burgundy-800 rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-white transition-colors flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-academic-muted font-medium uppercase tracking-wider">Période couverte</div>
+                        <div class="font-serif text-2xl font-bold text-burgundy-800">1936 – 2019+</div>
+                        <div class="text-[11px] text-academic-muted">Depuis le premier cahier</div>
+                    </div>
+                </a>
+
+<a href="#catalogue-numeros" onclick="applyFilter('anq')" class="group bg-white border border-academic-border hover:border-gold-500 rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gold-50 text-gold-600 group-hover:bg-gold-500 group-hover:text-white transition-colors flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-academic-muted font-medium uppercase tracking-wider">Fonds Assemblée nat.</div>
+                        <div class="font-serif text-2xl font-bold text-academic-text">N<sup>os</sup> 1 à 34</div>
+                        <div class="text-[11px] text-academic-muted">Années 1936 à 1969</div>
+                    </div>
+                </a>
+
+                <a href="#catalogue-numeros" class="group bg-white border border-academic-border hover:border-burgundy-800 rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-white transition-colors flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-academic-muted font-medium uppercase tracking-wider">Index répertoire</div>
+                        <div class="font-serif text-2xl font-bold text-academic-text">72 volumes</div>
+                        <div class="text-[11px] text-academic-muted">Répertoriés (N<sup>o</sup> 1 au N<sup>o</sup> 73)</div>
+                    </div>
+                </a>
+
+                <a href="https://www.erudit.org/fr/revues/cdd/#back-issues" target="_blank" rel="noopener noreferrer" class="group bg-white border border-academic-border hover:border-emerald-700 rounded-xl p-5 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white transition-colors flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-academic-muted font-medium uppercase tracking-wider">Diffusion numérique</div>
+                        <div class="font-serif text-2xl font-bold text-emerald-800">100 % Érudit</div>
+                        <div class="text-[11px] text-academic-muted">Consultation libre en ligne</div>
+                    </div>
+                </a>
+            </section>
+
+            <!-- 2. CARTE CONCEPTUELLE INFOGRAPHIQUE (PERSONNES, OBJETS & CONTEXTES) -->
+            <section class="fade-in bg-white border border-academic-border rounded-2xl shadow-sm p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-academic-border pb-4">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gold-600 font-semibold">Cartographie visuelle du savoir de la Société des Dix</span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 mt-0.5">
+                            De l'érudition fondatrice au rayonnement numérique
+                        </h2>
+                        <p class="text-xs md:text-sm text-academic-muted mt-1">
+                            Cliquez sur un pôle infographique (personnes, objets patrimoniaux ou contextes institutionnels) pour explorer son rôle dans la transmission des <em>Cahiers des Dix</em>.
+                        </p>
+                    </div>
+                    <!-- Légende infographique -->
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-burgundy-50 text-burgundy-800 border border-burgundy-200 font-medium">
+                            <i class="fa-solid fa-user-tie"></i> Personnes & Acteurs
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-400/40 font-medium">
+                            <i class="fa-solid fa-book"></i> Objets & Archives
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-medium">
+                            <i class="fa-solid fa-globe"></i> Contextes & Diffusion
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Canevas SVG Infographique Haute Définition -->
+                <div class="w-full overflow-x-auto bg-[#fcfbf9] border border-academic-border rounded-xl p-3 md:p-5">
+                    <svg viewBox="0 0 1120 510" class="w-full min-w-[780px] h-auto select-none" role="img" aria-label="Carte conceptuelle infographique des Cahiers des Dix">
+                        <defs>
+                            <!-- Dégradés -->
+                            <linearGradient id="gradBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b2035"/>
+                                <stop offset="100%" stop-color="#4a121e"/>
+                            </linearGradient>
+                            <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e5c453"/>
+                                <stop offset="100%" stop-color="#aa820a"/>
+                            </linearGradient>
+                            <linearGradient id="gradSlate" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#1e293b"/>
+                            </linearGradient>
+                            <!-- Flèches -->
+                            <marker id="arrowBurgundy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b2035"/>
+                            </marker>
+                            <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c59b27"/>
+                            </marker>
+                            <!-- Motif grille subtile -->
+                            <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1" fill="#e2ddd5"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Arrière-plan quadrillé -->
+                        <rect width="1120" height="510" rx="12" fill="url(#dotGrid)" opacity="0.65"/>
+
+                        <!-- Zones contextuelles en arrière-plan (Colonnes sémantiques) -->
+                        <rect x="24" y="20" width="320" height="470" rx="14" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.5"/>
+                        <text x="184" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#8b2035" letter-spacing="1.5">I. ACTEURS & MÉCÉNAT</text>
+
+                        <rect x="376" y="20" width="368" height="470" rx="14" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.5"/>
+                        <text x="560" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#aa820a" letter-spacing="1.5">II. OBJETS PATRIMONIAUX</text>
+
+                        <rect x="776" y="20" width="320" height="470" rx="14" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.5"/>
+                        <text x="936" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#334155" letter-spacing="1.5">III. CONTEXTES & DIFFUSION</text>
+
+                        <!-- LIENS CONCEPTUELS (Courbes et flux animés) -->
+                        <!-- De Société des Dix vers Volumes Imprimés -->
+                        <path d="M 315 155 C 355 155, 365 215, 415 215" fill="none" stroke="#8b2035" stroke-width="2.2" marker-end="url(#arrowBurgundy)"/>
+                        <rect x="326" y="132" width="76" height="18" rx="9" fill="#fdf2f4" stroke="#f5ccd4"/>
+                        <text x="364" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#6b1d2f">Rédaction</text>
+
+                        <!-- De M. François Paradis vers Nos 1 à 34 -->
+                        <path d="M 315 360 C 355 360, 365 350, 415 350" fill="none" stroke="#c59b27" stroke-width="2.2" class="concept-flow-line" marker-end="url(#arrowGold)"/>
+                        <rect x="322" y="370" width="84" height="18" rx="9" fill="#fbf8ee" stroke="#e5c453"/>
+                        <text x="364" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#aa820a">Financé (1–34)</text>
+
+                        <!-- De Volumes vers Plateforme Érudit -->
+                        <path d="M 705 220 C 750 220, 760 165, 805 165" fill="none" stroke="#8b2035" stroke-width="2.2" class="concept-flow-line" marker-end="url(#arrowBurgundy)"/>
+                        <rect x="716" y="142" width="80" height="18" rx="9" fill="#fdf2f4" stroke="#f5ccd4"/>
+                        <text x="756" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#6b1d2f">Numérisation</text>
+
+                        <!-- De Nos 1-34 vers Public & Recherche -->
+                        <path d="M 705 345 C 750 345, 760 360, 805 360" fill="none" stroke="#c59b27" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+                        <rect x="714" y="368" width="84" height="18" rx="9" fill="#fbf8ee" stroke="#e5c453"/>
+                        <text x="756" y="380" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#aa820a">Libre accès</text>
+
+                        <!-- ========================================================= -->
+                        <!-- NŒUD 1 : PERSONNES - LES MEMBRES DE LA SOCIÉTÉ DES DIX    -->
+                        <!-- ========================================================= -->
+                        <g class="concept-node" onclick="selectConceptNode('membres')">
+                            <rect x="44" y="72" width="280" height="168" rx="12" fill="#fdf2f4" stroke="#8b2035" stroke-width="1.8"/>
+                            <!-- Pictogramme infographique : 3 figures d'historiens/érudits + plume -->
+                            <g transform="translate(62, 88)">
+                                <circle cx="38" cy="36" r="32" fill="url(#gradBurgundy)"/>
+                                <!-- Silhouette érudit central -->
+                                <circle cx="38" cy="26" r="7.5" fill="#fdf2f4"/>
+                                <path d="M 24 50 C 24 39, 52 39, 52 50 Z" fill="#fdf2f4"/>
+                                <!-- Silhouettes latérales -->
+                                <circle cx="22" cy="31" r="5" fill="#d4af37"/>
+                                <path d="M 13 49 C 13 41, 31 41, 31 49 Z" fill="#d4af37" opacity="0.85"/>
+                                <circle cx="54" cy="31" r="5" fill="#d4af37"/>
+                                <path d="M 45 49 C 45 41, 63 41, 63 49 Z" fill="#d4af37" opacity="0.85"/>
+                                <!-- Badge X -->
+                                <circle cx="62" cy="12" r="11" fill="#d4af37" stroke="#ffffff" stroke-width="2"/>
+                                <text x="62" y="16" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" font-weight="700" fill="#4a121e">X</text>
+                            </g>
+                            <text x="148" y="108" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700" fill="#4a121e">Les Membres des Dix</text>
+                            <text x="148" y="125" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8b2035">Fondée en 1935 • 10 fauteuils</text>
+                            <line x1="62" y1="168" x2="306" y2="168" stroke="#f5ccd4" stroke-width="1"/>
+                            <text x="62" y="187" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Historiens, archivistes et chercheurs</text>
+                            <text x="62" y="204" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Mémoire du Québec &amp; Amérique française</text>
+                            <text x="62" y="224" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#8b2035">Cliquer pour détails →</text>
+                        </g>
+
+                        <!-- ========================================================= -->
+                        <!-- NŒUD 2 : PERSONNE & INSTITUTION - M. FRANÇOIS PARADIS     -->
+                        <!-- ========================================================= -->
+                        <g class="concept-node" onclick="selectConceptNode('paradis')">
+                            <rect x="44" y="268" width="280" height="196" rx="12" fill="#fbf8ee" stroke="#c59b27" stroke-width="1.8"/>
+                            <!-- Pictogramme infographique : Parlement / Assemblée nationale + figure officielle -->
+                            <g transform="translate(62, 284)">
+                                <circle cx="38" cy="36" r="32" fill="url(#gradGold)"/>
+                                <!-- Fronton institutionnel (Assemblée nationale) -->
+                                <polygon points="38,14 16,27 60,27" fill="#ffffff"/>
+                                <rect x="20" y="27" width="36" height="4" fill="#ffffff"/>
+                                <rect x="22" y="31" width="4" height="16" fill="#ffffff"/>
+                                <rect x="31" y="31" width="4" height="16" fill="#ffffff"/>
+                                <rect x="41" y="31" width="4" height="16" fill="#ffffff"/>
+                                <rect x="50" y="31" width="4" height="16" fill="#ffffff"/>
+                                <rect x="17" y="47" width="42" height="4" fill="#ffffff"/>
+                                <!-- Médaillon personne -->
+                                <circle cx="62" cy="56" r="12" fill="#6b1d2f" stroke="#ffffff" stroke-width="2"/>
+                                <circle cx="62" cy="52" r="3.5" fill="#d4af37"/>
+                                <path d="M 55 62 C 55 57, 69 57, 69 62 Z" fill="#d4af37"/>
+                            </g>
+                            <text x="148" y="303" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700" fill="#4a121e">M. François Paradis</text>
+                            <text x="148" y="319" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#aa820a">Président de l'Assemblée nationale</text>
+                            <line x1="62" y1="364" x2="306" y2="364" stroke="#e5c453" stroke-width="1"/>
+                            <text x="62" y="382" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">• Programme de rayonnement de</text>
+                            <text x="68" y="397" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">l'Assemblée nationale et de la</text>
+                            <text x="68" y="412" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">démocratie représentative</text>
+                            <text x="62" y="432" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6b1d2f">• Financement des nos 1 à 34 (1936–1969)</text>
+                            <text x="62" y="451" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#aa820a">Cliquer pour détails →</text>
+                        </g>
+
+                        <!-- ========================================================= -->
+                        <!-- NŒUD CENTRAL : OBJETS - LES CAHIERS DES DIX (1936-AUJ.)   -->
+                        <!-- ========================================================= -->
+                        <g class="concept-node" onclick="selectConceptNode('cahiers')">
+                            <rect x="404" y="72" width="312" height="392" rx="16" fill="#ffffff" stroke="#6b1d2f" stroke-width="2.4"/>
+                            <!-- En-tête bourgogne de la carte centrale -->
+                            <path d="M 404 88 Q 404 72 420 72 L 700 72 Q 716 72 716 88 L 716 130 L 404 130 Z" fill="url(#gradBurgundy)"/>
+                            <text x="560" y="99" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" fill="#ffffff">Les Cahiers des Dix</text>
+                            <text x="560" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#f5edd3">Collection annuelle • 1936 à aujourd'hui</text>
+
+                            <!-- Illustration infographique d'objets : Livres reliés, manuscrit & scanner numérique -->
+                            <g transform="translate(450, 146)">
+                                <!-- Livre 1 (1936) -->
+                                <rect x="10" y="22" width="34" height="84" rx="3" fill="#6b1d2f"/>
+                                <rect x="14" y="30" width="26" height="3" fill="#d4af37"/>
+                                <rect x="14" y="94" width="26" height="3" fill="#d4af37"/>
+                                <text x="27" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#ffffff" transform="rotate(-90 27 65)">N° 1 • 1936</text>
+
+                                <!-- Livre 2 (1969 - N° 34) -->
+                                <rect x="48" y="14" width="36" height="92" rx="3" fill="#8b2035"/>
+                                <rect x="52" y="22" width="28" height="3" fill="#d4af37"/>
+                                <rect x="52" y="94" width="28" height="3" fill="#d4af37"/>
+                                <text x="66" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#ffffff" transform="rotate(-90 66 62)">N° 34 • 1969</text>
+
+                                <!-- Livre 3 incliné (Contemporain) -->
+                                <g transform="rotate(-8 106 60)">
+                                    <rect x="90" y="18" width="34" height="88" rx="3" fill="#c59b27"/>
+                                    <rect x="94" y="26" width="26" height="3" fill="#4a121e"/>
+                                    <text x="107" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#4a121e" transform="rotate(-90 107 64)">N° 73+ • 2019+</text>
+                                </g>
+
+                                <!-- Faisceau de numérisation vers document numérique -->
+                                <polygon points="134,35 166,22 166,98 134,85" fill="#d4af37" opacity="0.22"/>
+                                <rect x="166" y="22" width="46" height="76" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                                <line x1="174" y1="36" x2="204" y2="36" stroke="#6b1d2f" stroke-width="2.5"/>
+                                <line x1="174" y1="46" x2="200" y2="46" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="174" y1="54" x2="204" y2="54" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="174" y1="62" x2="195" y2="62" stroke="#94a3b8" stroke-width="2"/>
+                                <rect x="174" y="73" width="30" height="14" rx="3" fill="#6b1d2f"/>
+                                <text x="189" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">PDF / OCR</text>
+                            </g>
+
+                            <!-- Blocs de structuration interne des numéros -->
+                            <rect x="424" y="266" width="272" height="82" rx="8" fill="#fdf2f4" stroke="#f5ccd4"/>
+                            <text x="438" y="287" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6b1d2f">• Tranche patrimoniale : N° 1 à 34 (1936–1969)</text>
+                            <text x="438" y="305" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">Numérisation financée grâce à l'Assemblée nationale.</text>
+                            <text x="438" y="322" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">Préservation des éditions rares d'avant 1970.</text>
+                            <text x="438" y="338" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#8b2035">34 volumes historiques restaurés</text>
+
+                            <rect x="424" y="360" width="272" height="86" rx="8" fill="#fbf8ee" stroke="#e5c453"/>
+                            <text x="438" y="381" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#aa820a">• Suite de la collection : N° 35 à 73+ (1970–2019+)</text>
+                            <text x="438" y="399" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">Continuité scientifique jusqu'aux numéros récents</text>
+                            <text x="438" y="415" font-family="Inter, sans-serif" font-size="10.5" fill="#2c2a29">(incluant les parutions n° 74 à 77 signalées).</text>
+                            <text x="438" y="434" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#6b1d2f">Cliquer pour filtrer la collection →</text>
+                        </g>
+
+                        <!-- ========================================================= -->
+                        <!-- NŒUD 4 : CONTEXTE NUMÉRIQUE - PORTAIL ÉRUDIT              -->
+                        <!-- ========================================================= -->
+                        <g class="concept-node" onclick="selectConceptNode('erudit')">
+                            <rect x="796" y="72" width="280" height="176" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+                            <!-- Pictogramme infographique : Globe + Serveur / Portail web Érudit -->
+                            <g transform="translate(814, 88)">
+                                <circle cx="38" cy="36" r="32" fill="url(#gradSlate)"/>
+                                <!-- Globe méridiens -->
+                                <circle cx="38" cy="36" r="18" fill="none" stroke="#d4af37" stroke-width="1.8"/>
+                                <ellipse cx="38" cy="36" rx="8" ry="18" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+                                <line x1="20" y1="36" x2="56" y2="36" stroke="#ffffff" stroke-width="1.4"/>
+                                <!-- Badge cloud/accès -->
+                                <circle cx="60" cy="14" r="11" fill="#6b1d2f" stroke="#ffffff" stroke-width="2"/>
+                                <text x="60" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff">É</text>
+                            </g>
+                            <text x="900" y="108" font-family="Cormorant Garamond, serif" font-size="20" font-weight="700" fill="#1e293b">Portail Érudit</text>
+                            <text x="900" y="125" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#6b1d2f">erudit.org/fr/revues/cdd</text>
+                            <line x1="814" y1="168" x2="1058" y2="168" stroke="#cbd5e1" stroke-width="1"/>
+                            <text x="814" y="187" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Diffusion numérique pérenne et indexée</text>
+                            <text x="814" y="204" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Recherche plein texte dans tous les numéros</text>
+                            <text x="814" y="226" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#334155">Cliquer pour détails →</text>
+                        </g>
+
+                        <!-- ========================================================= -->
+                        <!-- NŒUD 5 : CONTEXTE SOCIAL - RAYONNEMENT & CITOYENNETÉ      -->
+                        <!-- ========================================================= -->
+                        <g class="concept-node" onclick="selectConceptNode('rayonnement')">
+                            <rect x="796" y="276" width="280" height="188" rx="12" fill="#fdf2f4" stroke="#8b2035" stroke-width="1.8"/>
+                            <!-- Pictogramme infographique : Communauté de lecteurs / Université / Citoyens -->
+                            <g transform="translate(814, 294)">
+                                <circle cx="38" cy="36" r="32" fill="url(#gradBurgundy)"/>
+                                <!-- Toque universitaire / Savoir partagé -->
+                                <polygon points="38,16 16,27 38,38 60,27" fill="#d4af37"/>
+                                <path d="M 24 33 L 24 44 C 24 49, 52 49, 52 44 L 52 33" fill="none" stroke="#ffffff" stroke-width="2"/>
+                                <line x1="57" y1="28" x2="57" y2="44" stroke="#d4af37" stroke-width="2"/>
+                                <circle cx="57" cy="46" r="2.5" fill="#d4af37"/>
+                            </g>
+                            <text x="900" y="314" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700" fill="#4a121e">Rayonnement &amp; Savoir</text>
+                            <text x="900" y="331" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8b2035">Démocratisation historique</text>
+                            <line x1="814" y1="372" x2="1058" y2="372" stroke="#f5ccd4" stroke-width="1"/>
+                            <text x="814" y="391" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Chercheurs, étudiants et grand public</text>
+                            <text x="814" y="408" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Valorisation de la mémoire collective</text>
+                            <text x="814" y="425" font-family="Inter, sans-serif" font-size="11" fill="#2c2a29">• Accessibilité mondiale sans barrière</text>
+                            <text x="814" y="446" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#8b2035">Cliquer pour détails →</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Panneau dynamique d'explication du nœud sélectionné -->
+                <div id="concept-detail-banner" class="mt-4 p-4 rounded-xl bg-burgundy-50/60 border border-burgundy-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div id="concept-detail-icon" class="w-9 h-9 rounded-lg bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+                        <div>
+                            <h3 id="concept-detail-title" class="font-serif text-lg font-bold text-burgundy-800">
+                                Vue d'ensemble de l'écosystème des Cahiers des Dix
+                            </h3>
+                            <p id="concept-detail-text" class="text-xs md:text-sm text-academic-text mt-0.5 leading-relaxed">
+                                Cette carte conceptuelle illustre la synergie entre les <strong>membres de la Société des Dix</strong>, le mécénat institutionnel de <strong>M. François Paradis</strong> (Assemblée nationale du Québec) pour les numéros 1 à 34, et la diffusion intégrale sur la plateforme <strong>Érudit</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <button id="concept-detail-action" onclick="applyFilter('all')" class="shrink-0 px-3.5 py-2 rounded-lg bg-white hover:bg-burgundy-800 text-burgundy-800 hover:text-white border border-burgundy-200 text-xs font-semibold transition-colors">
+                        Voir tous les numéros
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- 4. EXPLORATEUR INTERACTIF DES NUMÉROS NUMÉRISÉS (1936 À AUJOURD'HUI) -->
+            <section id="catalogue-numeros" class="bg-white border border-academic-border rounded-2xl shadow-sm p-6 md:p-8 space-y-6">
+                
+                <!-- En-tête et contrôles de recherche/filtrage -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-academic-border pb-5">
+                    <div>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800">
+                            Répertoire chronologique des numéros numérisés
+                        </h2>
+                        <p class="text-xs md:text-sm text-academic-muted mt-1">
+                            Sélectionnez un numéro pour ouvrir sa notice ou le consulter directement sur le portail Érudit.
+                        </p>
+                    </div>
+
+                    <!-- Recherche rapide & Bascule d'affichage -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input 
+                                type="text" 
+                                id="search-numero" 
+                                oninput="renderNumeros()" 
+                                placeholder="Rechercher n° ou année (ex: 34, 1936)..." 
+                                class="pl-9 pr-4 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800 w-64 transition-colors"
+                            >
+                        </div>
+
+                        <div class="inline-flex rounded-lg border border-academic-border bg-[#fcfbf9] p-1">
+                            <button id="btn-view-grid" onclick="setViewMode('grid')" class="px-3 py-1.5 rounded-md text-xs font-medium bg-burgundy-800 text-white transition-colors">
+                                <i class="fa-solid fa-grip mr-1"></i> Grille
+                            </button>
+                            <button id="btn-view-table" onclick="setViewMode('table')" class="px-3 py-1.5 rounded-md text-xs font-medium text-academic-muted hover:text-burgundy-800 transition-colors">
+                                <i class="fa-solid fa-list mr-1"></i> Liste
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglets de filtrage par période / financement -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2" id="filter-tabs">
+                        <button onclick="applyFilter('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-burgundy-800 text-white transition-all">
+                            Tous les numéros (73 → 1)
+                        </button>
+                        <button onclick="applyFilter('anq')" data-filter="anq" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-400/50 hover:bg-gold-100 transition-all">
+                            <i class="fa-solid fa-landmark mr-1"></i> Financement Assemblée nat. (N<sup>os</sup> 1 à 34)
+                        </button>
+                        <button onclick="applyFilter('recent')" data-filter="recent" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
+                            2000 – 2019 (N<sup>os</sup> 54 à 73)
+                        </button>
+                        <button onclick="applyFilter('1970-1999')" data-filter="1970-1999" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
+                            1970 – 1999 (N<sup>os</sup> 35 à 53)
+                        </button>
+                        <button onclick="applyFilter('1936-1969')" data-filter="1936-1969" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
+                            1936 – 1969 (N<sup>os</sup> 1 à 34)
+                        </button>
+                    </div>
+
+                    <div id="results-counter" class="text-xs font-medium text-academic-muted">
+                        Affichage de 72 numéros
+                    </div>
+                </div>
+
+                <!-- Conteneur d'affichage des numéros (Grille ou Tableau) -->
+                <div id="numeros-container"></div>
+
+                <!-- Note éditoriale sur la numérotation historique & numéros récents -->
+                <div class="pt-4 border-t border-academic-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-academic-muted">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-info text-burgundy-800 mt-0.5"></i>
+                        <p>
+                            <strong>Note bibliographique :</strong> Conformément au répertoire officiel de la Société des Dix, la série numérisée s'étend du <em>Numéro 1 (1936)</em> au <em>Numéro 73 (2019)</em> (sans numéro 51 dans la séquence éditoriale). Les parutions ultérieures (<em>Numéros 74, 75, 76, 77</em>) sont également accessibles dans la section <a href="https://societedesdix.com/cahiers.html" class="text-burgundy-800 underline font-medium">Numéros récents</a> et sur Érudit.
+                        </p>
+                    </div>
+                    <a href="https://www.erudit.org/fr/revues/cdd/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 text-burgundy-800 font-semibold hover:underline">
+                        <span>Accéder au portail complet Érudit</span>
+                        <i class="fa-solid fa-external-link-alt text-[10px]"></i>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODALE DE DÉTAIL D'UN NUMÉRO -->
+    <div id="numero-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white border border-academic-border rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden fade-in">
+            <div class="bg-burgundy-800 px-6 py-5 text-white flex items-center justify-between">
+                <div>
+                    <span id="modal-badge" class="text-[11px] uppercase tracking-wider bg-gold-400/20 text-gold-400 border border-gold-400/40 px-2.5 py-0.5 rounded-full font-semibold">
+                        Les Cahiers des Dix
+                    </span>
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold mt-1.5">
+                        Numéro 73, 2019
+                    </h3>
+                </div>
+                <button onclick="closeNumeroModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-[#fcfbf9] border border-academic-border">
+                        <span class="text-academic-muted block">Année de publication</span>
+                        <span id="modal-year" class="font-serif text-xl font-bold text-burgundy-800">2019</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#fcfbf9] border border-academic-border">
+                        <span class="text-academic-muted block">Programme de numérisation</span>
+                        <span id="modal-program" class="font-semibold text-academic-text mt-1 block">Collection Érudit</span>
+                    </div>
+                </div>
+
+                <p id="modal-desc" class="text-sm text-academic-text leading-relaxed">
+                    Ce volume des <em>Cahiers des Dix</em> réunit les études annuelles présentées par les membres titulaires de la Société des Dix.
+                </p>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <a id="modal-erudit-link" href="https://www.erudit.org/fr/revues/cdd/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-solid fa-book-open text-gold-400"></i>
+                        <span>Lire le numéro sur Érudit</span>
+                    </a>
+                    <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-academic-text rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-solid fa-list-ol text-burgundy-800"></i>
+                        <span>Index généraux</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+
+        // Données exactes extraites de https://societedesdix.com/les-cahiers-des-dix/resumes-des-numeros/
+        const CAHIERS_NUMEROS = [
+            { num: 73, year: 2019 }, { num: 72, year: 2018 }, { num: 71, year: 2017 }, { num: 70, year: 2016 },
+            { num: 69, year: 2015 }, { num: 68, year: 2014 }, { num: 67, year: 2013 }, { num: 66, year: 2012 },
+            { num: 65, year: 2011 }, { num: 64, year: 2010 }, { num: 63, year: 2009 }, { num: 62, year: 2008 },
+            { num: 61, year: 2007 }, { num: 60, year: 2006 }, { num: 59, year: 2005 }, { num: 58, year: 2004 },
+            { num: 57, year: 2003 }, { num: 56, year: 2002 }, { num: 55, year: 2001 }, { num: 54, year: 2000 },
+            { num: 53, year: 1999 }, { num: 52, year: 1996 }, { num: 50, year: 1995 }, { num: 49, year: 1994 },
+            { num: 48, year: 1993 }, { num: 47, year: 1992 }, { num: 46, year: 1991 }, { num: 45, year: 1990 },
+            { num: 44, year: 1989 }, { num: 43, year: 1983 }, { num: 42, year: 1979 }, { num: 41, year: 1976 },
+            { num: 40, year: 1975 }, { num: 39, year: 1974 }, { num: 38, year: 1973 }, { num: 37, year: 1972 },
+            { num: 36, year: 1971 }, { num: 35, year: 1970 }, { num: 34, year: 1969 }, { num: 33, year: 1968 },
+            { num: 32, year: 1967 }, { num: 31, year: 1966 }, { num: 30, year: 1965 }, { num: 29, year: 1964 },
+            { num: 28, year: 1963 }, { num: 27, year: 1962 }, { num: 26, year: 1961 }, { num: 25, year: 1960 },
+            { num: 24, year: 1959 }, { num: 23, year: 1958 }, { num: 22, year: 1957 }, { num: 21, year: 1956 },
+            { num: 20, year: 1955 }, { num: 19, year: 1954 }, { num: 18, year: 1953 }, { num: 17, year: 1952 },
+            { num: 16, year: 1951 }, { num: 15, year: 1950 }, { num: 14, year: 1949 }, { num: 13, year: 1948 },
+            { num: 12, year: 1947 }, { num: 11, year: 1946 }, { num: 10, year: 1945 }, { num: 9, year: 1944 },
+            { num: 8, year: 1943 },  { num: 7, year: 1942 },  { num: 6, year: 1941 },  { num: 5, year: 1940 },
+            { num: 4, year: 1939 },  { num: 3, year: 1938 },  { num: 2, year: 1937 },  { num: 1, year: 1936 }
+        ];
+
+        const ERUDIT_BASE_URL = "https://www.erudit.org/fr/revues/cdd/";
+
+        // Index de chaque numéro inscrit dans CAHIERS_NUMEROS vers https://www.erudit.org/fr/revues/cdd/<num>/
+        const ERUDIT_INDEX_PAR_NUMERO = Object.fromEntries(
+            CAHIERS_NUMEROS.map(item => [item.num, `${ERUDIT_BASE_URL}${item.num}/`])
+        );
+
+        function getEruditUrlForNumero(num) {
+            return ERUDIT_INDEX_PAR_NUMERO[num] || `${ERUDIT_BASE_URL}${num}/`;
+        }
+
+        let currentFilter = 'all';
+        let currentViewMode = 'grid';
+
+        // Descriptions des nœuds de la carte conceptuelle
+        const CONCEPT_DETAILS = {
+            membres: {
+                title: "Les Membres de la Société des Dix (Fondée en 1935)",
+                text: "Composée de dix titulaires occupant chacun un fauteuil historique, la Société réunit des historiens, archivistes et chercheurs qui publient annuellement le fruit de leurs recherches inédites sur l'histoire du Québec et de l'Amérique française.",
+                icon: "fa-users",
+                filter: "all",
+                btnLabel: "Explorer toute la production (1936–2019)"
+            },
+            paradis: {
+                title: "Mécénat : M. François Paradis & Assemblée nationale du Québec",
+                text: "Par l'entremise du Programme de rayonnement de l'Assemblée nationale et de la démocratie représentative, M. François Paradis a financé la numérisation et la mise en ligne sur Érudit des numéros 1 à 34 (1936–1969).",
+                icon: "fa-landmark",
+                filter: "anq",
+                btnLabel: "Filtrer les nos 1 à 34 financés"
+            },
+            cahiers: {
+                title: "Les Cahiers des Dix : Du papier imprimé aux archives numériques",
+                text: "Publiés sans interruption depuis 1936, les Cahiers constituent une référence incontournable de l'historiographie québécoise. La numérisation des nos 1 à 34 complète l'offre numérique jusqu'aux volumes contemporains.",
+                icon: "fa-book-bookmark",
+                filter: "all",
+                btnLabel: "Afficher tous les volumes"
+            },
+            erudit: {
+                title: "Plateforme Érudit (erudit.org/fr/revues/cdd)",
+                text: "Consortium interuniversitaire québécois assurant la diffusion numérique ouverte des revues savantes. Tous les numéros des Cahiers des Dix y sont consultables et téléchargeables gratuitement.",
+                icon: "fa-globe",
+                filter: "all",
+                btnLabel: "Parcourir les numéros sur Érudit"
+            },
+            rayonnement: {
+                title: "Rayonnement scientifique et démocratisation du savoir",
+                text: "La mise en ligne intégrale permet aux chercheurs, étudiants, enseignants et citoyens du monde entier d'accéder librement à près d'un siècle de mémoire historique.",
+                icon: "fa-graduation-cap",
+                filter: "recent",
+                btnLabel: "Voir les numéros contemporains"
+            }
+        };
+
+        function selectConceptNode(nodeKey) {
+            const info = CONCEPT_DETAILS[nodeKey];
+            if (!info) return;
+
+            document.getElementById('concept-detail-title').innerText = info.title;
+            document.getElementById('concept-detail-text').innerText = info.text;
+            document.getElementById('concept-detail-icon').innerHTML = `<i class="fa-solid ${info.icon}"></i>`;
+            
+            const actionBtn = document.getElementById('concept-detail-action');
+            actionBtn.innerText = info.btnLabel;
+            actionBtn.onclick = () => {
+                applyFilter(info.filter);
+                document.getElementById('catalogue-numeros').scrollIntoView({ behavior: 'smooth' });
+            };
+        }
+
+        function applyFilter(filterKey) {
+            currentFilter = filterKey;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-filter') === filterKey;
+                if (isTarget) {
+                    btn.className = "filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-burgundy-800 text-white shadow-xs transition-all";
+                } else if (btn.getAttribute('data-filter') === 'anq') {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-400/50 hover:bg-gold-100 transition-all";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all";
+                }
+            });
+            renderNumeros();
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            const btnGrid = document.getElementById('btn-view-grid');
+            const btnTable = document.getElementById('btn-view-table');
+
+            if (mode === 'grid') {
+                btnGrid.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-burgundy-800 text-white transition-colors";
+                btnTable.className = "px-3 py-1.5 rounded-md text-xs font-medium text-academic-muted hover:text-burgundy-800 transition-colors";
+            } else {
+                btnTable.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-burgundy-800 text-white transition-colors";
+                btnGrid.className = "px-3 py-1.5 rounded-md text-xs font-medium text-academic-muted hover:text-burgundy-800 transition-colors";
+            }
+            renderNumeros();
+        }
+
+        function getFilteredNumeros() {
+            const query = (document.getElementById('search-numero').value || '').trim().toLowerCase();
+
+            return CAHIERS_NUMEROS.filter(item => {
+                // Filtre par onglet
+                if (currentFilter === 'anq' || currentFilter === '1936-1969') {
+                    if (item.num > 34) return false;
+                } else if (currentFilter === '1970-1999') {
+                    if (item.num < 35 || item.num > 53) return false;
+                } else if (currentFilter === 'recent') {
+                    if (item.num < 54) return false;
+                }
+
+                // Filtre par recherche textuelle
+                if (query) {
+                    const label = `numéro ${item.num}, ${item.year} n°${item.num} no ${item.num}`.toLowerCase();
+                    return label.includes(query);
+                }
+
+                return true;
+            });
+        }
+
+        function renderNumeros() {
+            const container = document.getElementById('numeros-container');
+            const counter = document.getElementById('results-counter');
+            const list = getFilteredNumeros();
+
+            counter.innerText = `Affichage de ${list.length} numéro${list.length > 1 ? 's' : ''}`;
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="py-12 text-center border border-dashed border-academic-border rounded-xl bg-[#fcfbf9]">
+                        <i class="fa-solid fa-book-open text-2xl text-academic-muted mb-2"></i>
+                        <p class="font-serif text-xl text-burgundy-800 font-semibold">Aucun numéro ne correspond à votre recherche</p>
+                        <p class="text-xs text-academic-muted mt-1">Essayez de rechercher une année entre 1936 et 2019 ou un numéro de 1 à 73.</p>
+                        <button onclick="document.getElementById('search-numero').value=''; applyFilter('all');" class="mt-4 px-4 py-1.5 bg-burgundy-800 text-white text-xs font-semibold rounded-lg">
+                            Réinitialiser les filtres
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentViewMode === 'grid') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5 fade-in">
+                        ${list.map(item => {
+                            const isAnq = item.num <= 34;
+                            const eruditUrl = getEruditUrlForNumero(item.num);
+                            return `
+                                <div onclick="openNumeroModal(${item.num}, ${item.year})" class="group cursor-pointer rounded-xl border ${isAnq ? 'border-gold-400/50 bg-[#fdfbf6]' : 'border-academic-border bg-white'} hover:border-burgundy-800 p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isAnq ? 'bg-gold-100 text-gold-600' : 'bg-burgundy-50 text-burgundy-800'}">
+                                            ${item.year}
+                                        </span>
+                                        ${isAnq ? '<i class="fa-solid fa-landmark text-[11px] text-gold-600" title="Numérisé grâce au soutien de l\'Assemblée nationale du Québec"></i>' : '<i class="fa-solid fa-book-bookmark text-[11px] text-gray-300 group-hover:text-burgundy-800 transition-colors"></i>'}
+                                    </div>
+                                    <div>
+                                        <div class="font-serif text-xl font-bold text-academic-text group-hover:text-burgundy-800 transition-colors">
+                                            Numéro ${item.num}, ${item.year}
+                                        </div>
+                                        <div class="text-[11px] text-academic-muted mt-1">
+                                            ${isAnq ? 'Fonds Assemblée nationale' : 'Les Cahiers des Dix'}
+                                        </div>
+                                    </div>
+                                    <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="mt-3 pt-2.5 border-t border-academic-border/70 flex items-center justify-between text-[11px] font-semibold text-burgundy-800 hover:underline">
+                                        <span>Consulter</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                                    </a>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="overflow-x-auto border border-academic-border rounded-xl fade-in">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-[#fdfcfb] border-b border-academic-border text-xs uppercase tracking-wider text-academic-muted">
+                                    <th class="py-3 px-4 font-semibold">Volume</th>
+                                    <th class="py-3 px-4 font-semibold">Année</th>
+                                    <th class="py-3 px-4 font-semibold">Programme de numérisation</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Accès numérique</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-academic-border">
+                                ${list.map(item => {
+                                    const isAnq = item.num <= 34;
+                                    const eruditUrl = getEruditUrlForNumero(item.num);
+                                    return `
+                                        <tr class="hover:bg-burgundy-50/40 transition-colors">
+                                            <td class="py-3 px-4 font-serif text-lg font-bold text-burgundy-800">
+                                                Numéro ${item.num}, ${item.year}
+                                            </td>
+                                            <td class="py-3 px-4 text-xs font-medium text-academic-text">
+                                                ${item.year}
+                                            </td>
+                                            <td class="py-3 px-4 text-xs">
+                                                ${isAnq 
+                                                    ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-50 text-gold-600 border border-gold-400/40 font-medium"><i class="fa-solid fa-landmark"></i> Assemblée nationale du Québec (n° 1–34)</span>' 
+                                                    : '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-medium">Collection numérique Érudit</span>'}
+                                            </td>
+                                            <td class="py-3 px-4 text-right space-x-2">
+                                                <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+                                                    <span>Consulter</span>
+                                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-gold-400"></i>
+                                                </a>
+                                                <button onclick="openNumeroModal(${item.num}, ${item.year})" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-academic-text text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+                                                    <span>Notice</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        function openNumeroModal(num, year) {
+            const isAnq = num <= 34;
+            document.getElementById('modal-title').innerText = `Numéro ${num}, ${year}`;
+            document.getElementById('modal-year').innerText = year;
+            document.getElementById('modal-badge').innerText = `Les Cahiers des Dix • N° ${num}`;
+            document.getElementById('modal-program').innerText = isAnq 
+                ? "Soutien de l'Assemblée nationale du Québec (M. François Paradis)" 
+                : "Mise en ligne intégrale sur Érudit";
+            document.getElementById('modal-desc').innerText = isAnq
+                ? `Le Numéro ${num} (${year}) fait partie des 34 premiers volumes historiques des Cahiers des Dix dont la numérisation et la mise en ligne sur Érudit ont été généreusement financées par le président de l'Assemblée nationale du Québec, M. François Paradis.`
+                : `Le Numéro ${num} (${year}) des Cahiers des Dix rassemble les communications et travaux historiques annuels des membres de la Société des Dix, accessibles en texte intégral sur la plateforme Érudit.`;
+
+            const modalEruditLink = document.getElementById('modal-erudit-link');
+            if (modalEruditLink) {
+                modalEruditLink.href = getEruditUrlForNumero(num);
+            }
+
+            const modal = document.getElementById('numero-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNumeroModal() {
+            const modal = document.getElementById('numero-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'numero-modal') {
+                closeNumeroModal();
+            }
+        }
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Numéros numérisés (1936 à aujourd\'hui)');
+            renderNumeros();
+        });
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function setPageTitle(pageTitle) {
+            document.getElementById('current-page-title').innerText = pageTitle;
+            logPageVisit(pageTitle);
+        }
+    </script>
+</body>
+</html>
