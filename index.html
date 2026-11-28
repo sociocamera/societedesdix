@@ -177,8 +177,8 @@
                     Accueil
                 </span>
                 <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
-                    Société d'histoire et d'érudition
-                </span>
+                    Explorer la mémoire et l'histoire du Québec
+               </span>
             </div>
 
             <!-- Actions du Header -->
@@ -197,158 +197,127 @@
         <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-10" id="main-content">
             
             <div id="view-accueil" class="space-y-10 fade-in">
-                
-                <!-- BANNÈRE D'ACCUEIL / INTRODUCTIONS -->
-                <div class="relative rounded-2xl bg-gradient-to-r from-burgundy-900 via-burgundy-800 to-gray-900 text-white p-8 md:p-10 shadow-lg overflow-hidden">
-                    <div class="absolute right-4 -bottom-4 opacity-5 text-white font-serif font-bold text-9xl select-none pointer-events-none">1935</div>
-                    <div class="relative z-10 max-w-3xl space-y-3">
-                        <div class="inline-flex items-center gap-2 text-gold-400 text-xs uppercase font-semibold tracking-widest bg-black/20 px-3 py-1 rounded-full border border-gold-400/20">
-                            <i class="fa-solid fa-landmark"></i> Histoire & Patrimoine du Québec
+
+                <!-- ZONE D'AFFICHAGE EN DEUX CASES DE LONGUEUR DIFFÉRENTE -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-stretch">
+
+                    <!-- 1. PREMIÈRE CASE (PLUS GRANDE) : CAHIERS DES DIX (CAHIER N° 79) -->
+                    <section class="lg:col-span-8 flex flex-col space-y-4">
+                        <div class="flex items-center justify-between border-b border-academic-border pb-3 shrink-0">
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
+                                <i class="fa-solid fa-book text-gold-500 text-lg"></i>
+                                Cahiers des Dix
+                            </h3>
                         </div>
-                        <h2 class="font-serif text-3xl md:text-4xl font-bold leading-tight">Explorer la mémoire et l'histoire</h2>
-                        <p class="text-gray-200 text-sm md:text-base font-light leading-relaxed">
-                            Depuis près d'un siècle, les dix membres-chercheurs de la Société des Dix publient annuellement les travaux originaux sur l'histoire de la Nouvelle-France, du Québec et de l'Amérique française.
-                        </p>
-                    </div>
+
+                        <div class="bg-white rounded-2xl border border-academic-border p-6 md:p-8 academic-shadow flex-1 flex items-center">
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center w-full">
+                                <!-- Couverture et badge -->
+                                <div class="md:col-span-4 flex flex-col items-center justify-center">
+                                    <div class="relative w-48 h-64 rounded-lg shadow-2xl overflow-hidden border-2 border-gold-400/50 group hover:scale-105 transition-transform duration-300 bg-gray-900">
+                                        <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank"><img src="https://lh3.googleusercontent.com/d/1NLdBTzB6ko-LT9DlwJ_Sqt2MAMPpj6jC" alt="Couverture Les Cahiers des Dix" class="w-full h-full object-cover"></a>
+                                    </div>
+                                </div>
+
+                                <!-- Détails de la Parution -->
+                                <div class="md:col-span-8 space-y-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro</span>
+                                        <span class="text-xs text-gray-500">2026</span>
+                                    </div>
+                                    <h4 class="font-serif text-3xl font-bold text-burgundy-800">Cahier N° 79</h4>
+                                    <p class="text-sm text-gray-600 leading-relaxed">
+                                        Ce volume rassemble neuf études originales inédites approfondissant des aspects inédits du patrimoine littéraire, politique et matériel du Québec. Chaque étude a fait l'objet d'un examen rigoureux par les pairs.
+                                    </p>
+                                    
+                                    <div class="space-y-2 pt-2">
+                                        <p class="text-xs font-bold text-gray-700 uppercase tracking-wider">Articles vedettes au sommaire :</p>
+                                        <ul class="text-xs text-gray-600 space-y-1.5 pl-4 list-disc">
+                                            <li><strong class="text-gray-800">Gilles Gallichan :</strong> <i>Pascal-Joseph Verbist (1829-1879), premier curé de Sainte-Pétronille (Île d’Orléans)</i></li>
+                                            <li><strong class="text-gray-800">Fernand Harvey :</strong> <i>Denis Vaugeois, un ministre des Affaires culturelles sous le radar (1979-1981)</i></li>
+                                            <li><strong class="text-gray-800">Simon Langlois :</strong> <i>La société démocratique de participation de Gérald Fortin</i></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="pt-4 flex flex-wrap gap-4">
+                                        <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
+                                            <i class="fa-solid fa-cart-shopping text-gold-400"></i> Commander ce numéro (3,95 $)
+                                        </a>
+                                        <a href="https://laliberte.leslibraires.ca/auteurs/societe-des-dix-590859?sort=date_published" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
+                                            <i class="fa-solid fa-book text-gold-500 text-lg"></i> Tous les numéros
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. SECONDE CASE À DROITE : NOUVELLES RÉCENTES (L'UNE SOUS L'AUTRE, SANS VIGNETTES, HAUTEUR ALIGNÉE + SCROLLER) -->
+                    <section class="lg:col-span-4 flex flex-col space-y-4">
+                        <div class="flex items-center justify-between border-b border-academic-border pb-3 shrink-0">
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
+                                <i class="fa-solid fa-newspaper text-gold-500 text-lg"></i>
+                                Nouvelles récentes
+                            </h3>
+                        </div>
+
+                        <div class="relative flex-1 min-h-[260px] max-h-[420px] lg:max-h-none">
+                            <div class="lg:absolute lg:inset-0 overflow-y-auto pr-1 flex flex-col space-y-4">
+                                <!-- Carte 1 -->
+                                <article onclick="openChantalModal()" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer shrink-0">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 bg-burgundy-800 text-white text-[11px] font-semibold rounded mb-2">Nomination</span>
+                                        <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
+                                            Nomination de Chantal Savoie au Fauteuil #1
+                                        </h4>
+                                        <p class="text-xs text-academic-muted mt-2 leading-relaxed">
+                                            La Société a le plaisir d’annoncer l’élection de la professeure et historienne Chantal Savoie pour occuper le prestigieux premier fauteuil de la Société.
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                                        <span>15 octobre 2026</span>
+                                        <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
+                                    </div>
+                                </article>
+
+                                <!-- Carte 2 -->
+                                <article onclick="openLangloisModal()" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer shrink-0">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 bg-amber-700 text-white text-[11px] font-semibold rounded mb-2">Archives & Don</span>
+                                        <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
+                                            Don exceptionnel des archives Wendat par Simon Langlois
+                                        </h4>
+                                        <p class="text-xs text-academic-muted mt-2 leading-relaxed">
+                                            Un lot inestimable de documents inédits traitant des relations territoriales au XVIIIe siècle rejoint les collections d'étude des Dix.
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                                        <span>28 septembre 2026</span>
+                                        <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
+                                    </div>
+                                </article>
+
+                                <!-- Carte 3 -->
+                                <article onclick="openHarveyModal()" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer shrink-0">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 bg-blue-700 text-white text-[11px] font-semibold rounded mb-2">Distinction académique</span>
+                                        <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
+                                            Hommage à la contribution scientifique de Fernand Harvey
+                                        </h4>
+                                        <p class="text-xs text-academic-muted mt-2 leading-relaxed">
+                                            Retour sur la séance solennelle soulignant le cinquantenaire de recherche du chercheur émérite en sociologie culturelle du Québec.
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                                        <span>10 septembre 2026</span>
+                                        <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
-
-                <!-- 1. CONTAINER "NOUVELLES RÉCENTES" -->
-                <section class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-academic-border pb-3">
-                        <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
-                            <i class="fa-solid fa-newspaper text-gold-500 text-lg"></i>
-                            Nouvelles récentes
-                        </h3>
-                        <a href="https://societedesdix.com/nouvelles.html" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
-                            Voir toutes les nouvelles <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </a>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Carte 1 -->
-                        <article onclick="openChantalModal()" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/50 transition-all flex flex-col group cursor-pointer">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
-                                <span class="absolute top-3 left-3 px-2.5 py-1 bg-burgundy-800 text-white text-[11px] font-semibold rounded shadow-md z-10">Nomination</span>
-                            </div>
-                            <div class="p-6 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                        Nomination de Chantal Savoie au Fauteuil #1
-                                    </h4>
-                                    <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                        La Société a le plaisir d’annoncer l’élection de la professeure et historienne Chantal Savoie pour occuper le prestigieux premier fauteuil de la Société.
-                                    </p>
-                                </div>
-                                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                                    <span>15 octobre 2026</span>
-                                    <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Carte 2 -->
-                        <article onclick="openLangloisModal()" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/50 transition-all flex flex-col group cursor-pointer">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1pk9CzLPVGu28cs3fgY0B8b8HSf1EiC3l');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
-                                <span class="absolute top-3 left-3 px-2.5 py-1 bg-amber-700 text-white text-[11px] font-semibold rounded shadow-md z-10">Archives & Don</span>
-                            </div>
-                            <div class="p-6 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                        Don exceptionnel des archives Wendat par Simon Langlois
-                                    </h4>
-                                    <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                        Un lot inestimable de documents inédits traitant des relations territoriales au XVIIIe siècle rejoint les collections d'étude des Dix.
-                                    </p>
-                                </div>
-                                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                                    <span>28 septembre 2026</span>
-                                    <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Carte 3 -->
-                        <article onclick="openHarveyModal()" class="bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow hover:border-gold-400/50 transition-all flex flex-col group cursor-pointer">
-                            <div class="relative h-48 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-all duration-500" style="background-image: url('https://lh3.googleusercontent.com/d/1ZfRKiCGNIfczi8DwW0DW1ksgxRgRNkPL');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
-                                <span class="absolute top-3 left-3 px-2.5 py-1 bg-blue-700 text-white text-[11px] font-semibold rounded shadow-md z-10">Distinction académique</span>
-                            </div>
-                            <div class="p-6 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                        Hommage à la contribution scientifique de Fernand Harvey
-                                    </h4>
-                                    <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                        Retour sur la séance solennelle soulignant le cinquantenaire de recherche du chercheur émérite en sociologie culturelle du Québec.
-                                    </p>
-                                </div>
-                                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                                    <span>10 septembre 2026</span>
-                                    <span class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Lire plus &rarr;</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-
-                <!-- 2. CONTAINER "PUBLICATIONS DES CAHIERS DES DIX" -->
-                <section class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-academic-border pb-3">
-                        <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
-                            <i class="fa-solid fa-book text-gold-500 text-lg"></i>
-                            Cahiers des Dix
-                        </h3>
-                        <a href="https://societedesdix.com/index-cahiers.html" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 flex items-center gap-1 transition-colors">
-Consulter l'index complet (1936-<span id="annee-index-cahiers">2026</span>) <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </a>
-                    </div>
-
-                    <div class="bg-white rounded-2xl border border-academic-border p-6 md:p-8 academic-shadow">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                            <!-- Couverture et badge -->
-                            <div class="lg:col-span-4 flex flex-col items-center justify-center">
-                                <div class="relative w-48 h-64 rounded-lg shadow-2xl overflow-hidden border-2 border-gold-400/50 group hover:scale-105 transition-transform duration-300 bg-gray-900">
-                                    <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank"><img src="https://lh3.googleusercontent.com/d/1NLdBTzB6ko-LT9DlwJ_Sqt2MAMPpj6jC" alt="Couverture Les Cahiers des Dix" class="w-full h-full object-cover"></a>
-                                </div>
-                            </div>
-
-                            <!-- Détails de la Parution -->
-                            <div class="lg:col-span-8 space-y-4">
-                                <div class="flex items-center gap-2">
-                                    <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro</span>
-                                    <span class="text-xs text-gray-500">2026</span>
-                                </div>
-                                <h4 class="font-serif text-3xl font-bold text-burgundy-800">Cahier N° 79</h4>
-                                <p class="text-sm text-gray-600 leading-relaxed">
-                                    Ce volume rassemble neuf études originales inédites approfondissant des aspects inédits du patrimoine littéraire, politique et matériel du Québec. Chaque étude a fait l'objet d'un examen rigoureux par les pairs.
-                                </p>
-                                
-                                <div class="space-y-2 pt-2">
-                                    <p class="text-xs font-bold text-gray-700 uppercase tracking-wider">Articles vedettes au sommaire :</p>
-                                    <ul class="text-xs text-gray-600 space-y-1.5 pl-4 list-disc">
-                                        <li><strong class="text-gray-800">Gilles Gallichan :</strong> <i>Pascal-Joseph Verbist (1829-1879), premier curé de Sainte-Pétronille (Île d’Orléans)</i></li>
-                                        <li><strong class="text-gray-800">Fernand Harvey :</strong> <i>Denis Vaugeois, un ministre des Affaires culturelles sous le radar (1979-1981)</i></li>
-                                        <li><strong class="text-gray-800">Simon Langlois :</strong> <i>La société démocratique de participation de Gérald Fortin</i></li>
-                                    </ul>
-                                </div>
-
-                                <div class="pt-4 flex flex-wrap gap-4">
-                                    <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
-                                        <i class="fa-solid fa-cart-shopping text-gold-400"></i> Commander ce numéro (3,95 $)
-                                    </a>
-                                    <a href="https://laliberte.leslibraires.ca/auteurs/societe-des-dix-590859?sort=date_published" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
-                                        <i class="fa-solid fa-book text-gold-500 text-lg"></i> Tous les numéros
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
 
                 <!-- 3. SLIDER DE TYPE NETFLIX ("VIDÉOS & CONFÉRENCES") -->
                 <section class="space-y-4">
