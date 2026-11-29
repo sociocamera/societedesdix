@@ -139,7 +139,10 @@
                     </button>
                     <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
                         <a href="https://societedesdix.com/historique.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                        <a href="https://societedesdix.com/dix-fauteuils.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <div class="flex items-center justify-between gap-2 rounded hover:bg-gray-100 pr-2 group">
+                            <a href="https://societedesdix.com/dix-fauteuils.html/" class="flex-1 text-left py-2 px-2.5 text-gray-600 group-hover:text-burgundy-800">La Société des Dix</a>
+                            <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
+                        </div>
                         <a href="https://societedesdix.com/membres-emerites.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
                         <a href="https://societedesdix.com/prix-des-dix.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
                         <a href="https://societedesdix.com/amis-des-dix.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
@@ -1019,6 +1022,15 @@
             const anneeSpan = document.getElementById('annee-index-cahiers');
             if (anneeSpan) {
                 anneeSpan.textContent = new Date().getFullYear();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const horodateur = document.getElementById('horodateur-annee-societe');
+            if (horodateur) {
+                const anneeCourante = String(new Date().getFullYear());
+                horodateur.textContent = anneeCourante;
+                horodateur.setAttribute('datetime', anneeCourante);
             }
         });
     </script>
