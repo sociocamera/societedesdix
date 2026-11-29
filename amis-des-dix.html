@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#fcfbf9]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Société des Dix - Fondée en 1935</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
+        
+        <!-- Haut de la Sidebar : Logo & En-tête -->
+        <div class="flex flex-col">
+            <!-- Branding / Logo -->
+            <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
+<a href="https://societedesdix.com" title="Aller sur societedesdix.com" aria-label="Aller sur societedesdix.com" class="w-9 h-9 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-gold-400 flex items-center justify-center font-serif text-lg font-bold shadow-sm border border-gold-400/40 transition-colors shrink-0">
+    X
+</a>
+                <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+                <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
+                <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+            </div>
+
+            <!-- Navigation Principale -->
+            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
+                <button onclick="setPageTitle('Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
+                    <i class="fa-solid font-normal fa-house w-5 text-center text-burgundy-800"></i>
+                    <span>Accueil</span>
+                </button>
+
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
+                            <span>Société des Dix</span>
+                        </div>
+                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Les Cahiers des Dix</span>
+                        </div>
+                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
+                        <a href="https://societedesdix.com/cahiers-numerises.html?titre=Num%C3%A9ros%20num%C3%A9ris%C3%A9s%20%3A%201936%20%C3%A0%20aujourd%27hui" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                    </div>
+                </div>
+
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Événements</span>
+                </a>
+
+                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+                <a href="https://societedesdix.com/contacter.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
+                    <span>Nous joindre</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
+        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
+                <span>Nous rejoindre</span>
+            </a>
+            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        </div>
+    </aside>
+
+    <!-- ZONE DE CONTENU PRINCIPALE -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
+        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-4">
+                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
+                    Accueil
+                </span>
+                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
+                    Société d'histoire et d'érudition
+                </span>
+            </div>
+
+            <!-- Actions du Header -->
+            <div class="flex items-center gap-3">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                    <span>Soutenir la recherche des Dix</span>
+                </a>
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- ZONE D'AFFICHAGE -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 fade-in" id="main-content">
+
+            <!-- CARTE CONCEPTUELLE ÉLABORÉE (PERSONNES, OBJETS, CONTEXTE) -->
+            <section class="bg-white border border-academic-border rounded-2xl p-6 md:p-8 shadow-sm">
+                <div class="mb-6">
+                    <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold">L'appui à la recherche</p>
+                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 mt-1">
+                        Les amis des Dix
+                    </h3>
+                    <p class="text-sm text-academic-muted mt-1">
+                        Des citoyens intéressés et motivés par l'avancement des connaissance.
+                    </p>
+                </div>
+
+                <!-- Nœud Central -->
+                <div class="flex flex-col items-center mb-8">
+                    <div class="w-full max-w-2xl bg-burgundy-800 text-white rounded-2xl p-5 shadow-md border-2 border-gold-400 text-center relative">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-burgundy-900 text-gold-400 text-xl mb-2 border border-gold-400/50">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold tracking-wide">Société des Dix</h4>
+                        <p class="text-xs md:text-sm text-burgundy-100 mt-1">
+                            Des axes qui permettent de soutenir la recherche
+                        </p>
+                    </div>
+                    <div class="w-0.5 h-8 bg-gold-500"></div>
+                    <div class="w-full max-w-6xl h-0.5 bg-academic-border hidden lg:block"></div>
+                </div>
+
+                <!-- Quatre Colonnes : Nouvel Axe I à gauche + Trois Axes existants -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- NOUVEL AXE I (À GAUCHE) : SOUTENIR LA RECHERCHE -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">AXE I</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Votre soutien est essentiel</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <!-- Sous-case 1 : Bouton et mention PayPal -->
+                                <div class="p-3.5 rounded-xl bg-white border border-academic-border text-center">
+                                    <a href="https://www.paypal.com/ncp/payment/FX4BGSH3UZBKY" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-2 text-xs">
+                                        <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                                        <span>Soutenir les Dix</span>
+                                    </a>
+                                    <p class="text-xs text-academic-muted mt-2.5">
+                                        Transaction sécurisée via PayPal.
+                                    </p>
+                                </div>
+
+                                <!-- Sous-case 2 : Pourquoi contribuer -->
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-question text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Pourquoi contribuer</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            La Société des Dix n'est soutenue par aucune subvention. Votre appui aide à faire vivre la recherche historique sur le Québec et l'Amérique française ainsi que le rayonnement des travaux des Dix.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Sous-case 3 : Comment contribuer -->
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-arrow-right-to-bracket text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Comment contribuer</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Cliquez sur le bouton « Soutenir les Dix » ci-dessus pour effectuer un versement en ligne de manière simple et sécurisée via la plateforme PayPal.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span><i class="fa-solid fa-shield-halved text-gold-600 mr-1"></i> PayPal</span>
+                            <span><i class="fa-solid fa-graduation-cap text-burgundy-800 mr-1"></i> Recherche</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIER 1 : PERSONNES -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-user-group"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Axe II</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Personnes &amp; Disciplines</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-graduation-cap text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Historiens québécois &amp; Spécialistes pluridisciplinaires</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            À l'origine une académie d'historiens québécois, élargie au fil des ans à d'autres spécialistes intéressés par l'histoire : archivistes, littéraires, musiciens, archéologues, sociologues, etc.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-handshake text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Cooptation, élection à vie &amp; + de 50 spécialistes</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Membres choisis par cooptation, élus à vie mais pouvant se retirer librement. Plus de 50 spécialistes ont occupé les différents Fauteuils depuis la création.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-heart-handshake text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Les amis des Dix &amp; Lauréat du Prix des Dix</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Les Amis des Dix apportent une contribution non négligeable au rayonnement. Chaque année, le Prix des Dix honore une personne ayant œuvré, souvent dans l'ombre, à la connaissance historique sur l'Amérique française.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex flex-wrap gap-1.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Historiens</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Archivistes</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Littéraires</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Musiciens</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Archéologues</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Sociologues</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIER 2 : OBJETS & RÉALISATIONS -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Axe III</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Objets &amp; Publications</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-chair text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Les différents Fauteuils (Groupe de dix)</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Occupés par plus de 50 spécialistes depuis 1935, dans un groupe de dix membres choisi pour varier les points de vue et permettre à tous de s'exprimer.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-book text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Les Cahiers des Dix (depuis 1936)</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Recueil annuel faisant connaître les travaux des Dix depuis 1936, publié par les Éditions La Liberté de Québec.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-award text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Le Prix des Dix</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Remis chaque année pour honorer une personne ayant œuvré, souvent dans l'ombre, à la connaissance historique sur l'Amérique française.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span><i class="fa-solid fa-calendar text-gold-600 mr-1"></i> Cahiers : depuis 1936</span>
+                            <span><i class="fa-solid fa-trophy text-gold-600 mr-1"></i> Prix annuel</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIER 3 : CONTEXTE & TRADITION -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-compass"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Axe IV</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Contexte &amp; Tradition</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-map-location-dot text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Recherche sur l'Amérique française &amp; Québec</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Fondée en 1935 ; travaux axés sur l'Amérique française et publiés à Québec par les Éditions La Liberté.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-scroll text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Tradition antique des académies à dix membres</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Depuis l'Antiquité, le groupe de dix membres s'est imposé comme idéal pour varier les points de vue et permettre à tous de s'exprimer.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-coins text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Absence de subvention &amp; Rayonnement</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            La Société n'est soutenue par aucune subvention ; Les amis des Dix contribuent de façon non négligeable à son rayonnement.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span><i class="fa-solid fa-landmark text-gold-600 mr-1"></i> Fondée en 1935</span>
+                            <span><i class="fa-solid fa-ban text-burgundy-800 mr-1"></i> Aucune subvention</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Accueil');
+        });
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function setPageTitle(pageTitle) {
+            document.getElementById('current-page-title').innerText = pageTitle;
+            logPageVisit(pageTitle);
+        }
+    </script>
+</body>
+</html>
