@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome 6.4.0 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <script>
         tailwind.config = {
@@ -48,6 +48,37 @@
         }
     </script>
     <style>
+        /* Protection explicite de Font Awesome 6 contre tout écrasement CSS externe */
+        i.fa-solid,
+        i.fas {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 900 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        i.fa-regular,
+        i.far {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        i.fa-brands,
+        i.fab {
+            font-family: "Font Awesome 6 Brands" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
         /* Masquer la barre de défilement pour le carrousel */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -92,9 +123,10 @@
             <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
                 <!-- Accueil -->
                 <button onclick="setPageTitle('Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
-                    <i class="fa-solid font-normal fa-house w-5 text-center text-burgundy-800"></i>
+                    <i class="fa-solid fa-house w-5 text-center text-burgundy-800"></i>
                     <span>Accueil</span>
                 </button>
+
 
                 <!-- Menu Déroulant: Société des Dix -->
                 <div class="space-y-1">
@@ -106,11 +138,11 @@
                         <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
                     </button>
                     <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
-                        <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                        <a href="https://societedesdix.com/historique.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
                     </div>
                 </div>
 
@@ -126,18 +158,18 @@
                     <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
                         <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Derniers numéros</a>
                         <a href="https://societedesdix.com/numeros-numerises.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
-                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                        <a href="https://societedesdix.com/jindex-generaux.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
                     </div>
                 </div>
 
                 <!-- Événements -->
-                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
                     <span>Événements</span>
                 </a>
 
                 <!-- Vidéos -->
-                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/videos-des-dix.html/" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
@@ -167,12 +199,6 @@
         <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
         <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-4">
-                <a href="https://societedesdix.com" title="Aller sur societedesdix.com" aria-label="Aller sur societedesdix.com" class="w-9 h-9 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-gold-400 flex items-center justify-center font-serif text-lg font-bold shadow-sm border border-gold-400/40 transition-colors shrink-0">
-                    X
-                </a>
-                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
-                    Accueil
-                </span>
                 <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
                     Explorer la mémoire et l'histoire du Québec
                </span>
@@ -500,7 +526,7 @@
                     </div>
                 </section>
 
-                <!-- 4. SECTION MEMBRES ET AMIS (TROIS CASES ÉLABORÉES) -->
+                <!-- 4. SECTION MEMBRES ET AMIS (QUATRE CASES ÉLABORÉES) -->
                 <section class="space-y-4">
                     <div class="flex items-center justify-between border-b border-academic-border pb-3">
                         <div>
@@ -902,7 +928,10 @@
         }
 
         function setPageTitle(pageTitle) {
-            document.getElementById('current-page-title').innerText = pageTitle;
+            const titleEl = document.getElementById('current-page-title');
+            if (titleEl) {
+                titleEl.innerText = pageTitle;
+            }
             logPageVisit(pageTitle);
         }
 
@@ -986,12 +1015,12 @@
             }
         });
 
-document.addEventListener('DOMContentLoaded', () => {
-    const anneeSpan = document.getElementById('annee-index-cahiers');
-    if (anneeSpan) {
-        anneeSpan.textContent = new Date().getFullYear();
-    }
-});
+        document.addEventListener('DOMContentLoaded', () => {
+            const anneeSpan = document.getElementById('annee-index-cahiers');
+            if (anneeSpan) {
+                anneeSpan.textContent = new Date().getFullYear();
+            }
+        });
     </script>
 </body>
 </html>
