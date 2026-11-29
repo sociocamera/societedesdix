@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Société des Dix - Membres émérites et associés</title>
+    <title>Membres émérites et associés</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts Google : Cormorant Garamond & Inter -->
@@ -94,10 +94,11 @@
 
             <!-- Navigation Principale -->
             <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
-                <button onclick="setPageTitle('Accueil')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-gray-700 hover:bg-gray-50">
-                    <i class="fa-solid font-normal fa-house w-5 text-center text-gray-500"></i>
-                    <span>Accueil</span>
-                </button>
+
+<a href="https://societedesdix.com" aria-pressed="false" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-gray-700 hover:bg-gray-50 hover:text-burgundy-800">
+    <i class="fa-solid fa-house w-5 text-center text-gray-500"></i>
+    <span>Accueil</span>
+</a>
 
                 <!-- Menu Déroulant: Société des Dix (Ouvert par défaut sur Membres émérites) -->
                 <div class="space-y-1">
@@ -109,11 +110,17 @@
                         <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 transition-transform rotate-180"></i>
                     </button>
                     <div id="sub-societe" class="pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                        <a id="link-fauteuils-annee" href="https://societedesdix.com/dix-fauteuils.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en <span class="current-year"></span></a>
+                        <a href="https://societedesdix.com/historique.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+
+                        <div class="flex items-center justify-between gap-2 rounded hover:bg-gray-100 pr-2 group">
+                            <a href="https://societedesdix.com/dix-fauteuils.html/" class="flex-1 text-left py-2 px-2.5 text-gray-600 group-hover:text-burgundy-800">La Société des Dix</a>
+                            <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time> 
+                        </div>
+
+
                         <a href="#" onclick="setPageTitle('Membres émérites et associés'); return false;" class="block w-full text-left py-2 px-2.5 rounded bg-burgundy-50 text-burgundy-800 font-semibold border-l-2 border-burgundy-800">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                        <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
                     </div>
                 </div>
 
@@ -128,22 +135,17 @@
                     </button>
                     <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
                         <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
-                        <a href="https://societedesdix.com/cahiers-numerises.html?titre=Num%C3%A9ros%20num%C3%A9ris%C3%A9s%20%3A%201936%20%C3%A0%20aujourd%27hui" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
-                        <a href="https://societedesdix.com/jindex-generaux.html?titre=Index%20g%C3%A9n%C3%A9raux" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                        <a href="https://societedesdix.com/numeros-numerises.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/index-generaux.html/" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
                     </div>
                 </div>
 
-                <a href="https://societedesdix.com/recherche-des-dix.html?titre=La%20recherche%20des%20Dix%20%28Chroniques%29" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                    <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
-                    <span>La recherche des Dix</span>
-                </a>
-
-                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/evenements-des-dix.html/" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
                     <span>Événements</span>
                 </a>
 
-                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/videos-des-dix.html/" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
@@ -171,11 +173,8 @@
         <!-- BARRE FIXE EN HAUT -->
         <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-4">
-                <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
-                    Membres émérites et associés
-                </span>
                 <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
-                    Héritage & Éminence
+                    Une diversité de points de vues ancrés dans la tradition académique
                 </span>
             </div>
 
