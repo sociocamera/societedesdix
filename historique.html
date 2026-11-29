@@ -1,21 +1,129 @@
-DIX
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#fcfbf9]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique depuis 1935</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-Vignette onglet
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            200: '#f5ccd4',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            100: '#fbf6e6',
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animation de transition douce pour les vues */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-X BARRE SUPÉRIEURE
-<a href="https://societedesdix.com" title="Aller sur societedesdix.com" aria-label="Aller sur societedesdix.com" class="w-9 h-9 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-gold-400 flex items-center justify-center font-serif text-lg font-bold shadow-sm border border-gold-400/40 transition-colors shrink-0">
-    X
-</a>
+        /* Styles spécifiques aux cartes conceptuelles SVG interactives */
+        .svg-node {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+        }
+        .svg-node:hover {
+            filter: drop-shadow(0px 6px 12px rgba(107, 29, 47, 0.18));
+        }
+        .svg-node.active .node-ring {
+            stroke: #d4af37;
+            stroke-width: 3.5;
+            fill: #6b1d2f;
+        }
+        .svg-node.active .node-text {
+            fill: #ffffff;
+            font-weight: 700;
+        }
+        .svg-node.active .node-icon {
+            fill: #d4af37;
+        }
 
-X BARRE LATÉRALE
-<a href="https://societedesdix.com" title="Société des Dix" class="w-16 h-16 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40 transition-colors">
-    X
-</a>
+        .eco-pillar {
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .eco-pillar:hover .pillar-card {
+            stroke: #d4af37;
+            stroke-width: 2.5;
+        }
+        .eco-pillar.active .pillar-card {
+            fill: #6b1d2f;
+            stroke: #d4af37;
+            stroke-width: 3;
+        }
+        .eco-pillar.active .pillar-title {
+            fill: #ffffff;
+        }
+        .eco-pillar.active .pillar-sub {
+            fill: #fbf6e6;
+        }
+        .eco-pillar.active .pillar-badge {
+            fill: #d4af37;
+        }
 
-<a href="https://societedesdix.com/">
+        /* Lettrine académique */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 3.75rem;
+            line-height: 0.82;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-left: 2px;
+            color: #6b1d2f;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
 
-BRANDING LOGO
+    <!-- BARRE LATÉRALE FIXE À GAUCHE -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-academic-border flex flex-col justify-between shrink-0 h-full z-30 transition-all duration-300 relative shadow-sm">
+        
+        <!-- Haut de la Sidebar : Logo & En-tête -->
+        <div class="flex flex-col">
+
             <!-- Branding / Logo -->
             <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
                 <a href="https://societedesdix.com" title="Société des Dix" class="w-16 h-16 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40 transition-colors">
@@ -26,19 +134,621 @@ BRANDING LOGO
                 <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
             </div>
 
-ACCUEIL non coché
+
+            <!-- Navigation Principale -->
+            <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
+                <!-- Accueil -->
 <a href="https://societedesdix.com" aria-pressed="false" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-gray-700 hover:bg-gray-50 hover:text-burgundy-800">
     <i class="fa-solid fa-house w-5 text-center text-gray-500"></i>
     <span>Accueil</span>
 </a>
+                <!-- Menu Déroulant: Société des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50/70 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building-columns w-5 text-center text-burgundy-800"></i>
+                            <span>Société des Dix</span>
+                        </div>
+                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 transition-transform rotate-180"></i>
+                    </button>
+                    <div id="sub-societe" class="pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-2 px-2.5 rounded bg-burgundy-50 text-burgundy-800 font-semibold border-l-2 border-burgundy-800">Historique depuis 1935</a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
+                        <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
+                    </div>
+                </div>
 
-https://www.paypal.com/ncp/payment/FX4BGSH3UZBKY
+                <!-- Menu Déroulant: Les Cahiers des Dix -->
+                <div class="space-y-1">
+                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Les Cahiers des Dix</span>
+                        </div>
+                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
+                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                    </div>
+                </div>
 
-SOUTENIR
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Événements</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+                <!-- Nous joindre -->
+                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
+                    <span>Nous joindre</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <!-- Bas de la Sidebar : Bouton Nous rejoindre -->
+        <div class="p-4 border-t border-academic-border bg-[#fdfcfb]">
+            <a href="https://societedesdix.com/contacter.html" class="w-full py-3 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
+                <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
+                <span>Nous rejoindre</span>
+            </a>
+            <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
+        </div>
+    </aside>
+
+    <!-- ZONE DE CONTENU PRINCIPALE -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
+        <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
+                    Une tradition académique toujours vivante
+                </span>
+            </div>
+
+            <!-- Actions du Header -->
+            <div class="flex items-center gap-3">
                 <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
                     <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
                     <span>Soutenir la recherche des Dix</span>
                 </a>
 
+                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-400"></i>
+                    <span>Contact et abonnement</span>
+                </a>
+                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="p-2 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </header>
 
-catalogue-numeros
+        <!-- ESPACE DE CONTENU DYNAMIQUE (ZONE AFFICHAGE ÉLARGIE) -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-10" id="main-content">
+            <article class="max-w-6xl mx-auto bg-white border border-academic-border rounded-2xl shadow-sm p-8 md:p-12 fade-in">
+                
+                <!-- En-tête éditorial de la section -->
+                <div class="border-b border-academic-border pb-6 mb-8">
+                    <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-gold-600 font-semibold mb-2">
+                        <span>Genèse &amp; Tradition académique</span>
+                        <span>•</span>
+                        <span>1935 – <span id="current-year"></span></span>
+                    </div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-burgundy-800 leading-tight">
+                        Historique depuis 1935
+                    </h2>
+                    <p class="font-serif italic text-lg text-academic-muted mt-2">
+                        De l'initiative de Gérard Malchelosse au rayonnement contemporain des études sur l'Amérique française.
+                    </p>
+                </div>
+
+                <!-- Chiffres clés / Repères rapides -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                    <div class="bg-[#fcfbf9] border border-academic-border rounded-xl p-4 text-center">
+                        <div class="font-serif text-2xl font-bold text-burgundy-800">1935</div>
+                        <div class="text-xs text-academic-muted mt-1">Fondation officielle</div>
+                    </div>
+                    <div class="bg-[#fcfbf9] border border-academic-border rounded-xl p-4 text-center">
+                        <div class="font-serif text-2xl font-bold text-burgundy-800">10</div>
+                        <div class="text-xs text-academic-muted mt-1">Fauteuils titulaires</div>
+                    </div>
+                    <div class="bg-[#fcfbf9] border border-academic-border rounded-xl p-4 text-center">
+                        <div class="font-serif text-2xl font-bold text-burgundy-800">+ de 50</div>
+                        <div class="text-xs text-academic-muted mt-1">Érudits élus depuis l'origine</div>
+                    </div>
+                    <div class="bg-[#fcfbf9] border border-academic-border rounded-xl p-4 text-center">
+                        <div class="font-serif text-2xl font-bold text-burgundy-800">1936</div>
+                        <div class="text-xs text-academic-muted mt-1">1<sup>er</sup> recueil des <em>Cahiers</em></div>
+                    </div>
+                </div>
+
+                <!-- PARAGRAPHE 1 -->
+                <div class="space-y-5 font-serif text-xl leading-relaxed text-academic-text">
+                    <p class="drop-cap">
+                        Fondée en 1935 — portée notamment par l’impulsion de Gérard Malchelosse, disciple spirituel de Benjamin Sulte, entouré de figures majeures de l’érudition telles qu’Ægidius Fauteux, Pierre-Georges Roy, Victor Morin, É.-Z. Massicotte ou encore M<sup>gr</sup> Olivier Maurault —, la Société des Dix était à l’origine une académie d’historiens québécois intéressés par la recherche sur l’Amérique française. La Société a accueilli au fil des ans des spécialistes de diverses disciplines – archivistes, littéraires, musiciens, archéologues, sociologues, etc. – intéressés par l’histoire. Depuis l’Antiquité, les académies ont souvent retenu le nombre de dix membres comme idéal au sein d’un groupe, afin de varier les points de vue et permettre à tous de s’exprimer. Notre société s’inscrit dans cette longue tradition.
+                    </p>
+                </div>
+
+                <!-- CARTE CONCEPTUELLE INTERACTIVE N°1 : L'ARCHITECTURE DES DIX FAUTEUILS & LA COOPTATION -->
+                <section class="my-10 bg-[#fcfbf9] border border-academic-border rounded-2xl p-6 md:p-8 shadow-inner">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 border-b border-academic-border pb-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest font-bold text-gold-600">Carte conceptuelle interactive I</span>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Le nombre Dix, la cooptation et la convergence disciplinaire</h3>
+                        </div>
+                        <span class="text-xs text-academic-muted bg-white px-3 py-1 rounded-full border border-academic-border self-start md:self-center">
+                            <i class="fa-solid fa-hand-pointer text-burgundy-800 mr-1.5"></i>Survolez ou cliquez sur un élément du schéma
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Diagramme SVG Stylisé -->
+                        <div class="lg:col-span-7 flex justify-center">
+                            <svg id="svg-cercle-dix" viewBox="0 0 520 420" class="w-full max-w-[540px] h-auto select-none" role="img" aria-label="Schéma interactif des dix fauteuils et de la convergence disciplinaire">
+                                <defs>
+                                    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#fbe5e9" stop-opacity="0.6"/>
+                                        <stop offset="100%" stop-color="#fcfbf9" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                                        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#4a121e" flood-opacity="0.12"/>
+                                    </filter>
+                                </defs>
+
+                                <!-- Fond rayonnant -->
+                                <circle cx="260" cy="210" r="190" fill="url(#bgGlow)"/>
+                                
+                                <!-- Anneau de cooptation (Cercle d'or pointillé) -->
+                                <circle cx="260" cy="210" r="142" fill="none" stroke="#d4af37" stroke-width="1.75" stroke-dasharray="6 5"/>
+                                <circle cx="260" cy="210" r="102" fill="none" stroke="#e8e5e0" stroke-width="1"/>
+
+                                <!-- Lignes de convergence des disciplines vers le centre -->
+                                <g stroke="#8b2035" stroke-opacity="0.22" stroke-width="1.5">
+                                    <line x1="260" y1="68" x2="260" y2="145"/>
+                                    <line x1="343" y1="95" x2="298" y2="157"/>
+                                    <line x1="395" y1="166" x2="322" y2="190"/>
+                                    <line x1="395" y1="254" x2="322" y2="230"/>
+                                    <line x1="343" y1="325" x2="298" y2="263"/>
+                                    <line x1="260" y1="352" x2="260" y2="275"/>
+                                    <line x1="177" y1="325" x2="222" y2="263"/>
+                                    <line x1="125" y1="254" x2="198" y2="230"/>
+                                    <line x1="125" y1="166" x2="198" y2="190"/>
+                                    <line x1="177" y1="95" x2="222" y2="157"/>
+                                </g>
+
+                                <!-- Noyau Central : Amérique française & Héritage antique -->
+                                <g class="svg-node active" data-concept="noyau" tabindex="0" onclick="selectConcept1('noyau', this)">
+                                    <circle class="node-ring" cx="260" cy="210" r="64" fill="#6b1d2f" stroke="#d4af37" stroke-width="3" filter="url(#softShadow)"/>
+                                    <path class="node-icon" d="M242 184 c0-5 4-9 9-9 s9 4 9 9 c0 3-2 6-4 7 c5 2 8 6 8 11 h-26 c0-5 3-9 8-11 c-2-1-4-4-4-7 z M264 186 c0-4 3-7 7-7 s7 3 7 7 c0 2-1 5-3 6 c4 1 6 5 6 9 h-15 c0-4-1-7-4-9 c1-1 2-3 2-6 z" fill="#d4af37"/>
+                                    <text class="node-text" x="260" y="217" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#ffffff">SOCIÉTÉ</text>
+                                    <text class="node-text" x="260" y="233" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#ffffff">DES DIX</text>
+                                    <text x="260" y="249" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#fbf6e6" letter-spacing="0.8">10 FAUTEUILS</text>
+                                </g>
+
+                                <!-- Nœuds périphériques : Les disciplines & principes -->
+                                <g class="svg-node" data-concept="histoire" tabindex="0" onclick="selectConcept1('histoire', this)" transform="translate(260, 56)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <path class="node-icon" d="M-7 -12 h10 l4 4 v14 h-14 z M-4 -6 h8 M-4 -2 h8 M-4 2 h5" stroke="#8b2035" stroke-width="1.5" fill="none"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#2c2a29">Histoire</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="archives" tabindex="0" onclick="selectConcept1('archives', this)" transform="translate(352, 88)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <rect class="node-icon" x="-8" y="-11" width="16" height="12" rx="1.5" fill="none" stroke="#8b2035" stroke-width="1.5"/>
+                                    <line x1="-4" y1="-5" x2="4" y2="-5" stroke="#8b2035" stroke-width="1.5"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#2c2a29">Archives</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="litterature" tabindex="0" onclick="selectConcept1('litterature', this)" transform="translate(404, 165)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <path class="node-icon" d="M-9 -10 q9 3 9 0 q0 3 9 0 v12 q-9 3-9 0 q0 3-9 0 z" fill="none" stroke="#8b2035" stroke-width="1.5"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#2c2a29">Lettres</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="archeologie" tabindex="0" onclick="selectConcept1('archeologie', this)" transform="translate(404, 255)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <path class="node-icon" d="M-8 2 h16 M-6 -10 h12 M-4 -10 v12 M0 -10 v12 M4 -10 v12" stroke="#8b2035" stroke-width="1.5" fill="none"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#2c2a29">Archéologie</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="sociologie" tabindex="0" onclick="selectConcept1('sociologie', this)" transform="translate(352, 332)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <circle cx="-4" cy="-7" r="3" fill="#8b2035"/>
+                                    <circle cx="5" cy="-7" r="3" fill="#8b2035"/>
+                                    <path d="M-9 2 c0-4 10-4 10 0 M0 2 c0-4 10-4 10 0" stroke="#8b2035" stroke-width="1.5" fill="none"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#2c2a29">Sociologie</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="cooptation" tabindex="0" onclick="selectConcept1('cooptation', this)" transform="translate(260, 364)">
+                                    <circle class="node-ring" r="30" fill="#fdf2f4" stroke="#aa820a" stroke-width="2.2" filter="url(#softShadow)"/>
+                                    <path d="M-6 -6 l4 4 l8 -8" stroke="#aa820a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <text class="node-text" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#6b1d2f">Cooptation</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="musique" tabindex="0" onclick="selectConcept1('musique', this)" transform="translate(168, 332)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <path d="M-3 1 v-11 l9 -2 v11" stroke="#8b2035" stroke-width="1.5" fill="none"/>
+                                    <circle cx="-5" cy="1" r="2.5" fill="#8b2035"/>
+                                    <circle cx="4" cy="-1" r="2.5" fill="#8b2035"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#2c2a29">Musique</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="ethnologie" tabindex="0" onclick="selectConcept1('ethnologie', this)" transform="translate(116, 255)">
+                                    <circle class="node-ring" r="30" fill="#ffffff" stroke="#6b1d2f" stroke-width="2" filter="url(#softShadow)"/>
+                                    <circle cx="0" cy="-5" r="7" fill="none" stroke="#8b2035" stroke-width="1.5"/>
+                                    <path d="M-7 -5 h14 M0 -12 v14" stroke="#8b2035" stroke-width="1.2"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#2c2a29">Ethnologie</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="antiquite" tabindex="0" onclick="selectConcept1('antiquite', this)" transform="translate(116, 165)">
+                                    <circle class="node-ring" r="30" fill="#fdf2f4" stroke="#aa820a" stroke-width="2.2" filter="url(#softShadow)"/>
+                                    <text y="-2" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="#6b1d2f">X</text>
+                                    <text class="node-text" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#6b1d2f">Antiquité</text>
+                                </g>
+
+                                <g class="svg-node" data-concept="pluralite" tabindex="0" onclick="selectConcept1('pluralite', this)" transform="translate(168, 88)">
+                                    <circle class="node-ring" r="30" fill="#fdf2f4" stroke="#aa820a" stroke-width="2.2" filter="url(#softShadow)"/>
+                                    <path d="M-8 -7 h10 v7 h-6 l-4 3 z M2 -3 h7 v6 h-3 l-2 2 z" fill="none" stroke="#aa820a" stroke-width="1.4"/>
+                                    <text class="node-text" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#6b1d2f">Dialogue</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Panneau explicatif dynamique (Carte Conceptuelle 1) -->
+                        <div class="lg:col-span-5 bg-white border border-academic-border rounded-xl p-6 shadow-sm flex flex-col justify-between min-h-[290px]">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span id="c1-tag" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-burgundy-50 text-burgundy-800 border border-burgundy-200">
+                                        Principe fondateur
+                                    </span>
+                                    <span class="font-serif italic text-sm text-gold-600">Fauteuils I à X</span>
+                                </div>
+                                <h4 id="c1-title" class="font-serif text-2xl font-bold text-burgundy-800 mb-3">
+                                    L’Amérique française au cœur des dix regards
+                                </h4>
+                                <p id="c1-desc" class="text-sm text-academic-text leading-relaxed">
+                                    Depuis 1935, la Société réunit exactement dix titulaires autour d’un objet commun : l’histoire et la civilisation de l’Amérique française. Cette taille restreinte garantit une délibération rigoureuse, un échange soutenu entre pairs et une complémentarité des approches savantes.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
+                                <span id="c1-stat"><i class="fa-solid fa-landmark text-gold-600 mr-1.5"></i>Modèle académique éprouvé depuis 1935</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PARAGRAPHE 2 -->
+                <div class="space-y-5 font-serif text-xl leading-relaxed text-academic-text">
+                    <p>
+                        Les membres de la Société des Dix sont choisis par cooptation. Ils sont élus à vie, mais ils peuvent se retirer librement. Depuis sa création, la Société a accueilli plus de 50 spécialistes qui ont occupé les différents Fauteuils.
+                    </p>
+                </div>
+
+                <!-- PARAGRAPHE 3 -->
+                <div class="space-y-5 font-serif text-xl leading-relaxed text-academic-text mt-6">
+                    <p>
+                        Les Dix font connaître leurs travaux dans <em>Les Cahiers des Dix</em>, un recueil annuel existant depuis 1936. Les Cahiers sont publiés par les Éditions La Liberté de Québec. La Société des Dix n’est soutenue par aucune subvention et les Amis des Dix apportent une contribution non négligeable à son rayonnement. La Société remet chaque année le Prix des Dix qui honore une personne qui a œuvré, souvent dans l’ombre, à la connaissance historique sur l’Amérique française.
+                    </p>
+                </div>
+
+                <!-- CARTE CONCEPTUELLE INTERACTIVE N°2 : ÉCOSYSTÈME D'INDÉPENDANCE & DE RAYONNEMENT -->
+                <section class="mt-10 bg-[#fcfbf9] border border-academic-border rounded-2xl p-6 md:p-8 shadow-inner">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5 border-b border-academic-border pb-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest font-bold text-gold-600">Carte conceptuelle interactive II</span>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">L’Écosystème d’indépendance et de rayonnement</h3>
+                        </div>
+                        <span class="text-xs text-academic-muted bg-white px-3 py-1 rounded-full border border-academic-border self-start md:self-center">
+                            <i class="fa-solid fa-sliders text-burgundy-800 mr-1.5"></i>Survolez ou sélectionnez un pilier institutionnel
+                        </span>
+                    </div>
+
+                    <!-- Diagramme SVG architectural / institutionnel -->
+                    <div class="w-full overflow-x-auto">
+                        <svg viewBox="0 0 760 250" class="w-full min-w-[600px] h-auto select-none" role="img" aria-label="Diagramme des quatre piliers de diffusion et d'indépendance de la Société des Dix">
+                            <polygon points="380,12 60,58 700,58" fill="#6b1d2f" stroke="#d4af37" stroke-width="2"/>
+                            <text x="380" y="44" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" font-weight="700" fill="#fbf6e6" letter-spacing="1.5">
+                                AUTONOMIE INTELLECTUELLE &amp; FINANCIÈRE
+                            </text>
+
+                            <g stroke="#d4af37" stroke-width="2">
+                                <line x1="145" y1="58" x2="145" y2="82"/>
+                                <line x1="302" y1="58" x2="302" y2="82"/>
+                                <line x1="458" y1="58" x2="458" y2="82"/>
+                                <line x1="615" y1="58" x2="615" y2="82"/>
+                            </g>
+
+                            <!-- Pilier 1 : Les Cahiers des Dix -->
+                            <g class="eco-pillar active" data-pillar="cahiers" tabindex="0" onclick="selectConcept2('cahiers', this)">
+                                <rect class="pillar-card" x="72" y="82" width="146" height="128" rx="10" fill="#6b1d2f" stroke="#d4af37" stroke-width="2.5"/>
+                                <circle class="pillar-badge" cx="145" cy="112" r="16" fill="#d4af37"/>
+                                <path d="M138 106 h6 v12 h-6 z M146 106 h6 v12 h-6 z" fill="#4a121e"/>
+                                <text class="pillar-title" x="145" y="148" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#ffffff">Les Cahiers</text>
+                                <text class="pillar-title" x="145" y="165" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#ffffff">des Dix</text>
+                                <text class="pillar-sub" x="145" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#fbf6e6">Recueil annuel (1936)</text>
+                            </g>
+
+                            <!-- Pilier 2 : Éditions La Liberté -->
+                            <g class="eco-pillar" data-pillar="editions" tabindex="0" onclick="selectConcept2('editions', this)">
+                                <rect class="pillar-card" x="229" y="82" width="146" height="128" rx="10" fill="#ffffff" stroke="#e8e5e0" stroke-width="2"/>
+                                <circle class="pillar-badge" cx="302" cy="112" r="16" fill="#fdf2f4"/>
+                                <path d="M295 118 v-10 l7 -4 l7 4 v10 z" fill="none" stroke="#8b2035" stroke-width="1.6"/>
+                                <text class="pillar-title" x="302" y="148" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#6b1d2f">Éditions</text>
+                                <text class="pillar-title" x="302" y="165" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#6b1d2f">La Liberté</text>
+                                <text class="pillar-sub" x="302" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#656260">Diffusion à Québec</text>
+                            </g>
+
+                            <!-- Pilier 3 : Les Amis des Dix -->
+                            <g class="eco-pillar" data-pillar="amis" tabindex="0" onclick="selectConcept2('amis', this)">
+                                <rect class="pillar-card" x="385" y="82" width="146" height="128" rx="10" fill="#ffffff" stroke="#e8e5e0" stroke-width="2"/>
+                                <circle class="pillar-badge" cx="458" cy="112" r="16" fill="#fdf2f4"/>
+                                <circle cx="454" cy="109" r="3" fill="#8b2035"/>
+                                <circle cx="462" cy="109" r="3" fill="#8b2035"/>
+                                <path d="M449 118 c0-4 10-4 10 0 M457 118 c0-4 10-4 10 0" stroke="#8b2035" stroke-width="1.5" fill="none"/>
+                                <text class="pillar-title" x="458" y="148" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#6b1d2f">Les Amis</text>
+                                <text class="pillar-title" x="458" y="165" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#6b1d2f">des Dix</text>
+                                <text class="pillar-sub" x="458" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#656260">Soutien &amp; rayonnement</text>
+                            </g>
+
+                            <!-- Pilier 4 : Le Prix des Dix -->
+                            <g class="eco-pillar" data-pillar="prix" tabindex="0" onclick="selectConcept2('prix', this)">
+                                <rect class="pillar-card" x="542" y="82" width="146" height="128" rx="10" fill="#ffffff" stroke="#e8e5e0" stroke-width="2"/>
+                                <circle class="pillar-badge" cx="615" cy="112" r="16" fill="#fdf2f4"/>
+                                <circle cx="615" cy="110" r="5" fill="none" stroke="#aa820a" stroke-width="1.8"/>
+                                <path d="M612 115 l-2 5 l5 -2 l5 2 l-2 -5" fill="none" stroke="#aa820a" stroke-width="1.5"/>
+                                <text class="pillar-title" x="615" y="148" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#6b1d2f">Le Prix</text>
+                                <text class="pillar-title" x="615" y="165" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#6b1d2f">des Dix</text>
+                                <text class="pillar-sub" x="615" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#656260">Honneur annuel</text>
+                            </g>
+
+                            <rect x="60" y="222" width="640" height="14" rx="4" fill="#e8e5e0"/>
+                        </svg>
+                    </div>
+
+                    <!-- Détail interactif sous le diagramme architectural -->
+                    <div class="mt-4 bg-white border border-academic-border rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span id="c2-badge" class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Diffusion scientifique</span>
+                                <span class="text-gray-300">•</span>
+                                <h4 id="c2-title" class="font-serif text-xl font-bold text-burgundy-800">Les Cahiers des Dix (depuis 1936)</h4>
+                            </div>
+                            <p id="c2-desc" class="text-sm text-academic-text leading-relaxed">
+                                Publié sans interruption annuelle depuis 1936, ce recueil rassemble les études originales des dix titulaires. Chaque membre y livre le fruit de ses recherches inédites sur l’histoire politique, sociale, littéraire et culturelle du Québec et de l’Amérique française.
+                            </p>
+                        </div>
+                        <a id="c2-link" href="https://societedesdix.com/cahiers-numerises.html" class="shrink-0 px-4 py-2 bg-burgundy-50 hover:bg-burgundy-800 text-burgundy-800 hover:text-white border border-burgundy-200 rounded-lg text-xs font-semibold transition-colors flex items-center gap-2">
+                            <span id="c2-link-label">Explorer les Cahiers</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </section>
+
+            </article>
+        </main>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
+
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        }
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function setPageTitle(pageTitle) {
+            const titleEl = document.getElementById('current-page-title');
+            if (titleEl) titleEl.innerText = pageTitle;
+            logPageVisit(pageTitle);
+        }
+
+        // Données de la Carte Conceptuelle I (Cercle des Dix & Disciplines)
+        const concepts1 = {
+            noyau: {
+                tag: "Principe fondateur",
+                title: "L’Amérique française au cœur des dix regards",
+                desc: "Depuis 1935, la Société réunit exactement dix titulaires autour d’un objet commun : l’histoire et la civilisation de l’Amérique française. Cette taille restreinte garantit une délibération rigoureuse, un échange soutenu entre pairs et une complémentarité des approches savantes.",
+                stat: "Modèle académique éprouvé depuis 1935"
+            },
+            histoire: {
+                tag: "Discipline socle",
+                title: "L’Histoire du Québec et de l’Amérique française",
+                desc: "À l’origine, la Société rassemble des historiens de premier plan (tels Pierre-Georges Roy, Ægidius Fauteux ou Victor Morin) soucieux de documenter avec rigueur les sources de la Nouvelle-France, du Régime britannique et du Québec contemporain.",
+                stat: "Fondation historiographique en 1935"
+            },
+            archives: {
+                tag: "Science auxiliaire",
+                title: "Archivistique et critique des sources",
+                desc: "Dès ses débuts, la Société accorde une place centrale aux archivistes et conservateurs qui exhument, classent et préservent les manuscrits, actes notariés et fonds patrimoniaux indispensables à la mémoire collective.",
+                stat: "Valorisation des dépôts d’archives"
+            },
+            litterature: {
+                tag: "Ouverture disciplinaire",
+                title: "Histoire littéraire et critique des textes",
+                desc: "L’accueil de spécialistes des lettres enrichit la lecture historique par l’analyse des œuvres, des imprimés anciens, des périodiques et de l’imaginaire intellectuel de l’Amérique française.",
+                stat: "Dialogue entre histoire et littérature"
+            },
+            archeologie: {
+                tag: "Culture matérielle",
+                title: "Archéologie et patrimoine bâti",
+                desc: "L’apport des archéologues permet d’ancrer l’histoire dans la matérialité des lieux, des fouilles urbaines et rurales, révélant le quotidien des populations au-delà des seuls textes écrits.",
+                stat: "Enquête sur les traces matérielles"
+            },
+            sociologie: {
+                tag: "Sciences sociales",
+                title: "Sociologie et analyse des structures sociales",
+                desc: "L’intégration de sociologues apporte un éclairage sur les institutions, les mouvements sociaux, les représentations collectives et les transformations profondes de la société québécoise.",
+                stat: "Perspectives sociologiques sur la longue durée"
+            },
+            cooptation: {
+                tag: "Gouvernance",
+                title: "Cooptation et élection à vie",
+                desc: "Les titulaires sont élus par leurs pairs par cooptation lorsqu’un des dix Fauteuils devient vacant. Élus à vie, ils demeurent libres de se retirer, devenant alors membres émérites. Plus de 50 spécialistes ont ainsi occupé ces fauteuils depuis 1935.",
+                stat: "Plus de 50 titulaires depuis la création"
+            },
+            musique: {
+                tag: "Patrimoine immatériel",
+                title: "Musicologie et histoire des arts",
+                desc: "La présence de musiciens et d’historiens de l’art témoigne de la volonté d’embrasser toutes les expressions culturelles, des traditions musicales savantes et populaires aux arts visuels.",
+                stat: "Histoire culturelle élargie"
+            },
+            ethnologie: {
+                tag: "Traditions & Mémoire",
+                title: "Ethnologie et patrimoine vivant",
+                desc: "L’étude des traditions orales, des savoir-faire et des récits populaires complète l’historiographie officielle en restituant la voix des communautés francophones d’Amérique du Nord.",
+                stat: "Sauvegarde de la mémoire orale"
+            },
+            antiquite: {
+                tag: "Héritage classique",
+                title: "La tradition antique du nombre dix",
+                desc: "Depuis l’Antiquité, le nombre dix est reconnu comme l’équilibre idéal pour une compagnie savante : suffisamment large pour croiser des perspectives variées, assez restreint pour que chacun puisse s’exprimer pleinement.",
+                stat: "Filiation avec les académies classiques"
+            },
+            pluralite: {
+                tag: "Méthode collégiale",
+                title: "Pluralité des points de vue et expression libre",
+                desc: "Le format de dix fauteuils favorise une véritable collégialité : chaque membre dispose d’une tribune annuelle dans Les Cahiers des Dix et participe activement aux débats de la Société.",
+                stat: "10 voix complémentaires chaque année"
+            }
+        };
+
+        function selectConcept1(key, el) {
+            document.querySelectorAll('#svg-cercle-dix .svg-node').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+
+            const data = concepts1[key];
+            if (!data) return;
+            document.getElementById('c1-tag').innerText = data.tag;
+            document.getElementById('c1-title').innerText = data.title;
+            document.getElementById('c1-desc').innerText = data.desc;
+            document.getElementById('c1-stat').innerHTML = `<i class="fa-solid fa-landmark text-gold-600 mr-1.5"></i>${data.stat}`;
+        }
+
+        // Données de la Carte Conceptuelle II (Écosystème)
+        const concepts2 = {
+            cahiers: {
+                badge: "Diffusion scientifique",
+                title: "Les Cahiers des Dix (depuis 1936)",
+                desc: "Publié sans interruption annuelle depuis 1936, ce recueil rassemble les études originales des dix titulaires. Chaque membre y livre le fruit de ses recherches inédites sur l’histoire politique, sociale, littéraire et culturelle du Québec et de l’Amérique française.",
+                link: "https://societedesdix.com/cahiers-numerises.html",
+                linkLabel: "Explorer les Cahiers"
+            },
+            editions: {
+                badge: "Partenariat éditorial",
+                title: "Les Éditions La Liberté de Québec",
+                desc: "Les Cahiers des Dix sont publiés à Québec par les Éditions La Liberté, assurant la pérennité matérielle, la qualité éditoriale et la diffusion auprès des bibliothèques, chercheurs et lecteurs passionnés d’histoire.",
+                link: "https://societedesdix.com/bon-de-commande.html",
+                linkLabel: "Commander un numéro"
+            },
+            amis: {
+                badge: "Mécénat citoyen",
+                title: "Les Amis des Dix et l’indépendance financière",
+                desc: "La Société des Dix n’est soutenue par aucune subvention gouvernementale. Cette totale liberté repose sur l’engagement de ses membres et sur la contribution précieuse des Amis des Dix, qui soutiennent activement son rayonnement.",
+                link: "https://societedesdix.com/amis-des-dix.html",
+                linkLabel: "Découvrir les Amis des Dix"
+            },
+            prix: {
+                badge: "Reconnaissance annuelle",
+                title: "Le Prix des Dix",
+                desc: "Remis chaque année, le Prix des Dix honore une personne qui a œuvré avec dévouement — souvent dans l’ombre des grandes institutions — à l’avancement et à la transmission de la connaissance historique sur l’Amérique française.",
+                link: "https://societedesdix.com/prix-des-dix.html",
+                linkLabel: "Voir les lauréats du Prix"
+            }
+        };
+
+        function selectConcept2(key, el) {
+            document.querySelectorAll('.eco-pillar').forEach(p => {
+                p.classList.remove('active');
+                p.querySelector('.pillar-card').setAttribute('fill', '#ffffff');
+                p.querySelector('.pillar-card').setAttribute('stroke', '#e8e5e0');
+                p.querySelector('.pillar-badge').setAttribute('fill', '#fdf2f4');
+                p.querySelectorAll('.pillar-title').forEach(t => t.setAttribute('fill', '#6b1d2f'));
+                p.querySelector('.pillar-sub').setAttribute('fill', '#656260');
+            });
+
+            el.classList.add('active');
+            el.querySelector('.pillar-card').setAttribute('fill', '#6b1d2f');
+            el.querySelector('.pillar-card').setAttribute('stroke', '#d4af37');
+            el.querySelector('.pillar-badge').setAttribute('fill', '#d4af37');
+            el.querySelectorAll('.pillar-title').forEach(t => t.setAttribute('fill', '#ffffff'));
+            el.querySelector('.pillar-sub').setAttribute('fill', '#fbf6e6');
+
+            const data = concepts2[key];
+            if (!data) return;
+            document.getElementById('c2-badge').innerText = data.badge;
+            document.getElementById('c2-title').innerText = data.title;
+            document.getElementById('c2-desc').innerText = data.desc;
+            document.getElementById('c2-link').href = data.link;
+            document.getElementById('c2-link-label').innerText = data.linkLabel;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // Affichage au survol (et au focus) sur la Carte conceptuelle I
+            document.querySelectorAll('#svg-cercle-dix .svg-node').forEach((node) => {
+                const key = node.getAttribute('data-concept');
+                if (!key) return;
+                node.addEventListener('mouseenter', () => selectConcept1(key, node));
+                node.addEventListener('focus', () => selectConcept1(key, node));
+            });
+
+            // Affichage au survol (et au focus) sur la Carte conceptuelle II
+            document.querySelectorAll('.eco-pillar').forEach((pillar) => {
+                const key = pillar.getAttribute('data-pillar');
+                if (!key) return;
+                pillar.addEventListener('mouseenter', () => selectConcept2(key, pillar));
+                pillar.addEventListener('focus', () => selectConcept2(key, pillar));
+            });
+
+            logPageVisit('Historique depuis 1935');
+        });
+    </script>
+</body>
+</html>
