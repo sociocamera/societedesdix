@@ -254,7 +254,7 @@
                 <!-- RANGÉE 2 : GRAPHIQUE TEMPOREL (GAUCHE) & TAUX D'ATTEINTE MENSUELLE (DROITE) -->
                 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     
-                    <!-- Case Gauche (8 colonnes) : Graphe du temps à barres verticales (E5:F16) -->
+                    <!-- Case Gauche (8 colonnes) : Graphe du temps à barres verticales -->
                     <div class="lg:col-span-8 bg-white rounded-2xl border border-academic-border p-6 md:p-7 academic-shadow flex flex-col justify-between">
                         <div class="flex items-center justify-between border-b border-academic-border pb-4 mb-5">
                             <div>
@@ -548,7 +548,7 @@
                 },
                 {
                     nom: "Taux d'atteinte vs mois précédent",
-                    base: "Mois courant (F3) ÷ Mois précédent (F4)",
+                    base: "Mois courant (F3) ÷ Mois précédent",
                     valeur: `${ind.tauxAtteintePrecedent}%`,
                     note: `${periodes.moisCourant} sur ${periodes.moisPrecedent} consultations`
                 },
@@ -560,13 +560,13 @@
                 },
                 {
                     nom: "Poids de la journée dans le mois courant",
-                    base: "Aujourd'hui (F2) ÷ Mois courant (F3)",
+                    base: "Aujourd'hui (F2) ÷ Mois courant",
                     valeur: `${partAujourdhuiMois}%`,
                     note: `Contribution des ${periodes.aujourdhui} consultations du jour`
                 },
                 {
                     nom: "Part du mois courant dans le bilan annuel",
-                    base: "Mois courant (F3) ÷ Cumul annuel",
+                    base: "Mois courant ÷ Cumul annuel",
                     valeur: `${ind.partMoisCourantAnnuel}%`,
                     note: "Poids relatif du mois en cours sur l'ensemble de l'année"
                 }
