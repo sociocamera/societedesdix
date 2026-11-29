@@ -251,29 +251,6 @@
                 </div>
             </section>
 
-            <!-- 2. BARRE DE NAVIGATION THÉMATIQUE & RECHERCHE ICONOGRAPHIQUE -->
-            <section class="bg-white rounded-2xl border border-academic-border p-4 md:p-5 academic-shadow space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-burgundy-800 flex items-center gap-2">
-                            <i class="fa-solid fa-compass text-gold-500"></i>
-                            Explorer par thématique ou sujet traité
-                        </h3>
-                        <p class="text-xs text-academic-muted">Sélectionnez un domaine historique ou utilisez la recherche rapide</p>
-                    </div>
-
-                    <!-- Champ de recherche -->
-                    <div class="relative w-full md:w-72">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                        <input type="text" id="video-search" oninput="filterVideos()" placeholder="Rechercher un sujet, un lieu, un nom..." class="w-full pl-9 pr-4 py-2 text-xs bg-[#fcfbf9] border border-academic-border rounded-full focus:outline-none focus:border-burgundy-800 transition-colors">
-                    </div>
-                </div>
-
-                <!-- Filtres avec icônes représentatives -->
-                <div id="category-filters" class="flex flex-wrap gap-2 pt-1">
-                    <!-- Généré dynamiquement par JS -->
-                </div>
-            </section>
 
             <!-- 3. SLIDER VIDÉO INTERACTIF (CARROUSEL HORIZONTAL) -->
             <section class="space-y-4">
@@ -303,6 +280,31 @@
                     <!-- Cartes vidéo injectées dynamiquement -->
                 </div>
             </section>
+
+            <!-- 2. BARRE DE NAVIGATION THÉMATIQUE & RECHERCHE ICONOGRAPHIQUE -->
+            <section class="bg-white rounded-2xl border border-academic-border p-4 md:p-5 academic-shadow space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy-800 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-gold-500"></i>
+                            Explorer par thématique ou sujet traité
+                        </h3>
+                        <p class="text-xs text-academic-muted">Sélectionnez un domaine historique ou utilisez la recherche rapide</p>
+                    </div>
+
+                    <!-- Champ de recherche -->
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                        <input type="text" id="video-search" oninput="filterVideos()" placeholder="Rechercher un sujet, un lieu, un nom..." class="w-full pl-9 pr-4 py-2 text-xs bg-[#fcfbf9] border border-academic-border rounded-full focus:outline-none focus:border-burgundy-800 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Filtres avec icônes représentatives -->
+                <div id="category-filters" class="flex flex-wrap gap-2 pt-1">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+            </section>
+
 
         </main>
     </div>
