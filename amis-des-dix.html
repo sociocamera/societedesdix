@@ -47,72 +47,12 @@
         }
     </script>
     <style>
-        /* Animation de transition douce pour les vues */
         .fade-in {
             animation: fadeIn 0.3s ease-in-out forwards;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Carte conceptuelle : vignettes circulaires agrandies des membres */
-        .fauteuil-node {
-            cursor: pointer;
-        }
-        .fauteuil-node:focus {
-            outline: none;
-        }
-        .membre-ring {
-            transition: stroke 0.2s ease, stroke-width 0.2s ease;
-        }
-        .membre-halo {
-            transition: opacity 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
-        }
-        .fauteuil-node:hover .membre-ring,
-        .fauteuil-node:focus .membre-ring,
-        .fauteuil-node.is-active .membre-ring {
-            stroke: #c59b27;
-            stroke-width: 3.8;
-        }
-        .fauteuil-node:hover .membre-halo,
-        .fauteuil-node:focus .membre-halo,
-        .fauteuil-node.is-active .membre-halo {
-            opacity: 1;
-            stroke: #c59b27;
-            stroke-width: 2;
-        }
-        .fauteuil-badge {
-            transition: fill 0.2s ease;
-        }
-        .fauteuil-node:hover .fauteuil-badge,
-        .fauteuil-node:focus .fauteuil-badge,
-        .fauteuil-node.is-active .fauteuil-badge {
-            fill: #c59b27;
-        }
-        .fauteuil-node:hover .fauteuil-badge-text,
-        .fauteuil-node:focus .fauteuil-badge-text,
-        .fauteuil-node.is-active .fauteuil-badge-text {
-            fill: #2c2a29;
-        }
-        .membre-label-bg {
-            transition: fill 0.2s ease, stroke 0.2s ease;
-        }
-        .fauteuil-node:hover .membre-label-bg,
-        .fauteuil-node:focus .membre-label-bg,
-        .fauteuil-node.is-active .membre-label-bg {
-            fill: #fdf2f4;
-            stroke: #c59b27;
-        }
-
-        .connector-line {
-            transition: stroke 0.22s ease, stroke-width 0.22s ease, opacity 0.22s ease;
-        }
-        .connector-line.is-active {
-            stroke: #c59b27;
-            stroke-width: 2.8;
-            stroke-dasharray: none;
-            opacity: 1;
         }
     </style>
 </head>
@@ -125,9 +65,9 @@
         <div class="flex flex-col">
             <!-- Branding / Logo -->
             <div class="p-6 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
-                <div class="w-16 h-16 rounded-full bg-burgundy-800 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-3 shadow-md border-2 border-gold-400/40">
-                    X
-                </div>
+<a href="https://societedesdix.com" title="Aller sur societedesdix.com" aria-label="Aller sur societedesdix.com" class="w-9 h-9 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-gold-400 flex items-center justify-center font-serif text-lg font-bold shadow-sm border border-gold-400/40 transition-colors shrink-0">
+    X
+</a>
                 <h1 class="font-serif text-2xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
                 <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold mt-1">Depuis 1935</p>
                 <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
@@ -135,13 +75,11 @@
 
             <!-- Navigation Principale -->
             <nav class="p-4 overflow-y-auto max-h-[calc(100vh-250px)] space-y-1 text-sm">
-                <!-- Accueil -->
                 <button onclick="setPageTitle('Accueil')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
                     <i class="fa-solid font-normal fa-house w-5 text-center text-burgundy-800"></i>
                     <span>Accueil</span>
                 </button>
 
-                <!-- Menu Déroulant: Société des Dix -->
                 <div class="space-y-1">
                     <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                         <div class="flex items-center gap-3">
@@ -152,14 +90,13 @@
                     </button>
                     <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
                         <a href="https://societedesdix.com/historique.html?titre=Historique%20depuis%201935" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%20<span class='annee-courante'></span>" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en <span class="annee-courante"></span></a>
+                        <a href="https://societedesdix.com/dix-fauteuils.html?titre=La%20Soci%C3%A9t%C3%A9%20des%20Dix%20en%202026" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
                         <a href="https://societedesdix.com/membres-emerites.html?titre=Membres%20%C3%A9m%C3%A9rites%20et%20associ%C3%A9s" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
                         <a href="https://societedesdix.com/prix-des-dix.html?titre=Le%20prix%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
                         <a href="https://societedesdix.com/amis-des-dix.html?titre=Les%20amis%20des%20Dix" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
                     </div>
                 </div>
 
-                <!-- Menu Déroulant: Les Cahiers des Dix -->
                 <div class="space-y-1">
                     <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                         <div class="flex items-center gap-3">
@@ -175,30 +112,20 @@
                     </div>
                 </div>
 
-                <!-- La recherche des Dix -->
-                <a href="https://societedesdix.com/recherche-des-dix.html?titre=La%20recherche%20des%20Dix%20%28Chroniques%29" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                    <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
-                    <span>La recherche des Dix</span>
-                </a>
-
-                <!-- Événements -->
-                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/evenements-des-dix.html?titre=%C3%89v%C3%A9nements%20acad%C3%A9miques" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
                     <span>Événements</span>
                 </a>
 
-                <!-- Vidéos -->
-                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/videos-des-dix.html?titre=Vid%C3%A9os%20%26%20Conf%C3%A9rences" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
 
-                <!-- Nous joindre -->
-                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <a href="https://societedesdix.com/contacter.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
                     <span>Nous joindre</span>
                 </a>
-
             </nav>
         </div>
 
@@ -219,7 +146,7 @@
         <header class="h-16 bg-white border-b border-academic-border px-8 flex items-center justify-between shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-4">
                 <span id="current-page-title" class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide">
-                    La Société des Dix en <span class="annee-courante"></span>
+                    Accueil
                 </span>
                 <span class="hidden md:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium">
                     Société d'histoire et d'érudition
@@ -232,7 +159,6 @@
                     <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
                     <span>Soutenir la recherche des Dix</span>
                 </a>
-
                 <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
                     <i class="fa-solid fa-envelope text-gold-400"></i>
                     <span>Contact et abonnement</span>
@@ -243,140 +169,257 @@
             </div>
         </header>
 
-        <!-- ESPACE DE CONTENU DYNAMIQUE (ZONE D'AFFICHAGE) -->
-        <main class="flex-1 overflow-y-auto p-6 md:p-8" id="main-content">
-            <section id="section-composition-2026" class="fade-in bg-white rounded-2xl border border-academic-border p-6 md:p-8 shadow-sm space-y-6">
-                <!-- En-tête de la section -->
-                <div class="border-b border-academic-border pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                    <div class="max-w-3xl space-y-1.5">
-                        <span class="inline-flex items-center gap-1.5 text-xs uppercase font-semibold tracking-widest text-gold-600 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                            <i class="fa-solid fa-diagram-project"></i> Composition actuelle
-                        </span>
-                        <h2 class="font-serif text-3xl font-bold text-burgundy-800">
-                            La Société des Dix en <span class="annee-courante"></span>
-                        </h2>
-                        <p class="text-sm text-academic-muted leading-relaxed">
-                            Découvrez les dix membres actuels de la Société occupant les fauteuils en ordre numérique croissant. Passez la souris ou cliquez sur la vignette d'un membre autour du centre pour consulter sa biographie détaillée à droite.
-                        </p>
-                    </div>
-                    <div class="text-xs text-academic-muted bg-[#fcfbf9] border border-academic-border rounded-lg px-3.5 py-2 shrink-0">
-                        <i class="fa-solid fa-mouse-pointer text-burgundy-800 mr-1.5"></i>
-                        Survol ou clic sur un membre (#1 à #10)
-                    </div>
+        <!-- ZONE D'AFFICHAGE -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 fade-in" id="main-content">
+
+            <!-- CARTE CONCEPTUELLE ÉLABORÉE (PERSONNES, OBJETS, CONTEXTE) -->
+            <section class="bg-white border border-academic-border rounded-2xl p-6 md:p-8 shadow-sm">
+                <div class="mb-6">
+                    <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold">L'appui à la recherche</p>
+                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800 mt-1">
+                        Les amis des Dix
+                    </h3>
+                    <p class="text-sm text-academic-muted mt-1">
+                        Des citoyens intéressés et motivés par l'avancement des connaissance.
+                    </p>
                 </div>
 
-                <!-- Disposition : Carte conceptuelle (gauche) + Case biographique dédiée (droite) -->
-                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-                    
-                    <!-- CARTE CONCEPTUELLE INTERACTIVE SVG ÉLARGIE (7 colonnes) -->
-                    <div class="xl:col-span-7 relative bg-[#fcfbf9] rounded-2xl border border-academic-border p-3 md:p-4">
-                        
-                        <!-- FICHE PERMANENTE DU DOMAINE D'EXPERTISE DANS LE COIN SUPÉRIEUR DROIT -->
-                        <div id="hover-expertise-badge" aria-live="polite" class="pointer-events-none absolute top-4 right-4 z-10 opacity-100 translate-y-0 transition-all duration-200 bg-white/95 backdrop-blur-sm border border-gold-400 shadow-md rounded-xl px-3.5 py-2 max-w-[260px]">
-                            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-gold-600">
-                                <i class="fa-solid fa-award text-burgundy-800"></i>
-                                <span id="hover-expertise-fauteuil">Fauteuil #1 • Chantal Savoie</span>
-                            </div>
-                            <p id="hover-expertise-text" class="text-xs font-semibold text-burgundy-800 leading-snug mt-0.5">
-                                Lettres & culture des femmes
-                            </p>
+                <!-- Nœud Central -->
+                <div class="flex flex-col items-center mb-8">
+                    <div class="w-full max-w-2xl bg-burgundy-800 text-white rounded-2xl p-5 shadow-md border-2 border-gold-400 text-center relative">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-burgundy-900 text-gold-400 text-xl mb-2 border border-gold-400/50">
+                            <i class="fa-solid fa-landmark"></i>
                         </div>
-
-                        <svg id="carte-conceptuelle-dix" viewBox="0 0 1120 980" class="w-full h-auto select-none" role="img" aria-label="Carte conceptuelle interactive de la Société des Dix">
-                            <defs>
-                                <radialGradient id="centreGlow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#6b1d2f" />
-                                    <stop offset="82%" stop-color="#4a121e" />
-                                    <stop offset="100%" stop-color="#350b14" />
-                                </radialGradient>
-                                <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                    <circle cx="2" cy="2" r="1" fill="#e2dcd2" opacity="0.7" />
-                                </pattern>
-                                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-                                    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2c2a29" flood-opacity="0.1" />
-                                </filter>
-                                <!-- Clips circulaires générés dynamiquement pour chaque vignette -->
-                                <g id="concept-clip-paths"></g>
-                            </defs>
-
-                            <!-- Fond subtil et anneaux orbitaux élargis -->
-                            <rect x="0" y="0" width="1120" height="980" rx="16" fill="url(#dotGrid)" />
-                            <circle cx="560" cy="490" r="382" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.55" />
-                            <circle cx="560" cy="490" r="185" fill="none" stroke="#e8e5e0" stroke-width="1.5" />
-
-                            <!-- Liaisons générées dynamiquement entre le centre (560, 490) et les 10 membres -->
-                            <g id="concept-connectors"></g>
-
-                            <!-- NŒUD CENTRAL : SOCIÉTÉ DES DIX -->
-                            <g transform="translate(560, 490)" filter="url(#softShadow)">
-                                <circle cx="0" cy="0" r="96" fill="#ffffff" stroke="#d4af37" stroke-width="2" />
-                                <circle cx="0" cy="0" r="87" fill="url(#centreGlow)" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.65" />
-                                <path d="M -14 -47 L 14 -47 L 10 -37 L -10 -37 Z" fill="#d4af37" opacity="0.9" />
-                                <text x="0" y="-13" text-anchor="middle" fill="#d4af37" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">
-                                    DEPUIS 1935
-                                </text>
-                                <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-family="'Cormorant Garamond', Georgia, serif" font-size="19" font-weight="700" letter-spacing="0.8">
-                                    SOCIÉTÉ
-                                </text>
-                                <text x="0" y="32" text-anchor="middle" fill="#ffffff" font-family="'Cormorant Garamond', Georgia, serif" font-size="19" font-weight="700" letter-spacing="0.8">
-                                    DES DIX
-                                </text>
-                                <text x="0" y="53" text-anchor="middle" fill="#f3e5ab" font-family="Inter, sans-serif" font-size="11" font-weight="500">
-                                    10 fauteuils • <tspan class="annee-courante"></tspan>
-                                </text>
-                            </g>
-
-                            <!-- GROUPE DES 10 VIGNETTES CIRCULAIRES GÉNÉRÉ DYNAMIQUEMENT -->
-                            <g id="concept-fauteuils"></g>
-                        </svg>
+                        <h4 class="font-serif text-2xl font-bold tracking-wide">Société des Dix</h4>
+                        <p class="text-xs md:text-sm text-burgundy-100 mt-1">
+                            Des axes qui permettent de soutenir la recherche
+                        </p>
                     </div>
+                    <div class="w-0.5 h-8 bg-gold-500"></div>
+                    <div class="w-full max-w-6xl h-0.5 bg-academic-border hidden lg:block"></div>
+                </div>
 
-                    <!-- CASE DÉDIÉE À DROITE : BIOGRAPHIE DE L'OCCUPANT (5 colonnes) -->
-                    <aside id="biographie-panel" aria-live="polite" class="xl:col-span-5 bg-[#fcfbf9] rounded-2xl border border-academic-border p-6 shadow-sm flex flex-col justify-between min-h-[540px] max-h-[840px]">
-                        <div class="space-y-4 overflow-y-auto pr-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <span id="bio-fauteuil-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-burgundy-800 text-gold-400 px-3 py-1 rounded-full shadow-sm">
-                                    <i class="fa-solid fa-chair text-[11px]"></i> Fauteuil #1
-                                </span>
-                                <span id="bio-contexte-tag" class="text-[11px] font-medium text-academic-muted bg-white border border-academic-border px-2.5 py-0.5 rounded-full">
-                                    Lettres & culture des femmes
-                                </span>
-                            </div>
+                <!-- Quatre Colonnes : Nouvel Axe I à gauche + Trois Axes existants -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                            <div class="flex items-center gap-4 pt-1">
-                                <img id="bio-portrait" src="https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz" alt="Portrait de Chantal Savoie" class="w-16 h-16 rounded-full object-cover border-2 border-gold-400/70 shadow-sm shrink-0 bg-gray-200">
+                    <!-- NOUVEL AXE I (À GAUCHE) : SOUTENIR LA RECHERCHE -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
                                 <div>
-                                    <h3 id="bio-nom" class="font-serif text-2xl font-bold text-burgundy-800 leading-tight">
-                                        Chantal Savoie
-                                    </h3>
-                                    <p id="bio-discipline" class="text-xs font-medium text-gold-600 mt-0.5">
-                                        Membre titulaire • Fauteuil #1
-                                    </p>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">AXE I</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Votre soutien est essentiel</h5>
                                 </div>
                             </div>
 
-                            <div class="w-14 h-0.5 bg-gold-400"></div>
+                            <div class="space-y-3.5 text-sm">
+                                <!-- Sous-case 1 : Bouton et mention PayPal -->
+                                <div class="p-3.5 rounded-xl bg-white border border-academic-border text-center">
+                                    <a href="https://www.paypal.com/ncp/payment/FX4BGSH3UZBKY" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-2 text-xs">
+                                        <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                                        <span>Soutenir les Dix</span>
+                                    </a>
+                                    <p class="text-xs text-academic-muted mt-2.5">
+                                        Transaction sécurisée via PayPal.
+                                    </p>
+                                </div>
 
-                            <div id="bio-texte" class="text-sm text-gray-700 leading-relaxed space-y-3 text-justify">
-                                <!-- Injecté dynamiquement -->
+                                <!-- Sous-case 2 : Pourquoi contribuer -->
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-question text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Pourquoi contribuer</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            La Société des Dix n'est soutenue par aucune subvention. Votre appui aide à faire vivre la recherche historique sur le Québec et l'Amérique française ainsi que le rayonnement des travaux des Dix.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Sous-case 3 : Comment contribuer -->
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-arrow-right-to-bracket text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Comment contribuer</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Cliquez sur le bouton « Soutenir les Dix » ci-dessus pour effectuer un versement en ligne de manière simple et sécurisée via la plateforme PayPal.
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="pt-4 mt-4 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
-                            <span id="bio-navigation-hint">Fauteuil actif : #1 sur 10</span>
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="stepFauteuil(-1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Fauteuil précédent">
-                                    <i class="fa-solid fa-chevron-left"></i>
-                                </button>
-                                <button type="button" onclick="stepFauteuil(1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Fauteuil suivant">
-                                    <i class="fa-solid fa-chevron-right"></i>
-                                </button>
+                        <div class="mt-4 pt-3 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span><i class="fa-solid fa-shield-halved text-gold-600 mr-1"></i> PayPal</span>
+                            <span><i class="fa-solid fa-graduation-cap text-burgundy-800 mr-1"></i> Recherche</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIER 1 : PERSONNES -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-user-group"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Axe II</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Personnes &amp; Disciplines</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-graduation-cap text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Historiens québécois &amp; Spécialistes pluridisciplinaires</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            À l'origine une académie d'historiens québécois, élargie au fil des ans à d'autres spécialistes intéressés par l'histoire : archivistes, littéraires, musiciens, archéologues, sociologues, etc.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-handshake text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Cooptation, élection à vie &amp; + de 50 spécialistes</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Membres choisis par cooptation, élus à vie mais pouvant se retirer librement. Plus de 50 spécialistes ont occupé les différents Fauteuils depuis la création.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-heart-handshake text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Les amis des Dix &amp; Lauréat du Prix des Dix</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Les Amis des Dix apportent une contribution non négligeable au rayonnement. Chaque année, le Prix des Dix honore une personne ayant œuvré, souvent dans l'ombre, à la connaissance historique sur l'Amérique française.
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </aside>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex flex-wrap gap-1.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Historiens</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Archivistes</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Littéraires</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Musiciens</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Archéologues</span>
+                            <span class="px-2 py-0.5 rounded bg-burgundy-50 text-burgundy-800 font-medium">Sociologues</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIER 2 : OBJETS & RÉALISATIONS -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Axe III</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Objets &amp; Publications</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-chair text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Les différents Fauteuils (Groupe de dix)</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Occupés par plus de 50 spécialistes depuis 1935, dans un groupe de dix membres choisi pour varier les points de vue et permettre à tous de s'exprimer.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-book text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Les Cahiers des Dix (depuis 1936)</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Recueil annuel faisant connaître les travaux des Dix depuis 1936, publié par les Éditions La Liberté de Québec.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-award text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Le Prix des Dix</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Remis chaque année pour honorer une personne ayant œuvré, souvent dans l'ombre, à la connaissance historique sur l'Amérique française.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span><i class="fa-solid fa-calendar text-gold-600 mr-1"></i> Cahiers : depuis 1936</span>
+                            <span><i class="fa-solid fa-trophy text-gold-600 mr-1"></i> Prix annuel</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIER 3 : CONTEXTE & TRADITION -->
+                    <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-5 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-compass"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Axe IV</span>
+                                    <h5 class="font-serif text-xl font-bold text-burgundy-800">Contexte &amp; Tradition</h5>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-map-location-dot text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Recherche sur l'Amérique française &amp; Québec</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Fondée en 1935 ; travaux axés sur l'Amérique française et publiés à Québec par les Éditions La Liberté.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-scroll text-gold-600 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Tradition antique des académies à dix membres</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            Depuis l'Antiquité, le groupe de dix membres s'est imposé comme idéal pour varier les points de vue et permettre à tous de s'exprimer.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-academic-border flex items-start gap-3">
+                                    <i class="fa-solid fa-coins text-burgundy-800 mt-1 shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-academic-text">Absence de subvention &amp; Rayonnement</p>
+                                        <p class="text-xs text-academic-muted mt-0.5">
+                                            La Société n'est soutenue par aucune subvention ; Les amis des Dix contribuent de façon non négligeable à son rayonnement.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span><i class="fa-solid fa-landmark text-gold-600 mr-1"></i> Fondée en 1935</span>
+                            <span><i class="fa-solid fa-ban text-burgundy-800 mr-1"></i> Aucune subvention</span>
+                        </div>
+                    </div>
 
                 </div>
             </section>
+
         </main>
     </div>
 
@@ -405,20 +448,8 @@
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
-        function appliquerHorodateurAnnee() {
-            const anneeActuelle = String(new Date().getFullYear());
-            document.querySelectorAll('.annee-courante').forEach((el) => {
-                el.textContent = anneeActuelle;
-            });
-            document.querySelectorAll('a[href*="2026"]').forEach((link) => {
-                link.href = link.href.replace(/2026/g, encodeURIComponent(anneeActuelle));
-            });
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
-            appliquerHorodateurAnnee();
-            const anneeActuelle = new Date().getFullYear();
-            logPageVisit(`La Société des Dix en ${anneeActuelle}`);
+            logPageVisit('Accueil');
         });
 
         function toggleSubmenu(id) {
@@ -438,287 +469,6 @@
             document.getElementById('current-page-title').innerText = pageTitle;
             logPageVisit(pageTitle);
         }
-
-        // Données des 10 fauteuils en ordre numérique croissant
-        const fauteuilsDix = [
-            {
-                id: 1,
-                fauteuil: "Fauteuil #1",
-                nom: "Chantal Savoie",
-                nomCourtLigne1: "Chantal",
-                nomCourtLigne2: "Savoie",
-                contexte: "Lettres & culture des femmes",
-                img: "https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz",
-                bio: `* Fauteuil précédemment occupé par Simon Langlois (2007), Pierre Trépanier (1988), Philippe Sylvain (1969), Gérard Malchelosse (1935).\n\nChantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec, dont elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) parus aux Presses de l’Université Laval.\n\nChantal Savoie signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.`
-            },
-            {
-                id: 2,
-                fauteuil: "Fauteuil #2",
-                nom: "Jean-François Palomino",
-                nomCourtLigne1: "J.-F.",
-                nomCourtLigne2: "Palomino",
-                contexte: "Cartographie & Nouvelle-France",
-                img: "https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Victor Morin (1935), Louis-Philippe Audet (1959), Lucien Campeau (1973), Mireille Barrière (1998), Yvan Lamonde (2000), Andrée Fortin (2015).\n\nProfesseur au Département d’histoire de l’Université du Québec à Montréal, Jean-François Palomino est spécialiste de la cartographie de la Nouvelle-France. Détenteur d’un doctorat en histoire à l’Université de Montréal, il se mérite en 2019 le prix Louise-Dechêne de l’Institut d’histoire de l’Amérique française. Membre de la Commission de toponymie du Québec et du Centre de recherche interuniversitaire sur les humanités numériques, il a occupé les postes de cartothécaire et de coordonnateur à Bibliothèque et Archives nationales du Québec entre 2000 et 2023. Dans ces fonctions, il a contribué à l’enrichissement et à la valorisation des collections patrimoniales, tout en développant des projets de recherche et de diffusion numérique. Avec Raymonde Litalien et Denis Vaugeois, il est co-auteur du livre La mesure d’un continent : atlas historique de l’Amérique du Nord, 1492-1814, récipiendaire du prix Marcel-Couture et du prix Hercule-Catenacci. Il publie en 2026 aux éditions Boréal le livre Cartographier la Nouvelle-France : le savoir géographique au service de l’État (1534-1744).`
-            },
-            {
-                id: 3,
-                fauteuil: "Fauteuil #3",
-                nom: "Christian Blais",
-                nomCourtLigne1: "Christian",
-                nomCourtLigne2: "Blais",
-                contexte: "Histoire politique & parlementaire",
-                img: "https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Gilles Gallichan (1993), Luc Lacourcière (1967), Léo-Paul Desrosiers (1941), Ægidius Fauteux (1935).\n\nChristian Blais est originaire de Carleton-sur-Mer, en Gaspésie. Diplômé en histoire à l’Université de Montréal et à l’Université Laval. Depuis 2002, il est historien à la Bibliothèque de l’Assemblée nationale, où il a notamment travaillé au programme de reconstitution des débats parlementaires antérieurs à 1963. Il est membre de la Société des Dix depuis 2019.\n\nSpécialiste de l’histoire politique et parlementaire du XVIIIe siècle, ses recherches sur le Québec couvrent également l’époque de la Nouvelle-France ainsi que l’État libéral moderne depuis le XIXe siècle jusqu’à nos jours.`
-            },
-            {
-                id: 4,
-                fauteuil: "Fauteuil #4",
-                nom: "Denys Delâge",
-                nomCourtLigne1: "Denys",
-                nomCourtLigne2: "Delâge",
-                contexte: "Alliances & histoire autochtone",
-                img: "https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Roger Le Moine (1988), Raymond Douville (1948), É.-Z. Massicotte (1935).\n\nDenys Delâge est membre de la Société des Dix depuis décembre 2004. Historien et sociologue rattaché au département de sociologie de l’Université Laval, il est reconnu pour la qualité de ses travaux sur l’histoire des Amérindiens et sur les réseaux d’alliance franco et anglo amérindiens dans l’est de l’Amérique du Nord aux XVIIe et XVIIIIe siècles.\n\nIl détient une licence en histoire de l’Université de Montréal (1965), une maîtrise en sociologie de la même université (1968) et un doctorat en histoire de l’École des Hautes Études en Sciences Sociales de l’Université de Paris I (1981), réalisé sous la direction d’Emmanuel Le Roy Ladurie.\n\nSon ouvrage, Le Pays renversé, Amérindiens et Européens en Amérique du Nord-Est 1600-1664 (Éditions du Boréal, 1985 et 1991), également paru en anglais chez UBC Press, lui a mérité de prix Lionel-Groulx du meilleur livre d’histoire (1986) et le prix John-Porter du meilleur livre canadien en sciences sociales. Mentionnons également un ouvrage dont il est coauteur avec Jean-Pierre Sawaya : Les traités des Sept-Feux avec les Britanniques : droits et pièges d’un héritage colonial au Québec (Septentrion, 2001). Il a publié de nombreux articles dans diverses revues dont Recherches Amérindiennes au Québec. On y trouve notamment une histoire du commerce dans le village huron de Wendake (Lorette) et deux articles sur la Grande Paix de 1701. Ses recherches en cours portent sur les dynamiques foncière, scolaire et judiciaire dans les rapports entre Européens et Amérindiens.`
-            },
-            {
-                id: 5,
-                fauteuil: "Fauteuil #5",
-                nom: "Jacques Des Rochers",
-                nomCourtLigne1: "Jacques",
-                nomCourtLigne2: "Des Rochers",
-                contexte: "Histoire de l'art & muséologie",
-                img: "https://lh3.googleusercontent.com/d/1GqUX0fplaeQyNj8sCFzx7TA4_eoozGOO?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Laurier Lacroix (2005), Claude Galarneau (1978), Jean-Charles Bonenfant (1963), Jean Bruchési (1943), Francis-J. Audet (1935).\n\nJacques Des Rochers est conservateur principal de l’art québécois et canadien au Musée des beaux-arts de Montréal depuis 2023, après avoir été conservateur de l’art québécois et canadien avant 1945, depuis 2002. Il a développé le concept d’exposition des collections dont il est responsable au nouveau pavillon Claire et Marc Bourgie, inauguré en 2011, et dirigé à cette occasion la première publication d’envergure dédiée à ce corpus. Il a été commissaire de plusieurs expositions, notamment L’Héritage artistique des Sulpiciens de Montréal (2007). Plus récemment, il a été co-commissaire de l’exposition et co-directeur de la publication Une modernité des années vingt. Montréal. Le Groupe de Beaver Hall (2015), de même que Riopelle. À la rencontre des territoires nordiques et des cultures autochtones (2020). Ses projets ont été plusieurs fois primés.`
-            },
-            {
-                id: 6,
-                fauteuil: "Fauteuil #6",
-                nom: "Lucie Robert",
-                nomCourtLigne1: "Lucie",
-                nomCourtLigne2: "Robert",
-                contexte: "Dramaturgie & institution littéraire",
-                img: "https://lh3.googleusercontent.com/d/18bCDdim7E0mlJRjMezb6X4qB1Ny7RC5K?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Olivier Maurault (1935), Armand Yon (1966), Pierre Savard (1979), Bernard Andrès (1999).\n\n« La langue est la métaphore de l’histoire ». Lucie Robert, vous le savez, est ma collègue au Département d’Études littéraires de l’UQAM. Elle y fut même ma directrice durant quelques années. Un département où nous avons elle et moi enseigné les Lettres et la dramaturgie québécoises, mais aussi la sociocritique. C’est dire que nos intérêts académiques ont toujours convergé et qu’ils se recoupent encore. C’est pourquoi je me réjouis aujourd’hui de lui passer le relais à la Société des Dix, en vous adressant ces quelques mots de présentation.\n\nLucie a été formée à l’Université Laval où ses études doctorales ont porté sur le Manuel d’histoire littéraire de Camille Roy et sur l’institution littéraire au Québec. Elle a reçu deux fois le Prix Raymond-Klibansky, d’abord pour la publication de sa thèse, puis, en collaboration, pour sa participation au premier tome de La Vie littéraire au Québec. Ce tome, placé sous la direction de Maurice Lemire, portait sur ma période de prédilection : 1764-1805. Il est paru en 1991, à l’époque où je lançais moi-même le chantier de l’Archéologie du littéraire au Québec.\n\nFidèle artisane du vaste projet La Vie littéraire au Québec, initié par l’Université Laval, Lucie a co-dirigé avec Denis Saint-Jacques le tome V (sur le tournant du XXe s). Avant même La Vie littéraire au Québec, Lucie collaborait déjà au projet antérieur du Dictionnaire des œuvres littéraires du Québec (tomes 2 à 5, 8, 9).\n\nDans La Vie littéraire Lucie est responsable des sections sur les Biographies, l’histoire (comme genre littéraire), la vie théâtrale et les textes dramatiques. J’ajoute que, spécialiste de la dramaturgie québécoise, Lucie tient avec application, depuis plus de 30 ans, la chronique « Dramaturgie », dans Voix et images. Vous l’avez peut-être aussi entendu ses chroniques de dramaturgie à Radio-Canada.\n\nCe qu’on sait moins, car c’est secret (j’ai mes renseignements!), c’est que Lucie a fourni dans l’ombre (sans signature) la majeure partie des chapitres sur l’Éloquence religieuse, les Satires, les Pamphlets et la Polémique au XIXe siècle. Actuellement, elle s’occupe des radioromans, des causeries radiophoniques et de la Littérature jeunesse. Bientôt viendra, en plus de ces sujets, la littérature télévisuelle avec le prochain tome de La vie littéraire: 1948-1962.\n\nSpécialiste du XIXe siècle québécois, mais aussi de la première moitié du XXe, Lucie s’intéresse à l’histoire littéraire des femmes, mais, plus largement, aux Lettres et à la scène québécoises (en théâtre, elle « couvre » aussi toute la production contemporaine). Elle a dirigé d’importants projets subventionnés, dont le fameux CRILCQ (Centre interuniversitaire de recherche sur la littérature et la culture québécoises). Durant ces 10 dernières années, elle a aussi animé deux projets CRSH, l’un sur l’Histoire de la vie artistique au Québec de la fin du XIXe siècle à la Deuxième guerre mondiale, et l’autre sur la vie artistique au Québec (1895-1948).`
-            },
-            {
-                id: 7,
-                fauteuil: "Fauteuil #7",
-                nom: "Jocelyne Mathieu",
-                nomCourtLigne1: "Jocelyne",
-                nomCourtLigne2: "Mathieu",
-                contexte: "Ethnologie & culture matérielle",
-                img: "https://lh3.googleusercontent.com/d/1_kWiRb8HH2k24RpRPjjKXeuMqdqo3PkU?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Jean Simard (1991), Benoît Lacroix (1982), Robert-Lionel Séguin (1963), Antoine Roy (1953), Pierre Georges Roy (1935).\n\nJocelyne Mathieu est détentrice d’un doctorat en ethnologie de l’École des hautes études en sciences sociales de Paris et professeure titulaire en ethnologie du Québec et des francophones en Amérique du Nord au Département des sciences historiques à la Faculté des lettres et des sciences humaines de l’Université Laval à Québec. Comme professeure-chercheure, elle s’intéresse à la culture matérielle et aux coutumes, notamment en ce qui touche le costume et le textile, la vie domestique et quotidienne, les manières d’habiter, les arts populaires. Elle porte une attention toute spéciale à la vie des femmes, dans leurs témoignages oraux et écrits, entre autres dans la littérature personnelle. Directrice de plusieurs recherches de maitrise et de doctorat, l’Université Laval lui a décerné en 2014 un prix d’excellence en enseignement, volet «Encadrement aux cycles supérieurs», pour la qualité de sa supervision et la reconnaissance des étudiants diplômés. Elle a aussi été appelée à occuper plusieurs fonctions universitaires, notamment comme vice-doyenne aux études à la Faculté des lettres (1995-1997), adjointe au vice-rectorat aux études (1997-1999) et présidente de la Commission des études de l’Université Laval (1999-2007). Elle est membre de la Société des Dix depuis 2000.`
-            },
-            {
-                id: 8,
-                fauteuil: "Fauteuil #8",
-                nom: "Louise Pothier",
-                nomCourtLigne1: "Louise",
-                nomCourtLigne2: "Pothier",
-                contexte: "Archéologie & patrimoine urbain",
-                img: "https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Fernand Harvey (1997), Guy-Marie Oury (1983), Séraphin Marion (1962), Albert Tessier (1935).\n\nConservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier oeuvre en interprétation du patrimoine depuis plus de 25 ans. Cofondatrice et directrice de la revue québécoise d’archéologie Mémoires vives (1992-1996), elle a également publié plusieurs textes dans des revues d’archéologie et d’histoire et des ouvrages collectifs.\n\nAprès une dizaine d’années comme chargée de projets en exposition à Pointe-à-Callière, elle est maintenant responsable du volet archéologie et conservation dans le cadre du projet d’expansion du Musée, notamment pour la mise en valeur du Fort de Ville-Marie et pour les travaux de recherches archéologiques menés sur le site du marché Sainte-Anne/Parlement de la province du Canada. Elle dirige la collection « Archéologie du Québec », produite par Pointe-à-Callière en partenariat avec le ministère de la Culture et des Communications, éditée par les Éditions de l’Homme. En 2019, elle a reçu le prix des Dix décerné par la Société des Dix pour souligner son engagement dans la recherche et sa contribution à l’histoire de Montréal et du Québec. La Société historique de Montréal a également remis sa médaille 2019 à Louise Pothier et son équipe d’archéologues à Pointe-à-Callière pour leur contribution à l’histoire de Montréal.`
-            },
-            {
-                id: 9,
-                fauteuil: "Fauteuil #9",
-                nom: "Louis-Georges Harvey",
-                nomCourtLigne1: "L.-G.",
-                nomCourtLigne2: "Harvey",
-                contexte: "Discours politique & Amériques",
-                img: "https://lh3.googleusercontent.com/d/1Kr7mis6M0ZDgAm1csJ6Yqv1ROyW2deDC?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marcel Moussette (1997), André Vachon (1970), Jacques Rousseau (1951), Aristide-Beaugrand-Champagne (1935).\n\nLouis-Georges Harvey est professeur titulaire au Département d’histoire de l’Université Bishop. Il y enseigne notamment l’histoire du Québec et des États-Unis, ainsi que l’histoire des Amériques dans une perspective comparative. Spécialiste de l’histoire politique et de l’histoire culturelle, il a publié de nombreux articles sur la diffusion de l’imprimé en Amérique au XVIIIe et XIXe siècle et sur le discours politique au Québec et aux États-Unis avant 1840.\n\nSon ouvrage Le Printemps de l’Amérique française, Américanité, anticolonialisme et républicanisme dans le discours politique québécois, 1805-1837 (Boréal, 2005) a contesté les interprétations dominantes du mouvement patriote. Il travaille actuellement sur le discours politique des Anglophones du Bas-Canada.`
-            },
-            {
-                id: 10,
-                fauteuil: "Fauteuil #10",
-                nom: "Dominique Deslandres",
-                nomCourtLigne1: "Dominique",
-                nomCourtLigne2: "Deslandres",
-                contexte: "Mentalités religieuses & modernité",
-                img: "https://lh3.googleusercontent.com/d/1rpl3xNu6xh85o6h4B_WOVOBXSZG-uIQL?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marie-Thérèse Lefebvre (2002), Michel Lessard (1994), André Sévigny (1988), Sylvio LeBlond (1969), Léon Trépanier (1954), Maréchal Nantel (1940), Montarville Boucher de la Bruère (1935).\n\nLa Société des Dix a accueilli en novembre 2017 Dominique Deslandres en remplacement de Marie-Thérèse Lefebvre, devenue membre émérite.\n\nProfesseure titulaire au Département d’histoire de l’Université de Montréal, elle consacre ses travaux à l’histoire comparée des mentalités socioreligieuses d’Europe et d’Amérique à l’époque moderne. Ses recherches portent aussi sur l’histoire comparée de la construction identitaire aux 16e-18e siècles en Europe et en Amérique.\n\nParmi plusieurs publications de Dominique Deslandres, signalons son ouvrage Croire et faire croire. Les missions françaises au 17e siècle (Paris, Fayard, 2003) qui démontre les liens profonds unissant la perception de l’altérité et les représentations de l’identité moderne dans le contexte de la première mondialisation que constitue l’impérialisme missionnaire alors même que la France subissait une véritable colonisation interne. Elle rédige en ce moment une biographie de Marie Guyart de l’Incarnation, fondatrice du tout premier établissement d’enseignement féminin en Amérique, tout en poursuivant ses travaux sur les rôles des sexes, de la religion et de la politique dans l’histoire de l’expansion française moderne.`
-            }
-        ];
-
-        function calculerPositionsFauteuils(count, cx, cy, rx, ry) {
-            const positions = [];
-            for (let i = 0; i < count; i++) {
-                const angle = (-Math.PI / 2) + (i * (2 * Math.PI / count));
-                positions.push({
-                    x: Math.round(cx + rx * Math.cos(angle)),
-                    y: Math.round(cy + ry * Math.sin(angle))
-                });
-            }
-            return positions;
-        }
-
-        let activeFauteuilId = 1;
-
-        function mettreAJourFichePermenante(membre) {
-            const badge = document.getElementById('hover-expertise-badge');
-            const fauteuilEl = document.getElementById('hover-expertise-fauteuil');
-            const textEl = document.getElementById('hover-expertise-text');
-            if (!badge || !fauteuilEl || !textEl) return;
-
-            fauteuilEl.textContent = `${membre.fauteuil} • ${membre.nom}`;
-            textEl.textContent = membre.contexte;
-            badge.classList.remove('opacity-0', '-translate-y-1');
-            badge.classList.add('opacity-100', 'translate-y-0');
-        }
-
-        function construireCarteConceptuelle() {
-            const clipPathsGroup = document.getElementById('concept-clip-paths');
-            const connectorsGroup = document.getElementById('concept-connectors');
-            const fauteuilsGroup = document.getElementById('concept-fauteuils');
-            if (!clipPathsGroup || !connectorsGroup || !fauteuilsGroup) return;
-
-            const cx = 560;
-            const cy = 490;
-            // Radial élargi (rx=395, ry=370) et vignettes grossies (rayon=48)
-            const positions = calculerPositionsFauteuils(fauteuilsDix.length, cx, cy, 395, 370);
-            const avatarRadius = 48;
-            const avatarCenterY = -16;
-
-            clipPathsGroup.innerHTML = '';
-            connectorsGroup.innerHTML = '';
-            fauteuilsGroup.innerHTML = '';
-
-            fauteuilsDix.forEach((membre, idx) => {
-                const pos = positions[idx];
-                const clipId = `clip-membre-${membre.id}`;
-
-                // Clip circulaire centré sur la vignette agrandie du membre
-                const clipPath = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
-                clipPath.setAttribute('id', clipId);
-                const clipCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                clipCircle.setAttribute('cx', '0');
-                clipCircle.setAttribute('cy', String(avatarCenterY));
-                clipCircle.setAttribute('r', String(avatarRadius));
-                clipPath.appendChild(clipCircle);
-                clipPathsGroup.appendChild(clipPath);
-
-                // Liaison vers la vignette circulaire
-                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('id', `connector-${membre.id}`);
-                line.setAttribute('x1', cx);
-                line.setAttribute('y1', cy);
-                line.setAttribute('x2', pos.x);
-                line.setAttribute('y2', pos.y);
-                line.setAttribute('stroke', '#cbbba0');
-                line.setAttribute('stroke-width', '1.8');
-                line.setAttribute('stroke-dasharray', '5 5');
-                line.setAttribute('opacity', '0.75');
-                line.setAttribute('class', 'connector-line');
-                connectorsGroup.appendChild(line);
-
-                // Groupe du membre positionné autour du centre
-                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                g.setAttribute('id', `fauteuil-node-${membre.id}`);
-                g.setAttribute('class', 'fauteuil-node');
-                g.setAttribute('tabindex', '0');
-                g.setAttribute('role', 'button');
-                g.setAttribute('aria-label', `${membre.fauteuil} : ${membre.nom} (${membre.contexte})`);
-                g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
-                g.setAttribute('filter', 'url(#softShadow)');
-
-                g.innerHTML = `
-                    <!-- Halo doré au survol / sélection -->
-                    <circle class="membre-halo" cx="0" cy="${avatarCenterY}" r="${avatarRadius + 6}" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.6" opacity="0.95" />
-
-                    <!-- Fond de secours + image circulaire du membre -->
-                    <circle cx="0" cy="${avatarCenterY}" r="${avatarRadius}" fill="#f3efe8" />
-                    <image href="${membre.img}" x="${-avatarRadius}" y="${avatarCenterY - avatarRadius}" width="${avatarRadius * 2}" height="${avatarRadius * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})" />
-
-                    <!-- Bordure circulaire -->
-                    <circle class="membre-ring" cx="0" cy="${avatarCenterY}" r="${avatarRadius}" fill="none" stroke="#6b1d2f" stroke-width="2.6" />
-
-                    <!-- Pastille numérotée du fauteuil -->
-                    <g transform="translate(32, ${avatarCenterY - 33})">
-                        <circle class="fauteuil-badge" cx="0" cy="0" r="14" fill="#8b2035" stroke="#ffffff" stroke-width="2" />
-                        <text class="fauteuil-badge-text" x="0" y="4.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">
-                            #${membre.id}
-                        </text>
-                    </g>
-
-                    <!-- Étiquette du nom élargie sous la vignette -->
-                    <rect class="membre-label-bg" x="-72" y="${avatarCenterY + avatarRadius + 6}" width="144" height="40" rx="11" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.4" />
-                    <text x="0" y="${avatarCenterY + avatarRadius + 22}" text-anchor="middle" fill="#2c2a29" font-family="'Cormorant Garamond', Georgia, serif" font-size="15.5" font-weight="700">
-                        ${membre.nomCourtLigne1}
-                    </text>
-                    <text x="0" y="${avatarCenterY + avatarRadius + 39}" text-anchor="middle" fill="#6b1d2f" font-family="'Cormorant Garamond', Georgia, serif" font-size="15.5" font-weight="700">
-                        ${membre.nomCourtLigne2}
-                    </text>
-                `;
-
-                const activerMembre = () => {
-                    afficherBiographie(membre.id);
-                };
-                g.addEventListener('mouseenter', activerMembre);
-                g.addEventListener('focus', activerMembre);
-                g.addEventListener('click', activerMembre);
-                g.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        activerMembre();
-                    }
-                });
-
-                fauteuilsGroup.appendChild(g);
-            });
-
-            afficherBiographie(activeFauteuilId);
-            appliquerHorodateurAnnee();
-        }
-
-        function afficherBiographie(id) {
-            const membre = fauteuilsDix.find(m => m.id === id);
-            if (!membre) return;
-
-            activeFauteuilId = id;
-
-            document.querySelectorAll('.fauteuil-node').forEach(el => el.classList.remove('is-active'));
-            document.querySelectorAll('.connector-line').forEach(el => el.classList.remove('is-active'));
-
-            const activeNode = document.getElementById(`fauteuil-node-${id}`);
-            const activeLine = document.getElementById(`connector-${id}`);
-            if (activeNode) activeNode.classList.add('is-active');
-            if (activeLine) activeLine.classList.add('is-active');
-
-            mettreAJourFichePermenante(membre);
-
-            document.getElementById('bio-fauteuil-badge').innerHTML = `<i class="fa-solid fa-chair text-[11px]"></i> ${membre.fauteuil}`;
-            document.getElementById('bio-contexte-tag').textContent = membre.contexte;
-
-            const portrait = document.getElementById('bio-portrait');
-            portrait.src = membre.img;
-            portrait.alt = `Portrait de ${membre.nom}`;
-
-            document.getElementById('bio-nom').textContent = membre.nom;
-            document.getElementById('bio-discipline').textContent = `Membre titulaire • ${membre.fauteuil}`;
-            document.getElementById('bio-navigation-hint').textContent = `Fauteuil actif : #${membre.id} sur 10`;
-
-            const paragraphes = membre.bio
-                .split('\n\n')
-                .map(p => p.trim())
-                .filter(Boolean)
-                .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
-                .join('');
-
-            const bioContainer = document.getElementById('bio-texte');
-            bioContainer.innerHTML = paragraphes;
-            bioContainer.parentElement.scrollTop = 0;
-        }
-
-        function stepFauteuil(delta) {
-            const total = fauteuilsDix.length;
-            const nextId = ((activeFauteuilId - 1 + delta + total) % total) + 1;
-            afficherBiographie(nextId);
-        }
-
-        document.addEventListener('DOMContentLoaded', construireCarteConceptuelle);
     </script>
 </body>
 </html>
