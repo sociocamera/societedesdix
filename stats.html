@@ -530,7 +530,7 @@
             const lignes = [
                 {
                     nom: "Cumul annuel des consultations",
-                    base: "Somme des mois actifs (E5:F16)",
+                    base: "Somme des mois actifs",
                     valeur: `${ind.totalAnnuel.toLocaleString('fr-CA')} visites`,
                     note: `Réparties sur ${ind.moisActifs} mois d'activité enregistrée`
                 },
@@ -548,19 +548,19 @@
                 },
                 {
                     nom: "Taux d'atteinte vs mois précédent",
-                    base: "Mois courant (F3) ÷ Mois précédent",
+                    base: "Mois courant ÷ Mois précédent",
                     valeur: `${ind.tauxAtteintePrecedent}%`,
                     note: `${periodes.moisCourant} sur ${periodes.moisPrecedent} consultations`
                 },
                 {
                     nom: "Taux d'atteinte vs moyenne annuelle",
-                    base: "Mois courant (F3) ÷ Moyenne mensuelle",
+                    base: "Mois courant ÷ Moyenne mensuelle",
                     valeur: `${ind.tauxAtteinteMoyenne}%`,
                     note: "Positionnement du mois en cours par rapport à la tendance"
                 },
                 {
                     nom: "Poids de la journée dans le mois courant",
-                    base: "Aujourd'hui (F2) ÷ Mois courant",
+                    base: "Aujourd'hui ÷ Mois courant",
                     valeur: `${partAujourdhuiMois}%`,
                     note: `Contribution des ${periodes.aujourdhui} consultations du jour`
                 },
