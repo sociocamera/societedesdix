@@ -272,37 +272,28 @@
                         </div>
                     </div>
 
-                    <!-- Case Droite (4 colonnes) : Taux d'atteinte mensuelle -->
+                    <!-- Case Droite (4 colonnes) : Pages les plus consultées -->
                     <div class="lg:col-span-4 bg-white rounded-2xl border border-academic-border p-6 md:p-7 academic-shadow flex flex-col justify-between">
                         <div class="border-b border-academic-border pb-4 mb-4">
-                            <h2 class="font-serif text-xl font-bold text-burgundy-800">Taux d'atteinte mensuelle</h2>
-                            <p class="text-xs text-academic-muted">Mois courant vs mois précédent</p>
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h2 class="font-serif text-xl font-bold text-burgundy-800">Pages les plus consultées</h2>
+                                    <p class="text-xs text-academic-muted mt-0.5">À jour pour les 12 derniers mois</p>
+                                </div>
+                                <span class="text-[10px] font-medium bg-gold-500/15 text-gold-600 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                    12 mois
+                                </span>
+                            </div>
                         </div>
 
-                        <!-- Jauge / Anneau central -->
-                        <div class="relative h-48 w-full flex items-center justify-center my-2">
-                            <canvas id="gaugeChartAtteinte"></canvas>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                <span id="taux-atteinte-valeur" class="font-serif text-3xl font-bold text-burgundy-800">—%</span>
-                                <span class="text-[10px] uppercase tracking-wider text-academic-muted">du mois passé</span>
-                            </div>
+                        <!-- Graphique à barres horizontales (E18:F24) -->
+                        <div class="relative h-64 w-full my-1">
+                            <canvas id="horizontalPagesChart"></canvas>
                         </div>
 
-                        <!-- Barres de progression complémentaires -->
-                        <div class="space-y-3 pt-4 border-t border-gray-100 text-xs">
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="text-gray-600">Vs Moyenne mensuelle</span>
-                                    <span id="taux-moyenne-label" class="font-semibold text-burgundy-800">—%</span>
-                                </div>
-                                <div class="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
-                                    <div id="taux-moyenne-bar" class="bg-gold-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            <div class="flex justify-between text-[11px] text-academic-muted pt-1">
-                                <span>Projection fin de mois :</span>
-                                <strong id="projection-fin-mois" class="text-gray-800">— visites</strong>
-                            </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-academic-muted">
+                            <span>Emphase Vidéos et Cahiers des Dix</span>
+                            <span class="font-medium text-burgundy-800">Trié par part (%)</span>
                         </div>
                     </div>
 
@@ -351,7 +342,7 @@
         const STATS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrQQ7-7Q5d8PfHXSvIZx4HymFrMhe4r6aezLdN63B9YBcF8uzE5MzsrYTzMiBa_Tp-/exec";
 
         let barChartInstance = null;
-        let gaugeChartInstance = null;
+        let horizontalPagesChartInstance = null;
 
         function logPageVisit(pageName) {
             if (!LOG_SCRIPT_URL || LOG_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
@@ -421,8 +412,8 @@
                 // 2. Mise à jour du graphique à barres verticales (E5:F16)
                 renderBarChart(data.historique);
 
-                // 3. Mise à jour du taux d'atteinte mensuelle
-                renderAtteinte(data.indicateurs);
+                // 3. Mise à jour des pages les plus consultées (E18:F24)
+                renderPagesConsultees(data.pagesConsultees);
 
                 // 4. Mise à jour du tableau de synthèse
                 renderSyntheseTable(data.periodes, data.indicateurs);
@@ -486,38 +477,75 @@
             });
         }
 
-        function renderAtteinte(ind) {
-            const taux = ind.tauxAtteintePrecedent;
-            const tauxBorne = Math.min(taux, 100);
-            const reste = Math.max(0, 100 - tauxBorne);
+        function renderPagesConsultees(pagesData) {
+            // Données extraites de la feuille de calcul (plage E18:F24)
+            const donneesBrutes = (Array.isArray(pagesData) && pagesData.length > 0) ? pagesData : [
+                { nom: 'Vidéos', pourcentage: 28 },
+                { nom: 'Cahiers', pourcentage: 21 },
+                { nom: 'Fauteuils', pourcentage: 14 },
+                { nom: 'Prix', pourcentage: 12 },
+                { nom: 'Amis', pourcentage: 10 },
+                { nom: 'Émérites', pourcentage: 8 },
+                { nom: 'Événements', pourcentage: 7 }
+            ];
 
-            document.getElementById('taux-atteinte-valeur').textContent = `${taux}%`;
-            document.getElementById('taux-moyenne-label').textContent = `${ind.tauxAtteinteMoyenne}%`;
-            document.getElementById('taux-moyenne-bar').style.width = `${Math.min(ind.tauxAtteinteMoyenne, 100)}%`;
-            document.getElementById('projection-fin-mois').textContent = `${ind.projectionMois.toLocaleString('fr-CA')} consultations`;
+            // Tri décroissant du plus grand au plus petit pourcentage
+            const donneesTriees = [...donneesBrutes].sort((a, b) => Number(b.pourcentage) - Number(a.pourcentage));
 
-            const ctx = document.getElementById('gaugeChartAtteinte').getContext('2d');
-            if (gaugeChartInstance) {
-                gaugeChartInstance.destroy();
+            const labels = donneesTriees.map(item => item.nom);
+            const values = donneesTriees.map(item => Number(item.pourcentage));
+
+            const ctx = document.getElementById('horizontalPagesChart').getContext('2d');
+            if (horizontalPagesChartInstance) {
+                horizontalPagesChartInstance.destroy();
             }
 
-            gaugeChartInstance = new Chart(ctx, {
-                type: 'doughnut',
+            horizontalPagesChartInstance = new Chart(ctx, {
+                type: 'bar',
                 data: {
-                    labels: ['Atteint', 'Restant'],
+                    labels: labels,
                     datasets: [{
-                        data: [tauxBorne, reste],
-                        backgroundColor: ['#6b1d2f', '#f0ede8'],
-                        borderWidth: 0,
-                        cutout: '78%'
+                        label: 'Part des consultations (%)',
+                        data: values,
+                        backgroundColor: values.map((_, idx) => idx === 0 ? '#d4af37' : '#6b1d2f'),
+                        hoverBackgroundColor: '#8b2035',
+                        borderRadius: 5,
+                        barPercentage: 0.72
                     }]
                 },
                 options: {
+                    indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
                         legend: { display: false },
-                        tooltip: { enabled: false }
+                        tooltip: {
+                            backgroundColor: '#2c2a29',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (context) => ` ${context.parsed.x} %`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: Math.max(...values, 30) + 2,
+                            grid: { color: '#f0ede8' },
+                            ticks: {
+                                color: '#656260',
+                                font: { size: 11 },
+                                callback: (value) => value + ' %'
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#2c2a29',
+                                font: { size: 11, weight: '500' }
+                            }
+                        }
                     }
                 }
             });
@@ -586,6 +614,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             logPageVisit('Statistiques de consultation');
+            renderPagesConsultees();
             chargerStatistiques();
         });
     </script>
