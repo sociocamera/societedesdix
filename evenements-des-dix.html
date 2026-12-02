@@ -616,35 +616,6 @@
                 </button>
             </div>
         </div>
-
-    <!-- FENÊTRE MODALE DYNAMIQUE POUR LES ÉVÉNEMENTS -->
-    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-event-title" onclick="handleModalBackdropClick(event)">
-        <div class="bg-white border border-academic-border rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden fade-in">
-            <!-- En-tête de la modale -->
-            <div class="px-6 py-4 bg-burgundy-800 text-white flex items-center justify-between">
-                <div>
-                    <span id="modal-event-badge" class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Actualité des Dix</span>
-                    <h3 id="modal-event-title" class="font-serif text-xl font-bold leading-snug mt-0.5">Titre de l'événement</h3>
-                </div>
-                <button onclick="closeEventModal()" aria-label="Fermer la fenêtre" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <!-- Corps de la modale -->
-            <div class="p-8 text-center space-y-3 bg-[#fcfbf9]">
-                <div class="w-12 h-12 mx-auto rounded-full bg-burgundy-50 border border-burgundy-200 flex items-center justify-center text-burgundy-800">
-                    <i class="fa-solid fa-hourglass-half text-gold-600 text-lg"></i>
-                </div>
-                <p class="font-serif text-2xl font-semibold text-burgundy-800">Contenu disponible sous peu</p>
-                <p class="text-xs text-academic-muted">La fiche détaillée de cet événement est en cours de préparation éditoriale.</p>
-            </div>
-            <!-- Pied de la modale -->
-            <div class="px-6 py-3.5 bg-white border-t border-academic-border flex justify-end">
-                <button onclick="closeEventModal()" class="px-4 py-2 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors">
-                    Fermer
-                </button>
-            </div>
-        </div>
     </div>
 
     <!-- FENÊTRE MODALE DYNAMIQUE POUR LES INFOGRAPHIES -->
@@ -671,6 +642,8 @@
                 </button>
             </div>
         </div>
+    </div>
+
 
 <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
