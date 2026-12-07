@@ -251,22 +251,97 @@
                     </p>
                 </div>
 
-                <!-- Nœud Central -->
+                <!-- Nœud Central refait en deux cases -->
                 <div class="flex flex-col items-center mb-8">
-                    <div class="w-full max-w-2xl bg-burgundy-800 text-white rounded-2xl p-5 shadow-md border-2 border-gold-400 text-center relative">
-                        <div class="flex flex-wrap items-center justify-center gap-3 mb-2">
-                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-burgundy-900 text-gold-400 text-xl border border-gold-400/50 shrink-0">
-                                <i class="fa-solid fa-landmark"></i>
+                    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                        <!-- Première case : sur fond de même couleur que toutes les autres cases de la page -->
+                        <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                    <div class="w-11 h-11 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0 text-lg">
+                                        <i class="fa-solid fa-landmark"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Société des Dix</span>
+                                        <h4 class="font-serif text-xl md:text-2xl font-bold text-burgundy-800">Remerciements et mission</h4>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-academic-text leading-relaxed">
+                                    La Société des Dix remercie toutes les personnes qui, par le biais du programme Les Ami.es des Dix, l’ont appuyée financièrement au cours de la dernière année. Ces contributions soutiennent les activités de recherche et de diffusion des connaissances à caractère historique sur le Québec, le Canada et l’Amérique française, tant dans Les Cahiers des Dix que sur le site Web de la Société. Cet encouragement est d’autant plus apprécié que Les Cahiers ne correspondent à aucune catégorie d’activité scientifique permettant de bénéficier d’un appui financier de la part des organismes subventionnaires.
+                                </p>
                             </div>
-                            <a href="https://www.paypal.com/ncp/payment/FX4BGSH3UZBKY" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 font-semibold text-xs sm:text-sm rounded-lg shadow-sm hover:shadow transition-all border border-gold-400 inline-flex items-center gap-2">
-                                <i class="fa-solid fa-hand-holding-dollar text-gold-600"></i>
-                                <span>Contribuer par un don à la recherche des Dix</span>
-                            </a>
+                            <div class="mt-6 pt-4 border-t border-academic-border flex justify-center sm:justify-start">
+                                <a href="https://www.paypal.com/ncp/payment/FX4BGSH3UZBKY" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white font-semibold text-xs sm:text-sm rounded-lg shadow-sm hover:shadow transition-all border border-gold-400/50 inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
+                                    <span>Contribuer par un don à la recherche des Dix</span>
+                                </a>
+                            </div>
                         </div>
-                        <h4 class="font-serif text-2xl font-bold tracking-wide">Société des Dix</h4>
-                        <p class="text-xs md:text-sm text-burgundy-100 mt-1">
-                            Des axes qui permettent de soutenir la recherche
-                        </p>
+
+                        <!-- Deuxième case à droite : Les Ami.e.s des Dix -->
+                        <div class="rounded-2xl border border-academic-border bg-[#fdfcfb] p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 pb-3 mb-4 border-b border-academic-border">
+                                    <div class="w-11 h-11 rounded-xl bg-burgundy-800 text-gold-400 flex items-center justify-center shrink-0 text-lg">
+                                        <i class="fa-solid fa-handshake-angle"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600">Donateurs et partenaires</span>
+                                        <h4 class="font-serif text-xl md:text-2xl font-bold text-burgundy-800">Les Ami.e.s des Dix</h4>
+                                    </div>
+                                </div>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-academic-text">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Yannick De Garie</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Les Éditions La Liberté</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Ghislaine et Jean Malchelosse</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Suzanne Gamache-Malchelosse</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Jeannine Malchelosse-Lacombe</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Yves Martin</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Michèle Paradis</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Cyril Simard</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Michèle Tremblay et Jean-Claude Chauvin</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>Jean-Philippe Warren</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>L’honorable J. Michel Doyon, lieutenant-gouverneur du Québec</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-gold-600 font-bold leading-5">•</span>
+                                        <span>KX3 Communication</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                     <div class="w-0.5 h-8 bg-gold-500"></div>
                     <div class="w-full max-w-6xl h-0.5 bg-academic-border hidden lg:block"></div>
