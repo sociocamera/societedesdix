@@ -297,10 +297,21 @@
                                     <div class="space-y-2 pt-2">
                                         <p class="text-xs font-bold text-gray-700 uppercase tracking-wider">Articles vedettes au sommaire :</p>
                                         <ul class="text-xs text-gray-600 space-y-1.5 pl-4 list-disc">
-                                            <li><strong class="text-gray-800">Gilles Gallichan :</strong> <i>Pascal-Joseph Verbist (1829-1879), premier curé de Sainte-Pétronille (Île d’Orléans)</i></li>
-                                            <li><strong class="text-gray-800">Fernand Harvey :</strong> <i>Denis Vaugeois, un ministre des Affaires culturelles sous le radar (1979-1981)</i></li>
-                                            <li><strong class="text-gray-800">Simon Langlois :</strong> <i>La société démocratique de participation de Gérald Fortin</i></li>
+                                            <li><strong class="text-gray-800">Dominique Deslandres :</strong> <i>Marie Pournin de La Faye et les femmes de Montréal en Nouvelle-France.</i></li>
+                                            <li><strong class="text-gray-800">Jacques des Rochers :</strong> <i>Le 1er Salon de peinture et de sculpture du Club Saint-Denis de Montréal 27 en 1911. Un désir de valoriser l’art des Canadiens français.</i></li>
+                                            <li><strong class="text-gray-800">Gilles Gallichan :</strong> <i>Pascal-Joseph Verbist (1829-1879), premier curé de Sainte-Pétronille (île d’Orléans).</i></li>
                                         </ul>
+                                        <ul id="autres-articles-sommaire" class="hidden text-xs text-gray-600 space-y-1.5 pl-4 list-disc">
+                                            <li><strong class="text-gray-800">Simon Langlois :</strong> <i>La société démocratique de participation de Gérald Fortin.</i></li>
+                                            <li><strong class="text-gray-800">Fernand Harvey :</strong> <i>Denis Vaugeois, un ministre des Affaires culturelles sous le radar, 1979-1981.</i></li>
+                                            <li><strong class="text-gray-800">Jaan-François Palomino :</strong> <i>Cartographier la traversée de l’Atlantique et du Saint-Laurent au XVIIe siècle.</i></li>
+                                            <li><strong class="text-gray-800">Christian Blais :</strong> <i>Les lois de 1836 — La dernière communion des Patriotes et des Bureaucrates (deuxième partie).</i></li>
+                                            <li><strong class="text-gray-800">Denys Delâge :</strong> <i>Les Autochtones et la question du « sang » (deuxième partie).</i></li>
+                                            <li><strong class="text-gray-800">Louise Pothier :</strong> <i>Chronique de la Société des Dix.</i></li>
+                                        </ul>
+                                        <button type="button" onclick="const el = document.getElementById('autres-articles-sommaire'); const hidden = el.classList.toggle('hidden'); this.textContent = hidden ? 'Afficher les autres articles...' : 'Masquer les autres articles';" class="text-xs font-semibold text-burgundy-800 hover:text-gold-600 underline transition-colors pl-4 pt-1 cursor-pointer">
+                                            Afficher les autres articles...
+                                        </button>
                                     </div>
 
                                     <div class="pt-4 flex flex-wrap gap-3 sm:gap-4">
