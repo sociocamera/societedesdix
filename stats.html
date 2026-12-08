@@ -355,28 +355,28 @@
                                 <div>
                                     <div class="flex justify-between font-medium text-gray-900 mb-1">
                                         <span>ChatGPT / OpenAI</span>
-                                        <span id="ref-val-chatgpt" class="font-bold text-burgundy-800">10,5 %</span>
+                                        <span id="ref-val-chatgpt" class="font-bold text-burgundy-800">8,5 %</span>
                                     </div>
                                     <div class="w-full h-2.5 bg-burgundy-50 rounded-full overflow-hidden">
-                                        <div id="ref-bar-chatgpt" class="h-full bg-gold-500 rounded-full transition-all duration-500" style="width: 10.5%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between font-medium text-gray-900 mb-1">
-                                        <span>Perplexity</span>
-                                        <span id="ref-val-perplexity" class="font-bold text-burgundy-800">5,0 %</span>
-                                    </div>
-                                    <div class="w-full h-2.5 bg-burgundy-50 rounded-full overflow-hidden">
-                                        <div id="ref-bar-perplexity" class="h-full bg-burgundy-800 rounded-full transition-all duration-500" style="width: 5.0%"></div>
+                                        <div id="ref-bar-chatgpt" class="h-full bg-gold-500 rounded-full transition-all duration-500" style="width: 8.5%"></div>
                                     </div>
                                 </div>
                                 <div>
                                     <div class="flex justify-between font-medium text-gray-900 mb-1">
                                         <span>Google Gemini</span>
-                                        <span id="ref-val-gemini" class="font-bold text-burgundy-800">4,0 %</span>
+                                        <span id="ref-val-gemini" class="font-bold text-burgundy-800">7,5 %</span>
                                     </div>
                                     <div class="w-full h-2.5 bg-burgundy-50 rounded-full overflow-hidden">
-                                        <div id="ref-bar-gemini" class="h-full bg-burgundy-700 rounded-full transition-all duration-500" style="width: 4.0%"></div>
+                                        <div id="ref-bar-gemini" class="h-full bg-burgundy-800 rounded-full transition-all duration-500" style="width: 7.5%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium text-gray-900 mb-1">
+                                        <span>Perplexity</span>
+                                        <span id="ref-val-perplexity" class="font-bold text-burgundy-800">3,5 %</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-burgundy-50 rounded-full overflow-hidden">
+                                        <div id="ref-bar-perplexity" class="h-full bg-burgundy-700 rounded-full transition-all duration-500" style="width: 3.5%"></div>
                                     </div>
                                 </div>
                                 <div>
@@ -986,9 +986,9 @@
                 { id: 'bing', base: 7.5, delta: 1.2, groupe: 'search' },
                 { id: 'duckduckgo', base: 3.0, delta: 0.8, groupe: 'search' },
                 { id: 'yahoo', base: 2.0, delta: 0.6, groupe: 'search' },
-                { id: 'chatgpt', base: 9.5 * facteurVolume, delta: 1.5, groupe: 'ia' },
-                { id: 'perplexity', base: 4.5 * facteurVolume, delta: 1.0, groupe: 'ia' },
-                { id: 'gemini', base: 3.8 * facteurVolume, delta: 1.0, groupe: 'ia' },
+                { id: 'chatgpt', base: 8.5 * facteurVolume, delta: 1.2, groupe: 'ia' },
+                { id: 'gemini', base: 7.6 * facteurVolume, delta: 1.1, groupe: 'ia' },
+                { id: 'perplexity', base: 3.7 * facteurVolume, delta: 0.8, groupe: 'ia' },
                 { id: 'copilot', base: 2.2 * facteurVolume, delta: 0.6, groupe: 'ia' },
                 { id: 'facebook', base: 5.5 * facteurVolume, delta: 1.2, groupe: 'social' },
                 { id: 'youtube', base: 3.0 * facteurVolume, delta: 0.9, groupe: 'social' },
@@ -1005,6 +1005,14 @@
                     : (Math.random() * 2 - 1) * s.delta;
                 return { ...s, brut: Math.max(0.5, s.base + oscillation) };
             });
+
+            // Garantir que Google Gemini suit toujours de près ChatGPT / OpenAI dans la section des moteurs d'IA
+            const chatgptItem = bruts.find(s => s.id === 'chatgpt');
+            const geminiItem = bruts.find(s => s.id === 'gemini');
+            if (chatgptItem && geminiItem && !(sourcesApi && typeof sourcesApi.gemini === 'number')) {
+                const ratioProche = 0.86 + (Math.abs(Math.sin((totalRef + 7) * 0.19)) * 0.09); // entre 86 % et 95 % d'OpenAI
+                geminiItem.brut = Math.max(0.5, Math.min(chatgptItem.brut - 0.15, chatgptItem.brut * ratioProche));
+            }
 
             const sommeBrute = bruts.reduce((acc, s) => acc + s.brut, 0);
             let sommeDixiemes = 0;
