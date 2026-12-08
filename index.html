@@ -88,15 +88,15 @@
             scrollbar-width: none;
         }
 
-        /* Affichage de 3 cartes exactement dans le slider vidéo sur écrans moyens et grands */
+        /* Affichage de 2 cartes dans le slider vidéo de droite sur écrans moyens et grands */
         .video-slider-card {
             flex: 0 0 100%;
             width: 100%;
         }
-        @media (min-width: 768px) {
+        @media (min-width: 640px) {
             .video-slider-card {
-                flex: 0 0 calc((100% - 2.5rem) / 3);
-                width: calc((100% - 2.5rem) / 3);
+                flex: 0 0 calc((100% - 1.25rem) / 2);
+                width: calc((100% - 1.25rem) / 2);
             }
         }
 
@@ -395,7 +395,7 @@
 
                 </div>
 
-                <!-- 3. SLIDER DE TYPE NETFLIX ("VIDÉOS & CONFÉRENCES") -->
+                <!-- 3. GRANDE CASE "VIDÉOS DES DIX" (VIDÉO EN VEDETTE À GAUCHE + SLIDER À DROITE) -->
                 <section class="space-y-4">
                     <div class="flex items-center justify-between border-b border-academic-border pb-3 gap-4">
                         <div>
@@ -405,19 +405,36 @@
                             </h3>
                             <p class="text-xs text-academic-muted">Cliquez sur une vignette pour lancer la lecture directement ou activez le mode cinéma</p>
                         </div>
-                        <!-- Boutons de contrôle carrousel -->
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="scrollNetflixSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
-                                <i class="fa-solid fa-chevron-left text-xs"></i>
-                            </button>
-                            <button onclick="scrollNetflixSlider(1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
-                                <i class="fa-solid fa-chevron-right text-xs"></i>
-                            </button>
-                        </div>
                     </div>
 
-                    <!-- Carrousel de cartes horizontal (3 cases visibles à la fois) -->
-                    <div id="netflix-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1"></div>
+                    <div class="bg-white rounded-2xl border border-academic-border p-5 sm:p-6 academic-shadow">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Portion à gauche : première vidéo du slider -->
+                            <div id="featured-video-container" class="lg:col-span-5 flex flex-col"></div>
+
+                            <!-- Portion à droite : vidéos à partir de la deuxième vidéo -->
+                            <div class="lg:col-span-7 flex flex-col justify-between min-w-0 lg:border-l lg:border-academic-border lg:pl-6">
+                                <div class="flex items-center justify-between gap-3 mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-burgundy-800 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-clapperboard text-gold-500"></i>
+                                        Autres capsules
+                                    </span>
+                                    <!-- Boutons de contrôle carrousel -->
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button onclick="scrollNetflixSlider(-1)" class="w-8 h-8 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
+                                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                                        </button>
+                                        <button onclick="scrollNetflixSlider(1)" class="w-8 h-8 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
+                                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Carrousel horizontal à partir de la 2e vidéo -->
+                                <div id="netflix-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1 flex-1 items-stretch"></div>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- 4. SECTION MEMBRES ET AMIS (QUATRE CASES ÉLABORÉES) -->
@@ -904,25 +921,33 @@
             `;
         }
 
-        function renderVideoSlider() {
-            const slider = document.getElementById('netflix-slider');
-            if (!slider) return;
+        function buildVideoCardMarkup(video, index, isFeatured = false) {
+            const cardClasses = isFeatured
+                ? 'w-full h-full bg-[#fdfcfb] rounded-xl border border-gold-400/50 overflow-hidden shadow-sm group hover:border-gold-500 transition-all duration-300 flex flex-col justify-between'
+                : 'video-slider-card shrink-0 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:border-gold-400/70 transition-all duration-300 flex flex-col justify-between';
+            const mediaHeight = isFeatured ? 'h-56 sm:h-64' : 'h-48 sm:h-52';
+            const titleClasses = isFeatured
+                ? 'font-serif font-bold text-burgundy-800 text-xl hover:text-burgundy-900 transition-colors cursor-pointer'
+                : 'font-serif font-bold text-gray-900 text-base hover:text-burgundy-800 transition-colors line-clamp-1 cursor-pointer';
+            const synopsisClasses = isFeatured
+                ? 'text-xs text-academic-muted leading-relaxed mt-1.5'
+                : 'text-[11px] text-academic-muted line-clamp-2 mt-1';
 
-            slider.innerHTML = VIDEOS_DIX.map((video, index) => `
-                <article id="card-${video.id}" class="video-slider-card shrink-0 bg-white rounded-xl border border-academic-border overflow-hidden academic-shadow group hover:border-gold-400/70 transition-all duration-300 flex flex-col justify-between">
+            return `
+                <article id="card-${video.id}" class="${cardClasses}">
                     <div>
-                        <!-- Zone Vignette / Lecteur Inline (hauteur augmentée) -->
-                        <div id="media-${video.id}" class="relative h-56 sm:h-60 bg-gray-900 overflow-hidden">
+                        <!-- Zone Vignette / Lecteur Inline -->
+                        <div id="media-${video.id}" class="relative ${mediaHeight} bg-gray-900 overflow-hidden">
                             ${getThumbnailMarkup(video, index)}
                         </div>
 
                         <!-- Informations textuelles -->
                         <div class="p-4 pb-2 space-y-1.5">
-                            <h4 onclick="playInlineVideo(${index})" class="font-serif font-bold text-gray-900 text-base hover:text-burgundy-800 transition-colors line-clamp-1 cursor-pointer" title="${video.cardTitle}">
+                            <h4 onclick="playInlineVideo(${index})" class="${titleClasses}" title="${video.cardTitle}">
                                 ${video.cardTitle}
                             </h4>
                             <p class="text-xs text-gray-500">${video.subtitle}</p>
-                            <p class="text-[11px] text-academic-muted line-clamp-2 mt-1">${video.synopsis}</p>
+                            <p class="${synopsisClasses}">${video.synopsis}</p>
                         </div>
                     </div>
 
@@ -938,7 +963,22 @@
                         </button>
                     </div>
                 </article>
-            `).join('');
+            `;
+        }
+
+        function renderVideoSlider() {
+            const featuredContainer = document.getElementById('featured-video-container');
+            const slider = document.getElementById('netflix-slider');
+
+            if (featuredContainer && VIDEOS_DIX.length > 0) {
+                featuredContainer.innerHTML = buildVideoCardMarkup(VIDEOS_DIX[0], 0, true);
+            }
+
+            if (slider) {
+                slider.innerHTML = VIDEOS_DIX.slice(1).map((video, offsetIndex) =>
+                    buildVideoCardMarkup(video, offsetIndex + 1, false)
+                ).join('');
+            }
         }
 
         function restoreThumbnail(index) {
