@@ -293,17 +293,17 @@
         const videosData = [
             {
                 id: 1,
-                title: "Christian Blais - Présentation",
+                title: "La recherche des Dix",
                 modalTitle: "Christian Blais - Présentation",
                 category: "Présentation",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
-                subtitle: "Séance inaugurale",
+                subtitle: "Vidéo d'introduction",
                 src: "https://drive.google.com/file/d/1DbZarBy6JumAvxs3_-DLe2FQ08Ouy1KL/preview",
-                thumb: "https://lh3.googleusercontent.com/d/1n3Yb-ppS7WydFoVDYlKwuTyGVStaYVEZ",
-                synopsis: "Introduction et ouverture de la session de recherche et des réflexions de la Société des Dix.",
+                thumb: "https://lh3.googleusercontent.com/d/1cRanN_n8-mvsmvTl4ksTzua1UX37X89U",
+                synopsis: "Christian Blais, cosecrétaire de la Société des Dix, invite à visionner les vidéos des membres qui présentent ici leurs recherches. Plus qu'une simple description, chaque vidéo lève le voile sur des pans de l'histoire québécoise à travers des exemples qui retracent l'évolution de tout un peuple et de ses aspirations au fil du temps.",
                 subjectIcon: "fa-microphone-lines",
                 representationIcon: "fa-user-tie",
-                representationLabel: "Orateur & Ouverture"
+                representationLabel: "Le cosecrétaire des Dix"
             },
             {
                 id: 2,
@@ -513,7 +513,8 @@
             const searchQuery = document.getElementById('video-search').value.toLowerCase().trim();
             const slider = document.getElementById('video-slider');
 
-            const filtered = videosData.filter(video => {
+            const sliderVideos = videosData.slice(1);
+            const filtered = sliderVideos.filter(video => {
                 const matchesCat = activeCategory === "Toutes" || video.category === activeCategory;
                 const matchesText = !searchQuery || 
                     video.title.toLowerCase().includes(searchQuery) || 
@@ -542,7 +543,7 @@
                 const isSelected = currentVideo && currentVideo.id === video.id;
                 return `
                     <article onclick="selectFeaturedVideo(${video.id}, true)" 
-                        class="shrink-0 w-72 md:w-80 bg-white rounded-xl border-2 ${isSelected ? 'border-burgundy-800 ring-2 ring-gold-400/40' : 'border-academic-border'} overflow-hidden academic-shadow group hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        class="shrink-0 w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] bg-white rounded-xl border-2 ${isSelected ? 'border-burgundy-800 ring-2 ring-gold-400/40' : 'border-academic-border'} overflow-hidden academic-shadow group hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col justify-between">
                         <div>
                             <div class="relative h-44 bg-gray-900 overflow-hidden">
                                 <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" style="background-image: url('${video.thumb}');"></div>
@@ -601,8 +602,10 @@
 
         function scrollVideoSlider(direction) {
             const slider = document.getElementById('video-slider');
+            const firstCard = slider.querySelector('article');
+            const step = firstCard ? (firstCard.offsetWidth + 20) * 3 : slider.clientWidth;
             slider.scrollBy({
-                left: direction * 340,
+                left: direction * step,
                 behavior: 'smooth'
             });
         }
