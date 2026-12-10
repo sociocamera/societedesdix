@@ -155,8 +155,11 @@
     <div class="flex-1 flex flex-col min-h-screen w-full">
         <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-32 sm:pl-40 md:pl-44 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-3 min-w-0">
-                <span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">Membres émérites et associés</span>
-                <span class="hidden lg:inline-block text-xs bg-burgundy-50 text-burgundy-800 border border-burgundy-200 px-2.5 py-0.5 rounded-full font-medium truncate">Une diversité de points de vues ancrés dans la tradition académique</span>
+              <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
+SOCIÉTÉ DES DIX
+                </span></a>
+
+
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
@@ -168,9 +171,6 @@
                     <i class="fa-solid fa-envelope text-gold-400"></i>
                     <span class="hidden md:inline">Contact et abonnement</span>
                     <span class="hidden sm:inline md:hidden">Contact</span>
-                </a>
-                <a href="https://societedesdix.com/stats.html" title="Statistiques" aria-label="Statistiques" class="w-8 h-8 sm:w-9 sm:h-9 text-gray-500 hover:text-burgundy-800 rounded-full hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
-                    <i class="fa-solid fa-chart-line"></i>
                 </a>
             </div>
         </header>
@@ -185,7 +185,7 @@
                             <span class="text-[11px] uppercase font-bold tracking-widest text-gold-600 bg-gold-50 px-2.5 py-0.5 rounded-full border border-gold-200">
                                 Cartographie des savoirs
                             </span>
-                            <span class="text-xs text-academic-muted">• Survolez une figure pour explorer sa notice biographique</span>
+                            <span class="text-xs text-academic-muted">• Cliquez sur une figure pour explorer sa notice biographique</span>
                         </div>
                         <h2 class="font-serif text-2xl font-bold text-burgundy-800 mt-1">
                             Constellation des membres émérites et associés
@@ -210,7 +210,7 @@
                 </div>
 
                 <!-- CORPS PRINCIPAL : CARTE CONCEPTUELLE (GAUCHE) + CASE BIOGRAPHIE (DROITE) -->
-                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[580px]">
+                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[580px] lg:h-[620px]">
                     
                     <!-- COLONNE GAUCHE : CARTE CONCEPTUELLE INTERACTIVE (7/12) -->
                     <div class="lg:col-span-7 bg-white rounded-2xl border border-academic-border academic-shadow relative overflow-hidden flex flex-col justify-between select-none min-h-[540px]" id="concept-map-container">
@@ -236,10 +236,7 @@
 
                         <!-- Étiquettes contextuelles des pôles infographiques -->
                         <div class="relative z-10 p-4 flex justify-between items-start pointer-events-none text-[11px] font-semibold">
-                            <div class="bg-amber-50/90 backdrop-blur-sm border border-amber-200/80 text-amber-900 px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5">
-                                <i class="fa-solid fa-landmark text-amber-700"></i>
-                                <span>Pôle Société, Politique & Archives</span>
-                            </div>
+
                             <!-- Case dynamique affichant la catégorie du membre émérite survolé -->
                             <div id="map-active-category-badge" class="bg-amber-50/95 backdrop-blur-sm border border-amber-200/90 text-amber-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300">
                                 <i class="fa-solid fa-users-viewfinder text-amber-700"></i>
@@ -269,7 +266,7 @@
                     </div>
 
                     <!-- COLONNE DROITE : CASE BIOGRAPHIE DYNAMIQUE (5/12) -->
-                    <div class="lg:col-span-5 bg-white rounded-2xl border border-academic-border academic-shadow flex flex-col overflow-hidden h-full">
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-academic-border academic-shadow flex flex-col overflow-hidden h-full max-h-[620px]">
                         
                         <!-- En-tête visuel de la fiche biographique -->
                         <div class="relative h-56 bg-gray-900 shrink-0 overflow-hidden">
@@ -304,7 +301,7 @@
                         </div>
 
                         <!-- Corps de la biographie -->
-                        <div class="p-6 flex-1 flex flex-col justify-between overflow-y-auto space-y-5">
+                        <div id="bio-scroll-body" class="p-6 flex-1 flex flex-col justify-between overflow-y-auto space-y-5">
                             <div class="space-y-4">
                                 <!-- Encadré infographique des objets / contextes clés -->
                                 <div class="bg-[#fdfcfb] border border-academic-border rounded-xl p-3.5 flex items-center gap-3.5">
@@ -322,9 +319,12 @@
                                 <div class="w-12 h-0.5 bg-gold-400"></div>
 
                                 <!-- Texte biographique -->
-                                <p id="bio-card-text" class="text-sm text-gray-700 leading-relaxed text-justify">
-                                    Simon Langlois est sociologue et professeur émérite du Département de sociologie de l’Université Laval. Il détient un doctorat de l’université René-Descartes (Sorbonne Paris V) et une maitrise et un baccalauréat en sociologie de l’Université Laval. Il est membre de l’Académie des sciences sociales de la Société royale du Canada qu’il a présidée pendant deux ans. Il a été coordonnateur d’un grand projet international sur les tendances comparées « Comparative Charting of Social Change », dont les ouvrages ont été publiés par McGill-Queen’s University Press.<br>Simon Langlois est membre du Comité de rédaction des revues scientifiques Social indicators Research, Recherches sociographiques et La revue Tocqueville/The Tocqueville Review. Il a été auparavant membre du comité de rédaction de plusieurs revues savantes dont L’Année sociologique, Sociologie et sociétés, Québec Studies. Il est président du Conseil scientifique du CREDOC (Paris) depuis 2007. Il est membre émérite de Société des Dix où il a occupé le fauteuil numéro 1 pendant vingt ans. Il a été membre du Conseil d’administration de l’Office québécois de la langue française et président du Comité de suivi de la situation linguistique, 2003-2008. Il a aussi été président de l’Académie des sciences sociales de la Société Royale du Canada, 2013-2015, Président de l’Association canadienne des sociologues et anthropologues de langue française (ACSALF) 1999-2000 ; coordonnateur, Groupe international pour l'analyse comparée du changement social entre 1988 et 2013. 
-                                </p>
+                                <div id="bio-card-text-container" class="text-sm text-gray-700 leading-relaxed text-justify">
+                                    <p id="bio-card-text" class="inline"></p>
+                                    <button id="bio-toggle-btn" onclick="toggleBioExpand()" class="hidden ml-1.5 text-burgundy-800 hover:text-burgundy-900 font-semibold underline underline-offset-2 text-xs cursor-pointer transition-colors">
+                                        Afficher plus...
+                                    </button>
+                                </div>
 
                             </div>
 
@@ -605,8 +605,7 @@
                 nodeEl.style.top = `${member.y}%`;
                 nodeEl.className = `concept-node absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer group ${isActive ? 'active-node' : ''} ${isFilteredOut ? 'opacity-25 pointer-events-none' : 'opacity-100'}`;
 
-                // Déclenchement au survol de la souris (et au clic pour mobile/tablette)
-                nodeEl.onmouseenter = () => selectMember(member.id);
+                // Déclenchement uniquement au clic de la souris
                 nodeEl.onclick = () => selectMember(member.id);
 
                 nodeEl.innerHTML = `
@@ -630,7 +629,43 @@
             });
         }
 
-        // Sélection d'un membre au survol et mise à jour de la case de droite + de la catégorie sur la carte
+                let isBioExpanded = false;
+        let currentFullBio = "";
+
+        function renderBioText(bioText) {
+            currentFullBio = bioText;
+            isBioExpanded = false;
+            const textEl = document.getElementById("bio-card-text");
+            const toggleBtn = document.getElementById("bio-toggle-btn");
+            const words = bioText.trim().split(/\s+/);
+
+            if (words.length > 75) {
+                textEl.innerText = words.slice(0, 75).join(" ") + " ";
+                toggleBtn.innerText = "Afficher plus...";
+                toggleBtn.classList.remove("hidden");
+            } else {
+                textEl.innerText = bioText;
+                toggleBtn.classList.add("hidden");
+            }
+        }
+
+        function toggleBioExpand() {
+            const textEl = document.getElementById("bio-card-text");
+            const toggleBtn = document.getElementById("bio-toggle-btn");
+            const words = currentFullBio.trim().split(/\s+/);
+
+            if (!isBioExpanded) {
+                isBioExpanded = true;
+                textEl.innerText = currentFullBio + " ";
+                toggleBtn.innerText = "Afficher moins";
+            } else {
+                isBioExpanded = false;
+                textEl.innerText = words.slice(0, 75).join(" ") + " ";
+                toggleBtn.innerText = "Afficher plus...";
+            }
+        }
+
+        // Sélection d'un membre au clic et mise à jour de la case de droite + de la catégorie sur la carte
         function selectMember(memberId) {
             if (activeMemberId === memberId) return;
             activeMemberId = memberId;
@@ -689,7 +724,9 @@
             document.getElementById("bio-card-badge").innerText = member.status;
             document.getElementById("bio-card-name").innerText = member.name;
             document.getElementById("bio-card-context-label").innerText = member.contextLabel;
-            document.getElementById("bio-card-text").innerText = member.bio;
+            renderBioText(member.bio);
+            const scrollBody = document.getElementById("bio-scroll-body");
+            if (scrollBody) scrollBody.scrollTop = 0;
             document.getElementById("bio-context-objects").innerText = member.contextObjects;
             document.getElementById("bio-card-index").innerText = `Membre ${String(index + 1).padStart(2, '0')} / ${emeritesMembers.length}`;
 
