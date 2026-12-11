@@ -349,35 +349,36 @@ SOCIÉTÉ DES DIX
 
         // Données exactes extraites de https://societedesdix.com/les-cahiers-des-dix/resumes-des-numeros/
         const CAHIERS_NUMEROS = [
-            { num: 73, year: 2019 }, { num: 72, year: 2018 }, { num: 71, year: 2017 }, { num: 70, year: 2016 },
-            { num: 69, year: 2015 }, { num: 68, year: 2014 }, { num: 67, year: 2013 }, { num: 66, year: 2012 },
-            { num: 65, year: 2011 }, { num: 64, year: 2010 }, { num: 63, year: 2009 }, { num: 62, year: 2008 },
-            { num: 61, year: 2007 }, { num: 60, year: 2006 }, { num: 59, year: 2005 }, { num: 58, year: 2004 },
-            { num: 57, year: 2003 }, { num: 56, year: 2002 }, { num: 55, year: 2001 }, { num: 54, year: 2000 },
-            { num: 53, year: 1999 }, { num: 52, year: 1996 }, { num: 50, year: 1995 }, { num: 49, year: 1994 },
-            { num: 48, year: 1993 }, { num: 47, year: 1992 }, { num: 46, year: 1991 }, { num: 45, year: 1990 },
-            { num: 44, year: 1989 }, { num: 43, year: 1983 }, { num: 42, year: 1979 }, { num: 41, year: 1976 },
-            { num: 40, year: 1975 }, { num: 39, year: 1974 }, { num: 38, year: 1973 }, { num: 37, year: 1972 },
-            { num: 36, year: 1971 }, { num: 35, year: 1970 }, { num: 34, year: 1969 }, { num: 33, year: 1968 },
-            { num: 32, year: 1967 }, { num: 31, year: 1966 }, { num: 30, year: 1965 }, { num: 29, year: 1964 },
-            { num: 28, year: 1963 }, { num: 27, year: 1962 }, { num: 26, year: 1961 }, { num: 25, year: 1960 },
-            { num: 24, year: 1959 }, { num: 23, year: 1958 }, { num: 22, year: 1957 }, { num: 21, year: 1956 },
-            { num: 20, year: 1955 }, { num: 19, year: 1954 }, { num: 18, year: 1953 }, { num: 17, year: 1952 },
-            { num: 16, year: 1951 }, { num: 15, year: 1950 }, { num: 14, year: 1949 }, { num: 13, year: 1948 },
-            { num: 12, year: 1947 }, { num: 11, year: 1946 }, { num: 10, year: 1945 }, { num: 9, year: 1944 },
-            { num: 8, year: 1943 },  { num: 7, year: 1942 },  { num: 6, year: 1941 },  { num: 5, year: 1940 },
-            { num: 4, year: 1939 },  { num: 3, year: 1938 },  { num: 2, year: 1937 },  { num: 1, year: 1936 }
-        ];
+            { num: 73, year: 2019, id: "2019-n73-cdd05166" }, { num: 72, year: 2018, id: "2018-n72-cdd04333" }, { num: 71, year: 2017, id: "2017-n71-cdd03628" }, { num: 70, year: 2016, id: "2016-n70-cdd02912" },
+            { num: 69, year: 2015, id: "2015-n69-cdd02408" }, { num: 68, year: 2014, id: "2014-n68-cdd01774" }, { num: 67, year: 2013, id: "2013-n67-cdd01324" }, { num: 66, year: 2012, id: "2012-n66-cdd0527" },
+            { num: 65, year: 2011, id: "2011-n65-cdd5006028" }, { num: 64, year: 2010, id: "2010-n64-cdd4016" }, { num: 63, year: 2009, id: "2009-n63-cdd3869" }, { num: 62, year: 2008, id: "2008-n62-cdd3423" },
+            { num: 61, year: 2007, id: "2007-n61-cdd3633" }, { num: 60, year: 2006, id: "2006-n60-cdd4014" }, { num: 59, year: 2005, id: "2005-n59-cdd4013" }, { num: 58, year: 2004, id: "2004-n58-cdd5007879" },
+            { num: 57, year: 2003, id: "2003-n57-cdd5007928" }, { num: 56, year: 2002, id: "2002-n56-cdd5007923" }, { num: 55, year: 2001, id: "2001-n55-cdd5007918" }, { num: 54, year: 2000, id: "2000-n54-cdd0340" },
+            { num: 53, year: 1999, id: "1999-n53-cdd0339" }, { num: 52, year: 1996, id: "1997-n52-cdd0337" }, { num: 50, year: 1995, id: "1995-n50-cdd0334" }, { num: 49, year: 1994, id: "1994-n49-cdd0573" },
+            { num: 48, year: 1993, id: "1993-n48-cdd0572" }, { num: 47, year: 1992, id: "1992-n47-cdd0571" }, { num: 46, year: 1991, id: "1991-n46-cdd0570" }, { num: 45, year: 1990, id: "1990-n45-cdd0569" },
+            { num: 44, year: 1989, id: "1989-n44-cdd0568" }, { num: 43, year: 1983, id: "1983-n43-cdd0567" }, { num: 42, year: 1979, id: "1979-n42-cdd0625" }, { num: 41, year: 1976, id: "1976-n41-cdd0624" },
+            { num: 40, year: 1975, id: "1975-n40-cdd0623" }, { num: 39, year: 1974, id: "1974-n39-cdd01428" }, { num: 38, year: 1973, id: "1973-n38-cdd01427" }, { num: 37, year: 1972, id: "1972-n37-cdd01426" },
+            { num: 36, year: 1971, id: "1971-n36-cdd01425" }, { num: 35, year: 1970, id: "1970-n35-cdd01424" }, { num: 34, year: 1969, id: "1969-n34-cdd06218" }, { num: 33, year: 1968, id: "1968-n33-cdd06219" },
+            { num: 32, year: 1967, id: "1967-n32-cdd06220" }, { num: 31, year: 1966, id: "1966-n31-cdd06221" }, { num: 30, year: 1965, id: "1965-n30-cdd06222" }, { num: 29, year: 1964, id: "1964-n29-cdd06232" },
+            { num: 28, year: 1963, id: "1963-n28-cdd06224" }, { num: 27, year: 1962, id: "1962-n27-cdd06225" }, { num: 26, year: 1961, id: "1961-n26-cdd06262" }, { num: 25, year: 1960, id: "1960-n25-cdd06240" },
+            { num: 24, year: 1959, id: "1959-n24-cdd06241" }, { num: 23, year: 1958, id: "1958-n23-cdd06242" }, { num: 22, year: 1957, id: "1957-n22-cdd06243" }, { num: 21, year: 1956, id: "1956-n21-cdd06244" },
+            { num: 20, year: 1955, id: "1955-n20-cdd06246" }, { num: 19, year: 1954, id: "1954-n19-cdd06248" }, { num: 18, year: 1953, id: "1953-n18-cdd06249" }, { num: 17, year: 1952, id: "1952-n17-cdd06250" },
+            { num: 16, year: 1951, id: "1951-n16-cdd06251" }, { num: 15, year: 1950, id: "1950-n15-cdd06253" }, { num: 14, year: 1949, id: "1949-n14-cdd06254" }, { num: 13, year: 1948, id: "1948-n13-cdd06255" },
+            { num: 12, year: 1947, id: "1947-n12-cdd06256" }, { num: 11, year: 1946, id: "1946-n11-cdd06257" }, { num: 10, year: 1945, id: "1945-n10-cdd06258" }, { num: 9, year: 1944, id: "1944-n9-cdd06259" },
+            { num: 8, year: 1943, id: "1943-n8-cdd06260" },  { num: 7, year: 1942, id: "1942-n7-cdd06261" },  { num: 6, year: 1941, id: "1941-n6-cdd06262" },  { num: 5, year: 1940, id: "1940-n5-cdd06159" },
+            { num: 4, year: 1939, id: "1939-n4-cdd06158" },  { num: 3, year: 1938, id: "1938-n3-cdd06157" },  { num: 2, year: 1937, id: "1937-n2-cdd06156" },  { num: 1, year: 1936, id: "1936-n1-cdd06129" } 
+        ];   
 
         const ERUDIT_BASE_URL = "https://www.erudit.org/fr/revues/cdd";
 
-        // Index de chaque numéro inscrit dans CAHIERS_NUMEROS vers https://www.erudit.org/fr/revues/cdd/<num>/
+        // Index de chaque numéro inscrit dans CAHIERS_NUMEROS vers https://www.erudit.org/fr/revues/cdd/<id>/
         const ERUDIT_INDEX_PAR_NUMERO = Object.fromEntries(
-            CAHIERS_NUMEROS.map(item => [item.num, `${ERUDIT_BASE_URL}${item.num}/`])
+            CAHIERS_NUMEROS.map(item => [item.num, `${ERUDIT_BASE_URL}/${item.id}/`])
         );
 
         function getEruditUrlForNumero(num) {
-            return ERUDIT_INDEX_PAR_NUMERO[num] || `${ERUDIT_BASE_URL}${num}/`;
+            const found = CAHIERS_NUMEROS.find(item => item.num === num);
+            return ERUDIT_INDEX_PAR_NUMERO[num] || (found ? `${ERUDIT_BASE_URL}/${found.id}/` : `${ERUDIT_BASE_URL}/`);
         }
 
         let currentFilter = 'all';
@@ -524,7 +525,7 @@ SOCIÉTÉ DES DIX
                             const isAnq = item.num <= 34;
                             const eruditUrl = getEruditUrlForNumero(item.num);
                             return `
-                                <div onclick="openNumeroModal(${item.num}, ${item.year})" class="group cursor-pointer rounded-xl border ${isAnq ? 'border-gold-400/50 bg-[#fdfbf6]' : 'border-academic-border bg-white'} hover:border-burgundy-800 p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+                                <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-xl border ${isAnq ? 'border-gold-400/50 bg-[#fdfbf6]' : 'border-academic-border bg-white'} hover:border-burgundy-800 p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
                                     <div class="flex items-center justify-between mb-2">
                                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isAnq ? 'bg-gold-100 text-gold-600' : 'bg-burgundy-50 text-burgundy-800'}">
                                             ${item.year}
@@ -539,11 +540,11 @@ SOCIÉTÉ DES DIX
                                             ${isAnq ? 'Fonds Assemblée nationale' : 'Les Cahiers des Dix'}
                                         </div>
                                     </div>
-                                    <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="mt-3 pt-2.5 border-t border-academic-border/70 flex items-center justify-between text-[11px] font-semibold text-burgundy-800 hover:underline">
+                                    <div class="mt-3 pt-2.5 border-t border-academic-border/70 flex items-center justify-between text-[11px] font-semibold text-burgundy-800 group-hover:underline">
                                         <span>Consulter</span>
                                         <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
+                                    </div>
+                                </a>
                             `;
                         }).join('')}
                     </div>
