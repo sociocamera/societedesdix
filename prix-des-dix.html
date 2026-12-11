@@ -10,7 +10,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <script>
+        <!-- Fenêtre modale Mode Cinéma -->
+    <div id="cinema-modal" onclick="if(event.target === this) closeCinemaModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4 sm:p-6 md:p-10">
+        <div class="relative w-full max-w-6xl bg-[#181615] border border-gold-400/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#221f1e] border-b border-white/10">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <i class="fa-solid fa-film text-gold-400"></i>
+                    <h3 id="cinema-modal-title" class="font-serif text-lg sm:text-xl font-bold text-white truncate"></h3>
+                </div>
+                <button type="button" onclick="closeCinemaModal()" aria-label="Fermer le mode cinéma" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white/10 hover:bg-burgundy-800 text-white rounded-lg transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>Fermer</span>
+                </button>
+            </div>
+            <div class="relative w-full aspect-video bg-black">
+                <iframe id="cinema-modal-iframe" src="" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen title="Lecture vidéo en mode cinéma"></iframe>
+            </div>
+        </div>
+    </div>
+
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -342,6 +361,7 @@ SOCIÉTÉ DES DIX
                 name: "Martine Dumais",
                 photo: "https://drive.google.com/thumbnail?id=1LXfEZi1bP0Q9HMQTFN6tJk9yp7Ws_03v&sz=w400",
                 remisePhoto: "",
+                remiseVideo: "https://drive.google.com/file/d/1jel0ljSsAP8OiS8h2NGaOcC5tHSJmfHh/preview?autoplay=1",
                 objet: "Enseignement collégial québécois",
                 contexte: "Prix des Dix 2021 • Transmission & niveau collégial",
                 bio: "Présentation par Gilles Gallichan\n\n En 2021, la Société des Dix décerne son prix annuel à Martine Dumais, enseignante émérite du niveau collégial québécois qui travaille depuis plus de 25 ans à faire connaître l’histoire et à éveiller la ferveur et la passion chez ses étudiants et ses étudiantes.\n\n Madame Dumais est détentrice d’un doctorat en histoire de l’Université Laval (1994). Sa thèse portait sur l’histoire des femmes dans l'Antiquité tardive. Depuis, elle s’est consacrée à la recherche et à l’enseignement. Ses travaux ont notamment porté sur l’Antiquité romaine, sur l’histoire des femmes et sur l’histoire du Québec. Depuis plus de 25 ans, elle enseigne l’histoire au Cégep de Limoilou et à l’Université Laval. Elle a contribué au Dictionnaire biographique du Canada.\n\n Martine Dumais est notamment appréciée pour les efforts qu’elle déploie en vue d’assurer aux étudiants et étudiantes une bonne préparation vers leurs études universitaires. Dans ce but, elle a contribué à des publications en sciences de l’éducation et dans le Bulletin de l’Association des professeures et des professeurs d’histoire des collèges du Québec. Préoccupée par l’intégration de la relève enseignante, elle participe à sa formation en encadrant les stagiaires et en présentant des conférences. Elle rend aussi disponibles divers moyens didactiques pour s’approprier l’histoire, notamment en ayant recours aux nouvelles technologies et en étudiant leurs impacts sur la réussite scolaire. Elle siège au comité de coordination de la réussite au Cégep de Limoilou et elle est très engagée dans le Consortium d’animation sur la persévérance et la réussite en enseignement supérieur (capres). En s’intéressant à l’Histoire du temps présent, elle cherche, entre autres, à mettre en valeur la démocratie. En 2018, elle a reçu un hommage de l’Assemblée nationale pour son engagement depuis 1992 à la préparation des candidats au Tournoi des Jeunes Démocrates vers lequel elle a attiré plusieurs étudiant.e.s issu.e.s de diverses communautés pour mieux les intégrer à la société québécoise.\n\n Elle s’est beaucoup fait connaître à Québec en animant bénévolement depuis plus de 20 ans l’émission Visions d’histoire, diffusée sur les ondes de la station Radio Galilée (90,9 FM). Toujours à l’affût des publications en histoire du Québec, elle invite à son micro des historiens et des historiennes pour parler de leurs recherches et faire connaître leurs travaux. Plusieurs membres des Dix y sont allés à la suite d’articles publiés dans Les Cahiers des Dix.\n\n En attribuant son prix annuel à Martine Dumais, la Société des Dix veut honorer son engagement et sa persévérance auprès de plusieurs cohortes d’étudiants et d’étudiantes. Elle veut également souligner le travail des enseignants et enseignantes du niveau collégial, particulièrement en histoire, dont les compétences peuvent souvent inspirer des carrières qui iront par la suite s’épanouir à l’université. Dans le cas de madame Dumais, son souci constant pour la qualité pédagogique au niveau collégial et son travail pour pousser ses étudiants et ses étudiantes vers un dépassement méritent amplement cette reconnaissance."
@@ -351,6 +371,7 @@ SOCIÉTÉ DES DIX
                 name: "Pierre Lahoud",
                 photo: "https://drive.google.com/thumbnail?id=15sAXQXrDNXe598KlmnzGmhk9t24yq38z&sz=w400",
                 remisePhoto: "",
+                remiseVideo: "https://drive.google.com/file/d/1dK0b-CidBKXYCon5UuTcuthi0XxpVDNf/preview?autoplay=1",
                 objet: "Inventaire aérien du paysage québécois (40+ ans)",
                 contexte: "Prix des Dix 2020 • Photographie & paysage québécois",
                 bio: "Présentation de Gilles Gallichan\n\nPierre Lahoud, historien et photographe, se consacre depuis plus de 40 ans à l’inventaire aérien du paysage québécois. Cet « arpenteur du ciel » a produit plus de 800,000 photographies du Québec et d’ailleurs. Ses photos ont été exposés dans plusieurs pays et vues par plus de 3 millions de personnes.\n\nC’est au ministère des Affaires culturelles, devenu ministère de la Culture et des Communications que Pierre Lahoud a consacré une carrière de 35 ans, plus précisément, à la direction du Patrimoine. Il y a procédé à des inventaires territoriaux pour appréhender l’immense étendue du travail qu’il y avait à faire dans ce domaine. La grande région de la capitale nationale a été son principal champ de recherche. Il a travaillé sur presque tous les projets et les grands dossiers du patrimoine de Québec, de la rive sud, de la Côte-de-Beaupré et de l’île d’Orléans où il habite. Mais il a aussi été associé à des dossiers patrimoniaux dans la région de Montréal, au Saguenay et en Gaspésie.\n\nIl a laissé sa trace dans la sauvegarde et la mise en valeur de plusieurs de nos grands monuments d’exception. Citons à titre d’exemples, le Monastère des Augustines à Québec, les Nouvelles casernes, vestiges des dernières années du Régime français à Québec, le Manoir Amable-Dionne et le site de la seigneurie des Aulnaies à Saint-Roch-des-Aulnaies, la reconstruction du manoir Philippe-Aubert-de-Gaspé, devenu le Musée de la Mémoire vivante à Saint-Jean-Port-Joli, le vieux couvent de Château-Richer et le monastère d’Oka. À l’île d’Orléans, qu’il affectionne particulièrement, il a beaucoup œuvré à la préservation de son caractère historique, notamment au Manoir Mauvide-Genest, à la Maison Drouin et à l’Espace Félix-Leclerc. Depuis la fusion des fabriques paroissiales de l’île, il préside un comité qui travaille à l’inventaire des biens et à la préservation du patrimoine religieux des anciennes paroisses de l’île d’Orléans.\n\nIl a été professeur invité dans plusieurs universités au Québec et en France. Par son action compétente et discrète, il a contribué à la conservation de nombreux monuments et sites du Québec en leur donnant la base essentielle d’une expertise documentaire qui les protège de la bêtise et de l’oubli qui sont deux ennemis mortels de notre patrimoine.\n\nLe chercheur, doublé d’un observateur, s’est fait photographe et c’est du haut des airs qu’il a colligé, au fil des saisons, un immense répertoire des paysages naturels et bâtis du Québec. Cette vision du territoire a donné une dimension nouvelle à l’étude du patrimoine et un regard neuf pour le comprendre. Paradoxalement, c’est à vol d’oiseau que Pierre Lahoud nous a fait découvrir les racines profondes de ce pays et du peuple qui l’a façonné, suscitant une fierté légitime devant tant de beauté.\n\nAu fil des ans, il a publié, seul ou en collaboration, plus de trente livres, dont plusieurs témoignent de ses qualités de vulgarisateur. Le géographe Henri Dorion a été pour lui un collaborateur et un ami qui l’a accompagné dans cette aventure qui fait rayonner le Québec dans le monde. En 2019, Pierre Lahoud a déposé sa collection de près d’un million de photos, de clichés et de diapositives à la Bibliothèque et archives nationales du Québec (BAnQ) pour y conserver la mémoire de milliers de sites et de paysages, car, on le sait, les paysages changent et peuvent aussi être menacés. Il s’agit d’un legs majeur pour le Québec tout entier.\n\nIl a participé à la création de l’Association des beaux villages du Québec (1997) et des Villes et villages d’art et de patrimoine (1998) qui créent une saine émulation, contribuant à l’embellissement, à la revitalisation et à la mise en valeur de lieux qui ont su conserver l’essentiel de leur âme.\n\nPierre Lahoud est donc un formidable animateur culturel qui a sensibilisé les Québécois à la valeur de leur patrimoine et qui stimule à présent de nouvelles énergies à poursuivre une œuvre remarquable. La Société des Dix a tenu à lui remettre son prix pour l’année 2020 en signe de reconnaissance pour le travail accompli et d’encouragement pour l’avenir."
@@ -369,6 +390,7 @@ SOCIÉTÉ DES DIX
                 name: "Jean-Marie Lebel",
                 photo: "https://drive.google.com/thumbnail?id=1MS8wl2F3lrA45a-olYbL3Jccbn0Pp9XR&sz=w400",
                 remisePhoto: "",
+                remiseVideo: "https://drive.google.com/file/d/1jxcL3c3MnxuWj4iDRUKNvDvDnSubcP5O/preview?autoplay=1",
                 objet: "Histoire architecturale & patrimoine urbain",
                 contexte: "Prix des Dix 2018 • Ville de Québec",
                 bio: "Présentation de Gilles Gallichan\n\nJean-Marie Lebel, spécialiste de l’histoire de Québec, enseigne à l’Université du troisième âge de Québec (UTAQ) de l’Université Laval. Vice-président de la Société historique de Québec et de la revue Cap-aux-Diamants\u00a0où il a publié de nombreux articles sur Québec, il est aussi un populaire chroniqueur d’histoire au magazine Prestige.\n\nJean-Marie Lebel a fait ses études universitaires à Laval avec les professeurs, Jean Hamelin, Claude Galarneau et Jacques Mathieu. Par la suite, il a fait son chemin à force de travail acharné et de détermination tranquille. Il a multiplié les publications d’articles, de chroniques, de guides, d’albums et de monographies, éclairant l’histoire de la ville de Québec. Il a engagé sa vie auprès de la Société historique de Québec, des Éditions Cap-aux-Diamants et il est devenu un conseiller discret et apprécié de nombreux organismes, d’établissements d’éducation et de gouvernements qui ont su faire appel à ses services. Il a notamment collaboré à de nombreuses activités de la Commission de la Capitale nationale, dont le très populaire Tribunal de l’histoire, qu’il animait. Son érudition a fait de lui un conférencier recherché et un vulgarisateur de haut niveau. Il a donné des centaines de conférences pendant sa carrière, en plus d’enseigner au programme de l’université du troisième âge de l’Université Laval.\n\nIl s’intéresse à de nombreux domaines satellites à l’histoire, comme la philatélie, la cartophilie, la généalogie, la protection du patrimoine; en fait, rien de ce qui touche à l’histoire ne lui est étranger. La liste de ses publications remplirait de nombreuses pages. Citons son guide du promeneur du Vieux Québec, maintes fois réédité, sa chronologie de Québec, publiée à l’occasion du 400e anniversaire de fondation de la Capitale, jusqu’à son dernier livre racontant l’histoire des 150 ans du magasin Laliberté, une institution commerciale de Québec. Jean-Marie Lebel est aussi un humaniste et un ami fidèle pour ceux qui ont la chance de le connaître. Il a déjà reçu des honneurs bien mérités de la Ville de Québec et l’Assemblé nationale; à son tour, la Société des Dix est fière de remettre son Prix 2018 à Monsieur Jean-Marie Lebel.\n\nLors de la soirée du lancement du Cahier n° 71 de la Société des Dix, qui s'est tenue le 12 février 2018 à la Librairie Laliberté de Québec, les travaux de l'historien Jean-Marie Lebel ont été reconnus par la remise du prix de la Société des Dix."
@@ -647,6 +669,23 @@ SOCIÉTÉ DES DIX
                         figure.appendChild(img);
                         bioContainer.appendChild(figure);
                     }
+
+                    if (pIdx === 1 && item.remiseVideo) {
+                        const videoWrapper = document.createElement("div");
+                        videoWrapper.className = "my-3 space-y-2";
+                        videoWrapper.innerHTML = `
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-academic-border shadow-sm bg-black">
+                                <iframe src="${item.remiseVideo}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Vidéo de remise du Prix des Dix à ${item.name}"></iframe>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="button" onclick="openCinemaModal('${item.remiseVideo}', '${item.name.replace(/'/g, "\'")} (${item.year})')" class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg shadow-sm transition-colors">
+                                    <i class="fa-solid fa-expand text-gold-400"></i>
+                                    <span>Ouvrir en mode cinéma</span>
+                                </button>
+                            </div>
+                        `;
+                        bioContainer.appendChild(videoWrapper);
+                    }
                 });
             }
 
@@ -712,8 +751,33 @@ SOCIÉTÉ DES DIX
             if (panel.classList.contains('hidden')) openFloatingMenu();
             else closeFloatingMenu();
         }
+        function openCinemaModal(videoUrl, title) {
+            const modal = document.getElementById('cinema-modal');
+            const iframe = document.getElementById('cinema-modal-iframe');
+            const titleEl = document.getElementById('cinema-modal-title');
+            if (!modal || !iframe) return;
+            if (titleEl) titleEl.textContent = title || 'Mode cinéma';
+            iframe.src = videoUrl;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCinemaModal() {
+            const modal = document.getElementById('cinema-modal');
+            const iframe = document.getElementById('cinema-modal-iframe');
+            if (!modal || !iframe) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            iframe.src = '';
+            document.body.style.overflow = '';
+        }
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeFloatingMenu();
+            if (e.key === 'Escape') {
+                closeCinemaModal();
+                closeFloatingMenu();
+            }
         });
 
     </script>
