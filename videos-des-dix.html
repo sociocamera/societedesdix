@@ -194,17 +194,14 @@ SOCIÉTÉ DES DIX
 
             <!-- 3. SLIDER VIDÉO INTERACTIF (CARROUSEL HORIZONTAL) -->
             <section class="space-y-4">
-                <div class="flex items-center justify-between border-b border-academic-border pb-3">
-                    <div>
-                        <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
-                            <i class="fa-solid fa-film text-gold-500 text-lg"></i>
-                            Catalogue des Vidéos des Dix
-                        </h3>
-                        <p class="text-xs text-academic-muted">Cliquez sur une vignette pour charger la vidéo et son synopsis dans le lecteur supérieur</p>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-academic-border pb-3">
+                    <!-- Filtres avec icônes représentatives -->
+                    <div id="category-filters" class="flex flex-wrap gap-2">
+                        <!-- Généré dynamiquement par JS -->
                     </div>
-                    
+
                     <!-- Boutons de contrôle du slider -->
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 ml-auto shrink-0">
                         <span id="results-count" class="text-xs font-medium text-academic-muted mr-2 hidden sm:inline">7 capsules</span>
                         <button onclick="scrollVideoSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
                             <i class="fa-solid fa-chevron-left text-xs"></i>
@@ -218,30 +215,6 @@ SOCIÉTÉ DES DIX
                 <!-- Conteneur du Slider -->
                 <div id="video-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
                     <!-- Cartes vidéo injectées dynamiquement -->
-                </div>
-            </section>
-
-            <!-- 2. BARRE DE NAVIGATION THÉMATIQUE & RECHERCHE ICONOGRAPHIQUE -->
-            <section class="bg-white rounded-2xl border border-academic-border p-4 md:p-5 academic-shadow space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-burgundy-800 flex items-center gap-2">
-                            <i class="fa-solid fa-compass text-gold-500"></i>
-                            Explorer par thématique ou sujet traité
-                        </h3>
-                        <p class="text-xs text-academic-muted">Sélectionnez un domaine historique ou utilisez la recherche rapide</p>
-                    </div>
-
-                    <!-- Champ de recherche -->
-                    <div class="relative w-full md:w-72">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                        <input type="text" id="video-search" oninput="filterVideos()" placeholder="Rechercher un sujet, un lieu, un nom..." class="w-full pl-9 pr-4 py-2 text-xs bg-[#fcfbf9] border border-academic-border rounded-full focus:outline-none focus:border-burgundy-800 transition-colors">
-                    </div>
-                </div>
-
-                <!-- Filtres avec icônes représentatives -->
-                <div id="category-filters" class="flex flex-wrap gap-2 pt-1">
-                    <!-- Généré dynamiquement par JS -->
                 </div>
             </section>
         </main>
@@ -305,7 +278,7 @@ SOCIÉTÉ DES DIX
                 id: 2,
                 title: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
                 modalTitle: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
-                category: "Patrimoine Local",
+                category: "Patrimoine et culture",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Chronique régionale",
                 src: "https://drive.google.com/file/d/1k2dn10elwx5kZlGHEiCZROdvZUOCaYde/preview",
@@ -319,7 +292,7 @@ SOCIÉTÉ DES DIX
                 id: 3,
                 title: "Alfred Maugard et la vie théâtrale à Québec en 1871",
                 modalTitle: "Alfred Maugard et la vie théâtrale à Québec en 1871",
-                category: "Entretien",
+                category: "Patrimoine et culture",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Histoire culturelle",
                 src: "https://drive.google.com/file/d/1SK5DUMWsoMeYoSCazvF780InAgV468_J/preview",
@@ -333,7 +306,7 @@ SOCIÉTÉ DES DIX
                 id: 4,
                 title: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
                 modalTitle: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
-                category: "Symposium",
+                category: "Patrimoine et culture",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Patrimoine religieux",
                 src: "https://drive.google.com/file/d/1ZNwPBHdS4T6GaZ_E9D8hdzxJAaEL57m-/preview",
@@ -375,7 +348,7 @@ SOCIÉTÉ DES DIX
                 id: 7,
                 title: "Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain",
                 modalTitle: "Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain",
-                category: "Histoire Maritime",
+                category: "Histoire Sociale & Idées",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Conférence magistrale",
                 src: "https://drive.google.com/file/d/1XgMDL2rcwvvqXD8quZoVqp4TbkRnSv9o/preview",
@@ -384,6 +357,146 @@ SOCIÉTÉ DES DIX
                 subjectIcon: "fa-compass",
                 representationIcon: "fa-ship",
                 representationLabel: "Navigation & Cartes"
+            },
+            {
+                id: 8,
+                title: "L'année terrible de P.-J.-O. Chauveau",
+                modalTitle: "L'année terrible de P.-J.-O. Chauveau",
+                category: "Histoire Politique",
+                categoryBadgeClass: "bg-emerald-700 text-white",
+                subtitle: "Conférence historique",
+                src: "https://drive.google.com/file/d/1S-31fxvC0FP0rAYKCM18uPD-HJuvDq4o/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1WA1KLx2YTnNlFVcTmT2BqCE8mZBuE_O7",
+                synopsis: "Analyse historique des épreuves politiques et personnelles traversées par Pierre-Joseph-Olivier Chauveau durant une année charnière de l'histoire québécoise.",
+                subjectIcon: "fa-scale-balanced",
+                representationIcon: "fa-landmark-dome",
+                representationLabel: "Politique & Gouvernance"
+            },
+            {
+                id: 9,
+                title: "Papineau et la violence",
+                modalTitle: "Papineau et la violence — Yvan Lamonde",
+                category: "Histoire Politique",
+                categoryBadgeClass: "bg-emerald-700 text-white",
+                subtitle: "Conférence d'Yvan Lamonde",
+                src: "https://drive.google.com/file/d/1TF0TonCIzEAE1lNSmeez_bye9SkfwgHb/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1DDEqW10_z22SLxMBWuDV4CQCo2H4X397",
+                synopsis: "Réflexion d'Yvan Lamonde sur la position et le rapport de Louis-Joseph Papineau face au recours à la violence politique au Bas-Canada.",
+                subjectIcon: "fa-scale-balanced",
+                representationIcon: "fa-gavel",
+                representationLabel: "Yvan Lamonde"
+            },
+            {
+                id: 10,
+                title: "Les aspirations des familles québécoises",
+                modalTitle: "Les aspirations des familles québécoises — Simon Langlois",
+                category: "Sociologie",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Conférence de Simon Langlois",
+                src: "https://drive.google.com/file/d/1fyLBiD7kixL6cEnJoPP-4kulBap_MM6s/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1rCzQy89fOCZRh5_7ALQcoEzprYC0TJlv",
+                synopsis: "Étude sociologique de Simon Langlois portant sur l'évolution des valeurs, des modes de vie et des aspirations des familles québécoises.",
+                subjectIcon: "fa-people-arrows",
+                representationIcon: "fa-users",
+                representationLabel: "Simon Langlois"
+            },
+            {
+                id: 11,
+                title: "Le coup d'État manqué contre P.J.O. Chauveau",
+                modalTitle: "Le coup d'État manqué contre P.J.O. Chauveau — Gilles Gallichan",
+                category: "Histoire Politique",
+                categoryBadgeClass: "bg-emerald-700 text-white",
+                subtitle: "Conférence de Gilles Gallichan",
+                src: "https://drive.google.com/file/d/1pPL52s7A8UGFzHPc6g-G5EKZ2_xuXNV4/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1U-UjJ1OFhpE6Nq0ci8jlVZlvCnDNHr9N",
+                synopsis: "Récit parlementaire de Gilles Gallichan sur les manœuvres politiques et la tentative avortée de renversement du gouvernement de P.-J.-O. Chauveau.",
+                subjectIcon: "fa-scale-balanced",
+                representationIcon: "fa-landmark-dome",
+                representationLabel: "Gilles Gallichan"
+            },
+            {
+                id: 12,
+                title: "D'O'Connell à Robespierre",
+                modalTitle: "D'O'Connell à Robespierre — Louis-Georges Harvey",
+                category: "Histoire Sociale & Idées",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Conférence de Louis-Georges Harvey",
+                src: "https://drive.google.com/file/d/1AQO29ggzXZfLwjbSsQFMayxB3hCYVhHM/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1KPdwdLJR9h8qbDwjPrMoxsavOAY9-iGW",
+                synopsis: "Analyse de Louis-Georges Harvey sur les influences intellectuelles et politiques internationales, de Daniel O'Connell à Maximilien de Robespierre.",
+                subjectIcon: "fa-book-open",
+                representationIcon: "fa-feather-pointed",
+                representationLabel: "Louis-Georges Harvey"
+            },
+            {
+                id: 13,
+                title: "Cartes postales et artisanat",
+                modalTitle: "Cartes postales et artisanat — Jocelyne Mathieu",
+                category: "Patrimoine et culture",
+                categoryBadgeClass: "bg-gold-600 text-white",
+                subtitle: "Conférence de Jocelyne Mathieu",
+                src: "https://drive.google.com/file/d/1HZzuhVGfOjYuyj7a7vBVQcYZDUQ_vVgw/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1Cja4dWi1oaPOF2YAWL_MyU3svg2oYJPn",
+                synopsis: "Exploration ethnologique de Jocelyne Mathieu autour des cartes postales anciennes et de la mise en valeur de l'artisanat traditionnel québécois.",
+                subjectIcon: "fa-palette",
+                representationIcon: "fa-image",
+                representationLabel: "Jocelyne Mathieu"
+            },
+            {
+                id: 14,
+                title: "J'ai la mémoire qui tourne",
+                modalTitle: "J'ai la mémoire qui tourne — Andrée Fortin",
+                category: "Sociologie",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Conférence d'Andrée Fortin",
+                src: "https://drive.google.com/file/d/1ecTxZwgeHSv5b6Ft6GmPAJZvtZ8XgOe8/preview",
+                thumb: "https://lh3.googleusercontent.com/d/10Ho44VMgiU7l0NZzyW6ebzoamhqsmZeh",
+                synopsis: "Réflexion sociologique et culturelle d'Andrée Fortin sur la mémoire collective, la transmission et les repères identitaires au Québec.",
+                subjectIcon: "fa-people-arrows",
+                representationIcon: "fa-record-vinyl",
+                representationLabel: "Andrée Fortin"
+            },
+            {
+                id: 15,
+                title: "Voix des esclaves et des esclavagistes",
+                modalTitle: "Voix des esclaves et des esclavagistes",
+                category: "Histoire Sociale & Idées",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Conférence historique",
+                src: "https://drive.google.com/file/d/1cEFGd1jpKpVftSVIHkktnUyWzo_UkwKo/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1SNCsQCZ6sX-yymgB-_eYfLEywBI7vuyh",
+                synopsis: "Examen documentaire des témoignages, archives et discours entourant l'histoire de l'esclavage et des rapports sociaux.",
+                subjectIcon: "fa-scroll",
+                representationIcon: "fa-book-open-reader",
+                representationLabel: "Archives & Société"
+            },
+            {
+                id: 16,
+                title: "Les causes de l'inachèvement du projet d'émancipation coloniale de 1837 à 1838",
+                modalTitle: "Les causes de l'inachèvement du projet d'émancipation coloniale de 1837 à 1838",
+                category: "Histoire Politique",
+                categoryBadgeClass: "bg-emerald-700 text-white",
+                subtitle: "Conférence historique",
+                src: "https://drive.google.com/file/d/1yC_e-eBLwFO_gjnVgSkMCROJLMgqQsjz/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1VbhZBKXV1xLfBb-cdNbuILF5V33QOTo3",
+                synopsis: "Analyse des facteurs politiques, militaires et institutionnels expliquant l'échec et l'inachèvement du projet d'émancipation coloniale de 1837-1838.",
+                subjectIcon: "fa-scale-balanced",
+                representationIcon: "fa-landmark-dome",
+                representationLabel: "Rébellions 1837-1838"
+            },
+            {
+                id: 17,
+                title: "Les Marchands et le théâtre de la société",
+                modalTitle: "Les Marchands et le théâtre de la société",
+                category: "Histoire Sociale & Idées",
+                categoryBadgeClass: "bg-burgundy-800 text-white",
+                subtitle: "Conférence historique",
+                src: "https://drive.google.com/file/d/1o8p1KU99PZ4tt_OWblOVQetFUQeSShWM/preview",
+                thumb: "https://lh3.googleusercontent.com/d/1QNEoZn51mhuFle7cH4X49EsBDDSIfY64",
+                synopsis: "Étude du rôle économique, social et culturel des marchands dans la mise en scène et l'organisation de la société.",
+                subjectIcon: "fa-masks-theater",
+                representationIcon: "fa-store",
+                representationLabel: "Économie & Société"
             }
         ];
 
@@ -424,28 +537,44 @@ SOCIÉTÉ DES DIX
 
         function renderCategoryFilters() {
             const container = document.getElementById('category-filters');
+            const sliderVideos = videosData.slice(1);
+            const categoryMap = new Map();
+            const categoryIcons = {
+                "Histoire Politique": "fa-scale-balanced",
+                "Histoire Sociale & Idées": "fa-book-open",
+                "Patrimoine et culture": "fa-landmark",
+                "Sociologie": "fa-people-arrows" 
+            };
+
+            sliderVideos.forEach(video => {
+                categoryMap.set(video.category, (categoryMap.get(video.category) || 0) + 1);
+            });
+
             const categories = [
-                { name: "Toutes", icon: "fa-layer-group" },
-                { name: "Présentation", icon: "fa-microphone-lines" },
-                { name: "Patrimoine Local", icon: "fa-church" },
-                { name: "Entretien", icon: "fa-masks-theater" },
-                { name: "Symposium", icon: "fa-palette" },
-                { name: "Histoire Politique", icon: "fa-scale-balanced" },
-                { name: "Sociologie", icon: "fa-people-arrows" },
-                { name: "Histoire Maritime", icon: "fa-compass" }
+                { name: "Toutes", icon: "fa-layer-group", count: sliderVideos.length }
             ];
+
+            Array.from(categoryMap.entries())
+                .sort((a, b) => a[0].localeCompare(b[0], 'fr', { sensitivity: 'base' }))
+                .forEach(([name, count]) => {
+                    categories.push({
+                        name: name,
+                        icon: categoryIcons[name] || "fa-film",
+                        count: count
+                    });
+                });
 
             container.innerHTML = categories.map(cat => {
                 const isActive = activeCategory === cat.name;
                 return `
-                    <button onclick="selectCategory('${cat.name}')" 
+                    <button onclick="selectCategory('${cat.name.replace(/'/g, "\\'")}')" 
                         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
                             isActive 
                             ? 'bg-burgundy-800 text-white border-burgundy-800 shadow-sm' 
                             : 'bg-[#fcfbf9] text-gray-700 border-academic-border hover:border-burgundy-800/40 hover:text-burgundy-800'
                         }">
                         <i class="fa-solid ${cat.icon} ${isActive ? 'text-gold-400' : 'text-burgundy-800/70'}"></i>
-                        <span>${cat.name}</span>
+                        <span>${cat.name} (${cat.count})</span>
                     </button>
                 `;
             }).join('');
@@ -500,13 +629,14 @@ SOCIÉTÉ DES DIX
             document.getElementById('featured-category-icon').className = `fa-solid ${video.subjectIcon} text-gold-400`;
             document.getElementById('featured-context-text').innerText = video.representationLabel;
             document.getElementById('featured-context-icon').className = `fa-solid ${video.representationIcon} text-burgundy-800`;
-            document.getElementById('featured-index-indicator').innerText = `Capsule ${video.id} sur ${videosData.length} — ${video.subtitle}`;
+            document.getElementById('featured-index-indicator').innerText = `Capsule ${video.id} sur ${videosData.length}`;
 
             filterVideos();
         }
 
         function filterVideos() {
-            const searchQuery = document.getElementById('video-search').value.toLowerCase().trim();
+            const searchInput = document.getElementById('video-search');
+            const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
             const slider = document.getElementById('video-slider');
 
             const sliderVideos = videosData.slice(1);
@@ -591,7 +721,8 @@ SOCIÉTÉ DES DIX
 
         function resetFilters() {
             activeCategory = "Toutes";
-            document.getElementById('video-search').value = "";
+            const searchInput = document.getElementById('video-search');
+            if (searchInput) searchInput.value = "";
             renderCategoryFilters();
             filterVideos();
         }
