@@ -148,54 +148,56 @@
             <!-- Navigation Principale -->
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
                 <!-- Accueil -->
-                <button onclick="setPageTitle('Accueil'); closeFloatingMenu();" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">
-                    <i class="fa-solid fa-house w-5 text-center text-burgundy-800"></i>
-                    <span>SOCIÉTÉ DES DIX</span>
-                </button>
 
-                <!-- Menu Déroulant: Société des Dix -->
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
-                            <span>Société des Dix</span>
-                        </div>
-                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
+                <!-- Liens directs (anciennement dans le sous-menu Société des Dix) -->
+                <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
+                    <span>Historique depuis 1935</span>
+                </a>
 
-                        <div class="flex items-center justify-between gap-2 rounded hover:bg-gray-100 pr-2 group">
-                            <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 text-left py-2 px-2.5 text-gray-600 group-hover:text-burgundy-800">La Société des Dix</a>
-                            <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
-                        </div>
-
-                        <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                        <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
-                    </div>
+                <div class="flex items-center justify-between gap-2 rounded-lg hover:bg-gray-50 pr-3.5 group transition-colors">
+                    <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 flex items-center gap-3 px-3.5 py-2.5 font-medium text-gray-700 group-hover:text-burgundy-800 transition-colors">
+                        <i class="fa-solid fa-chair w-5 text-center text-gray-500"></i>
+                        <span>La Société des Dix</span>
+                    </a>
+                    <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
                 </div>
 
-                <!-- Menu Déroulant: Les Cahiers des Dix -->
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
-                            <span>Les Cahiers des Dix</span>
-                        </div>
-                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Derniers numéros</a>
-                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
-                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
-                    </div>
-                </div>
+                <a href="https://societedesdix.com/membres-emerites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-user-graduate w-5 text-center text-gray-500"></i>
+                    <span>Membres émérites et associés</span>
+                </a>
+
+                <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-trophy w-5 text-center text-gray-500"></i>
+                    <span>Le prix des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-people-group w-5 text-center text-gray-500"></i>
+                    <span>Les ami.e.s des Dix</span>
+                </a>
+
+                <!-- Liens directs (anciennement dans le sous-menu Les Cahiers des Dix) -->
+                <a href="https://societedesdix.com/cahiers.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                    <span>Commander un numéro</span>
+                </a>
+
+                <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-box-archive w-5 text-center text-gray-500"></i>
+                    <span>Consulter en ligne les numéros</span>
+                </a>
+
+                <a href="https://societedesdix.com/index-generaux.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-list-ol w-5 text-center text-gray-500"></i>
+                    <span>Index généraux</span>
+                </a>
 
                 <!-- Événements -->
                 <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
-                    <span>Événements</span>
+                    <span>Communiqués</span>
                 </a>
 
                 <!-- Vidéos -->
@@ -283,7 +285,7 @@ SOCIÉTÉ DES DIX
                                     </div>
                                     <h4 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800">Cahier N° 79</h4>
                                     <p class="text-sm text-gray-600 leading-relaxed">
-                                        Ce volume rassemble neuf études originales inédites approfondissant des aspects inédits du patrimoine littéraire, politique et matériel du Québec. Chaque étude a fait l'objet d'un examen rigoureux par les pairs.
+                                        Ce volume rassemble huit études originales inédites approfondissant des aspects inédits du patrimoine littéraire, politique et matériel du Québec. 
                                     </p>
                                     
                                     <div class="space-y-2 pt-2">
