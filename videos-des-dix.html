@@ -70,35 +70,78 @@
                     <div class="w-10 h-0.5 bg-gold-400 mt-1.5 opacity-60"></div>
                 </div>
             </div>
+
+
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
-                <a href="https://societedesdix.com/" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50"><i class="fa-solid fa-house w-5 text-center text-gray-500"></i><span>Accueil</span></a>
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50">
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i><span>Société des Dix</span></div>
-                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
+                <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
+                    <span>Historique</span>
+                </a>
+
+                <div class="flex items-center justify-between gap-2 rounded-lg hover:bg-gray-50 pr-3.5 group transition-colors">
+                    <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 flex items-center gap-3 px-3.5 py-2.5 font-medium text-gray-700 group-hover:text-burgundy-800 transition-colors">
+                        <i class="fa-solid fa-chair w-5 text-center text-gray-500"></i>
+                        <span>Membres actuels</span>
+                    </a>
+                    <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
+                </div>
+
+                <a href="https://societedesdix.com/membres-emerites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-user-graduate w-5 text-center text-gray-500"></i>
+                    <span>Membres émérites</span>
+                </a>
+
+                <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-trophy w-5 text-center text-gray-500"></i>
+                    <span>Prix des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-people-group w-5 text-center text-gray-500"></i>
+                    <span>Amis des Dix</span>
+                </a>
+
+                <!-- Sous-menu déroulant Cahiers des Dix -->
+                <div>
+                    <button type="button" onclick="toggleSubmenu('submenu-cahiers')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-open w-5 text-center text-gray-500"></i>
+                            <span>Cahiers des Dix</span>
+                        </span>
+                        <i id="submenu-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
                     </button>
-                    <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">Historique depuis 1935</a>
-                        <div class="flex items-center justify-between gap-2 rounded hover:bg-gray-100 pr-2"><a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 text-left py-2 px-2.5 text-gray-600">La Société des Dix</a><time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0">2026</time></div>
-                        <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">Le prix des Dix</a>
-                        <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">Les amis des Dix</a>
+                    <div id="submenu-cahiers" class="hidden pl-4 mt-1 space-y-1">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Commander</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-box-archive w-5 text-center text-gray-500"></i>
+                            <span>Consulter en ligne</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-list-ol w-5 text-center text-gray-500"></i>
+                            <span>Index généraux</span>
+                        </a>
                     </div>
                 </div>
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50">
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i><span>Les Cahiers des Dix</span></div>
-                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
-                    </button>
-                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">Derniers numéros</a>
-                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">1936 à aujourd'hui</a>
-                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600">Index généraux</a>
-                    </div>
-                </div>
-                <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50"><i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i><span>Événements</span></a>
-                <a href="https://societedesdix.com/videos-des-dix.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800"><i class="fa-solid fa-circle-play w-5 text-center text-burgundy-800"></i><span>Vidéos</span></a>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/actualites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Actualités</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
             </nav>
+
             <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb] shrink-0">
                 <a href="https://societedesdix.com/contacter.html" class="w-full py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md flex items-center justify-center gap-2 text-sm">
                     <i class="fa-solid fa-user-plus text-gold-400"></i><span>Nous joindre</span>
@@ -127,7 +170,34 @@ SOCIÉTÉ DES DIX
             </div>
         </header>
         <main class="flex-1 p-4 sm:p-6 md:p-8 space-y-8 max-w-7xl w-full mx-auto" id="main-content">
-<!-- 1. LECTEUR PRINCIPAL & SYNOPSIS DÉTAILLÉ -->
+<!-- 3. SLIDER VIDÉO INTERACTIF (CARROUSEL HORIZONTAL) -->
+            <section class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-academic-border pb-3">
+                    <!-- Filtres avec icônes représentatives -->
+                    <div id="category-filters" class="flex flex-wrap gap-2">
+                        <!-- Généré dynamiquement par JS -->
+                    </div>
+
+                    <!-- Boutons de contrôle du slider -->
+                    <div class="flex items-center gap-2 ml-auto shrink-0">
+                        <span id="results-count" class="text-xs font-medium text-academic-muted mr-2 hidden sm:inline">7 capsules</span>
+                        <button onclick="scrollVideoSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button onclick="scrollVideoSlider(1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conteneur du Slider -->
+                <div id="video-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
+                    <!-- Cartes vidéo injectées dynamiquement -->
+                </div>
+            </section>
+
+
+            <!-- 1. LECTEUR PRINCIPAL & SYNOPSIS DÉTAILLÉ -->
             <section class="bg-white rounded-2xl border border-academic-border academic-shadow overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12">
                     <!-- Zone Vidéo Intégrée avec Vignette d'ouverture -->
@@ -167,39 +237,8 @@ SOCIÉTÉ DES DIX
                             <span id="featured-index-indicator" class="text-xs font-medium text-academic-muted">
                                 Capsule 1 sur 7
                             </span>
-                            <button onclick="openFullscreenModal()" class="px-4 py-2 bg-burgundy-50 hover:bg-burgundy-800 text-burgundy-800 hover:text-white border border-burgundy-200 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-2">
-                                <i class="fa-solid fa-expand"></i>
-                                <span>Mode cinéma plein écran</span>
-                            </button>
                         </div>
                     </div>
-                </div>
-            </section>
-
-
-            <!-- 3. SLIDER VIDÉO INTERACTIF (CARROUSEL HORIZONTAL) -->
-            <section class="space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-academic-border pb-3">
-                    <!-- Filtres avec icônes représentatives -->
-                    <div id="category-filters" class="flex flex-wrap gap-2">
-                        <!-- Généré dynamiquement par JS -->
-                    </div>
-
-                    <!-- Boutons de contrôle du slider -->
-                    <div class="flex items-center gap-2 ml-auto shrink-0">
-                        <span id="results-count" class="text-xs font-medium text-academic-muted mr-2 hidden sm:inline">7 capsules</span>
-                        <button onclick="scrollVideoSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
-                            <i class="fa-solid fa-chevron-left text-xs"></i>
-                        </button>
-                        <button onclick="scrollVideoSlider(1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
-                            <i class="fa-solid fa-chevron-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Conteneur du Slider -->
-                <div id="video-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
-                    <!-- Cartes vidéo injectées dynamiquement -->
                 </div>
             </section>
         </main>
@@ -263,7 +302,7 @@ SOCIÉTÉ DES DIX
                 id: 2,
                 title: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
                 modalTitle: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
-                category: "Culture & Patrimoine",
+                category: "Culture",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Chronique régionale",
                 src: "https://drive.google.com/file/d/1k2dn10elwx5kZlGHEiCZROdvZUOCaYde/preview",
@@ -277,7 +316,7 @@ SOCIÉTÉ DES DIX
                 id: 3,
                 title: "Alfred Maugard et la vie théâtrale à Québec en 1871",
                 modalTitle: "Alfred Maugard et la vie théâtrale à Québec en 1871",
-                category: "Culture & Patrimoine",
+                category: "Culture",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Histoire culturelle",
                 src: "https://drive.google.com/file/d/1SK5DUMWsoMeYoSCazvF780InAgV468_J/preview",
@@ -291,7 +330,7 @@ SOCIÉTÉ DES DIX
                 id: 4,
                 title: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
                 modalTitle: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
-                category: "Culture & Patrimoine",
+                category: "Culture",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Patrimoine religieux",
                 src: "https://drive.google.com/file/d/1ZNwPBHdS4T6GaZ_E9D8hdzxJAaEL57m-/preview",
@@ -305,7 +344,7 @@ SOCIÉTÉ DES DIX
                 id: 5,
                 title: "Les lois de 1836 : la dernière communion des Patriotes et des Bureaucrates",
                 modalTitle: "Les lois de 1836 : la dernière communion des Patriotes et des Bureaucrates",
-                category: "Histoire Politique",
+                category: "Politique",
                 categoryBadgeClass: "bg-emerald-700 text-white",
                 subtitle: "Conférence historique",
                 src: "https://drive.google.com/file/d/1ZPzYe3naPuUvD4GI0QOVH5e8xhSzdj83/preview",
@@ -333,7 +372,7 @@ SOCIÉTÉ DES DIX
                 id: 7,
                 title: "Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain",
                 modalTitle: "Cartographier la route atlantique entre France et Nouvelle-France : de Cartier à Champlain",
-                category: "Histoire Sociale & Idées",
+                category: "Histoire",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Conférence magistrale",
                 src: "https://drive.google.com/file/d/1XgMDL2rcwvvqXD8quZoVqp4TbkRnSv9o/preview",
@@ -347,7 +386,7 @@ SOCIÉTÉ DES DIX
                 id: 8,
                 title: "L'année terrible de P.-J.-O. Chauveau",
                 modalTitle: "L'année terrible de P.-J.-O. Chauveau",
-                category: "Histoire Politique",
+                category: "Politique",
                 categoryBadgeClass: "bg-emerald-700 text-white",
                 subtitle: "Conférence historique",
                 src: "https://drive.google.com/file/d/1S-31fxvC0FP0rAYKCM18uPD-HJuvDq4o/preview",
@@ -361,7 +400,7 @@ SOCIÉTÉ DES DIX
                 id: 9,
                 title: "Papineau et la violence",
                 modalTitle: "Papineau et la violence — Yvan Lamonde",
-                category: "Histoire Politique",
+                category: "Politique",
                 categoryBadgeClass: "bg-emerald-700 text-white",
                 subtitle: "Conférence d'Yvan Lamonde",
                 src: "https://drive.google.com/file/d/1TF0TonCIzEAE1lNSmeez_bye9SkfwgHb/preview",
@@ -389,7 +428,7 @@ SOCIÉTÉ DES DIX
                 id: 11,
                 title: "Le coup d'État manqué contre P.J.O. Chauveau",
                 modalTitle: "Le coup d'État manqué contre P.J.O. Chauveau — Gilles Gallichan",
-                category: "Histoire Politique",
+                category: "Politique",
                 categoryBadgeClass: "bg-emerald-700 text-white",
                 subtitle: "Conférence de Gilles Gallichan",
                 src: "https://drive.google.com/file/d/1pPL52s7A8UGFzHPc6g-G5EKZ2_xuXNV4/preview",
@@ -403,7 +442,7 @@ SOCIÉTÉ DES DIX
                 id: 12,
                 title: "D'O'Connell à Robespierre",
                 modalTitle: "D'O'Connell à Robespierre — Louis-Georges Harvey",
-                category: "Histoire Sociale & Idées",
+                category: "Histoire",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Conférence de Louis-Georges Harvey",
                 src: "https://drive.google.com/file/d/1AQO29ggzXZfLwjbSsQFMayxB3hCYVhHM/preview",
@@ -417,7 +456,7 @@ SOCIÉTÉ DES DIX
                 id: 13,
                 title: "Cartes postales et artisanat",
                 modalTitle: "Cartes postales et artisanat — Jocelyne Mathieu",
-                category: "Culture & Patrimoine",
+                category: "Culture",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Conférence de Jocelyne Mathieu",
                 src: "https://drive.google.com/file/d/1HZzuhVGfOjYuyj7a7vBVQcYZDUQ_vVgw/preview",
@@ -445,7 +484,7 @@ SOCIÉTÉ DES DIX
                 id: 15,
                 title: "Voix des esclaves et des esclavagistes",
                 modalTitle: "Voix des esclaves et des esclavagistes",
-                category: "Histoire Sociale & Idées",
+                category: "Histoire",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Conférence historique",
                 src: "https://drive.google.com/file/d/1cEFGd1jpKpVftSVIHkktnUyWzo_UkwKo/preview",
@@ -459,7 +498,7 @@ SOCIÉTÉ DES DIX
                 id: 16,
                 title: "Les causes de l'inachèvement du projet d'émancipation coloniale de 1837 à 1838",
                 modalTitle: "Les causes de l'inachèvement du projet d'émancipation coloniale de 1837 à 1838",
-                category: "Histoire Politique",
+                category: "Politique",
                 categoryBadgeClass: "bg-emerald-700 text-white",
                 subtitle: "Conférence historique",
                 src: "https://drive.google.com/file/d/1yC_e-eBLwFO_gjnVgSkMCROJLMgqQsjz/preview",
@@ -473,7 +512,7 @@ SOCIÉTÉ DES DIX
                 id: 17,
                 title: "Les Marchands et le théâtre de la société",
                 modalTitle: "Les Marchands et le théâtre de la société",
-                category: "Histoire Sociale & Idées",
+                category: "Histoire",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Conférence historique",
                 src: "https://drive.google.com/file/d/1o8p1KU99PZ4tt_OWblOVQetFUQeSShWM/preview",
@@ -525,9 +564,9 @@ SOCIÉTÉ DES DIX
             const sliderVideos = videosData.slice(1);
             const categoryMap = new Map();
             const categoryIcons = {
-                "Histoire Politique": "fa-scale-balanced",
-                "Histoire Sociale & Idées": "fa-book-open",
-                "Patrimoine & Culture": "fa-landmark",
+                "Politique": "fa-scale-balanced",
+                "Histoire": "fa-book-open",
+                "Culture": "fa-landmark",
                 "Sociologie": "fa-people-arrows" 
             };
 
@@ -539,13 +578,15 @@ SOCIÉTÉ DES DIX
                 { name: "Toutes", icon: "fa-layer-group", count: sliderVideos.length }
             ];
 
-            categoryMap.forEach((count, name) => {
-                categories.push({
-                    name: name,
-                    icon: categoryIcons[name] || "fa-film",
-                    count: count
+            Array.from(categoryMap.entries())
+                .sort((a, b) => a[0].localeCompare(b[0], 'fr'))
+                .forEach(([name, count]) => {
+                    categories.push({
+                        name: name,
+                        icon: categoryIcons[name] || "fa-film",
+                        count: count
+                    });
                 });
-            });
 
             container.innerHTML = categories.map(cat => {
                 const isActive = activeCategory === cat.name;
@@ -653,7 +694,7 @@ SOCIÉTÉ DES DIX
                 return `
                     <article onclick="selectFeaturedVideo(${video.id}, true)" 
                         class="shrink-0 w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] bg-white rounded-xl border-2 ${isSelected ? 'border-burgundy-800 ring-2 ring-gold-400/40' : 'border-academic-border'} overflow-hidden academic-shadow group hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col">
-                        <div class="relative h-44 bg-gray-900 overflow-hidden shrink-0">
+                        <div class="relative aspect-video bg-gray-900 overflow-hidden shrink-0">
                             <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" style="background-image: url('${video.thumb}');"></div>
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25"></div>
 
@@ -662,6 +703,10 @@ SOCIÉTÉ DES DIX
                                     <i class="fa-solid ${isSelected ? 'fa-volume-high' : 'fa-play'} text-sm ${isSelected ? '' : 'pl-0.5'}"></i>
                                 </div>
                             </div>
+
+                            <button type="button" onclick="event.stopPropagation(); openVideoInCinemaModal(${video.id});" title="Ouvrir en mode cinéma" aria-label="Ouvrir en mode cinéma" class="absolute bottom-2.5 right-2.5 z-20 w-8 h-8 rounded-lg bg-black/75 hover:bg-burgundy-800 text-white hover:text-gold-400 border border-white/25 flex items-center justify-center transition-all shadow-md hover:scale-110">
+                                <i class="fa-solid fa-expand text-xs"></i>
+                            </button>
                         </div>
 
                         <div class="p-4 space-y-2">
@@ -693,6 +738,14 @@ SOCIÉTÉ DES DIX
                 left: direction * step,
                 behavior: 'smooth'
             });
+        }
+
+        // Ouverture directe d'une capsule du slider en mode cinéma
+        function openVideoInCinemaModal(videoId) {
+            const video = videosData.find(v => v.id === videoId);
+            if (!video) return;
+            selectFeaturedVideo(videoId, false);
+            openFullscreenModal();
         }
 
         // Ouverture du mode cinéma dans une très grande fenêtre modale
