@@ -289,15 +289,15 @@ SOCIÉTÉ DES DIX
                                     </p>
                                     
                                     <div class="hidden lg:flex flex-wrap gap-2.5 pt-2">
-                                        <button type="button" onclick="openPdfModal('Sommaire', 'https://github.com/sociocamera/societedesdix/blob/PDF/79-Sommaire.pdf')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
+                                        <button type="button" onclick="openPdfModal('Sommaire', 'https://drive.google.com/file/d/1Q__gRfjh2SXzxkPfyt69ZYEy3uZG8vAh/view?usp=drive_link')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
                                             <i class="fa-solid fa-file-pdf text-burgundy-800"></i>
                                             <span>Sommaire</span>
                                         </button>
-                                        <button type="button" onclick="openPdfModal('Présentation', 'https://github.com/sociocamera/societedesdix/blob/PDF/79-Pr%C3%A9sentation-Christian-Blais.pdf')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
+                                        <button type="button" onclick="openPdfModal('Présentation', 'https://drive.google.com/file/d/1105BAXZ7xa82kAewYTaM5P47qwNaVzup/view?usp=drive_link')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
                                             <i class="fa-solid fa-file-pdf text-burgundy-800"></i>
                                             <span>Présentation</span>
                                         </button>
-                                        <button type="button" onclick="openPdfModal('Yvan Lamonde (in memoriam)', 'https://github.com/sociocamera/societedesdix/blob/PDF/79-Gilles-Gallichan-Yvan-Lamonde.pdf')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
+                                        <button type="button" onclick="openPdfModal('Yvan Lamonde (in memoriam)', 'https://drive.google.com/file/d/1mGKz8MqQCGJy5PivS0_apnjcvjdmPi3P/view?usp=drive_link')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
                                             <i class="fa-solid fa-file-pdf text-burgundy-800"></i>
                                             <span>Yvan Lamonde (in memoriam)</span>
                                         </button>
@@ -1113,6 +1113,10 @@ SOCIÉTÉ DES DIX
 
         function getEmbeddablePdfUrl(url) {
             if (!url) return '';
+            const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+            if (driveMatch && driveMatch[1]) {
+                return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
+            }
             const rawUrl = url
                 .replace('https://github.com/', 'https://raw.githubusercontent.com/')
                 .replace('/blob/', '/');
