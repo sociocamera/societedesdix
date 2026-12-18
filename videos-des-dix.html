@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vidéos & Conférences des Dix</title>
+    <title>Vidéos des Dix</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,18 +147,6 @@ SOCIÉTÉ DES DIX
                     <!-- Zone Synopsis & Métadonnées Iconographiques -->
                     <div class="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between bg-[#fdfcfb] border-t lg:border-t-0 lg:border-l border-academic-border">
                         <div class="space-y-4">
-                            <!-- En-tête thématique avec icône sujet + badge représentation -->
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span id="featured-category-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-burgundy-800 text-white shadow-sm">
-                                    <i id="featured-category-icon" class="fa-solid fa-landmark text-gold-400"></i>
-                                    <span id="featured-category-text">Présentation</span>
-                                </span>
-                                <span id="featured-context-badge" class="inline-flex items-center gap-1.5 text-xs font-medium text-academic-muted bg-white border border-academic-border px-2.5 py-1 rounded-full">
-                                    <i id="featured-context-icon" class="fa-solid fa-user-tie text-burgundy-800"></i>
-                                    <span id="featured-context-text">Séance inaugurale</span>
-                                </span>
-                            </div>
-
                             <!-- Titre de la capsule -->
                             <h2 id="featured-title" class="font-serif text-2xl md:text-3xl font-bold text-burgundy-900 leading-tight">
                                 Christian Blais - Présentation
@@ -168,9 +156,6 @@ SOCIÉTÉ DES DIX
 
                             <!-- Bloc Synopsis -->
                             <div class="space-y-1.5">
-                                <p class="text-[11px] uppercase tracking-wider font-bold text-gold-600 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-align-left"></i> Synopsis de la capsule
-                                </p>
                                 <p id="featured-synopsis" class="text-sm text-gray-700 leading-relaxed text-justify">
                                     Introduction et ouverture de la session de recherche et des réflexions de la Société des Dix.
                                 </p>
@@ -278,7 +263,7 @@ SOCIÉTÉ DES DIX
                 id: 2,
                 title: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
                 modalTitle: "L’aventure du premier curé de Sainte-Pétronille (Île d’Orléans)",
-                category: "Patrimoine et culture",
+                category: "Culture & Patrimoine",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Chronique régionale",
                 src: "https://drive.google.com/file/d/1k2dn10elwx5kZlGHEiCZROdvZUOCaYde/preview",
@@ -292,7 +277,7 @@ SOCIÉTÉ DES DIX
                 id: 3,
                 title: "Alfred Maugard et la vie théâtrale à Québec en 1871",
                 modalTitle: "Alfred Maugard et la vie théâtrale à Québec en 1871",
-                category: "Patrimoine et culture",
+                category: "Culture & Patrimoine",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Histoire culturelle",
                 src: "https://drive.google.com/file/d/1SK5DUMWsoMeYoSCazvF780InAgV468_J/preview",
@@ -306,7 +291,7 @@ SOCIÉTÉ DES DIX
                 id: 4,
                 title: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
                 modalTitle: "La saga des tableaux des Stations du chemin de croix de l’église Notre-Dame de Montréal",
-                category: "Patrimoine et culture",
+                category: "Culture & Patrimoine",
                 categoryBadgeClass: "bg-burgundy-800 text-white",
                 subtitle: "Patrimoine religieux",
                 src: "https://drive.google.com/file/d/1ZNwPBHdS4T6GaZ_E9D8hdzxJAaEL57m-/preview",
@@ -432,7 +417,7 @@ SOCIÉTÉ DES DIX
                 id: 13,
                 title: "Cartes postales et artisanat",
                 modalTitle: "Cartes postales et artisanat — Jocelyne Mathieu",
-                category: "Patrimoine et culture",
+                category: "Culture & Patrimoine",
                 categoryBadgeClass: "bg-gold-600 text-white",
                 subtitle: "Conférence de Jocelyne Mathieu",
                 src: "https://drive.google.com/file/d/1HZzuhVGfOjYuyj7a7vBVQcYZDUQ_vVgw/preview",
@@ -542,7 +527,7 @@ SOCIÉTÉ DES DIX
             const categoryIcons = {
                 "Histoire Politique": "fa-scale-balanced",
                 "Histoire Sociale & Idées": "fa-book-open",
-                "Patrimoine et culture": "fa-landmark",
+                "Patrimoine & Culture": "fa-landmark",
                 "Sociologie": "fa-people-arrows" 
             };
 
@@ -554,15 +539,13 @@ SOCIÉTÉ DES DIX
                 { name: "Toutes", icon: "fa-layer-group", count: sliderVideos.length }
             ];
 
-            Array.from(categoryMap.entries())
-                .sort((a, b) => a[0].localeCompare(b[0], 'fr', { sensitivity: 'base' }))
-                .forEach(([name, count]) => {
-                    categories.push({
-                        name: name,
-                        icon: categoryIcons[name] || "fa-film",
-                        count: count
-                    });
+            categoryMap.forEach((count, name) => {
+                categories.push({
+                    name: name,
+                    icon: categoryIcons[name] || "fa-film",
+                    count: count
                 });
+            });
 
             container.innerHTML = categories.map(cat => {
                 const isActive = activeCategory === cat.name;
@@ -625,10 +608,10 @@ SOCIÉTÉ DES DIX
 
             document.getElementById('featured-title').innerText = video.title;
             document.getElementById('featured-synopsis').innerText = video.synopsis;
-            document.getElementById('featured-category-text').innerText = video.category;
-            document.getElementById('featured-category-icon').className = `fa-solid ${video.subjectIcon} text-gold-400`;
-            document.getElementById('featured-context-text').innerText = video.representationLabel;
-            document.getElementById('featured-context-icon').className = `fa-solid ${video.representationIcon} text-burgundy-800`;
+            if (document.getElementById('featured-category-text')) document.getElementById('featured-category-text').innerText = video.category;
+            if (document.getElementById('featured-category-icon')) document.getElementById('featured-category-icon').className = `fa-solid ${video.subjectIcon} text-gold-400`;
+            if (document.getElementById('featured-context-text')) document.getElementById('featured-context-text').innerText = video.representationLabel;
+            if (document.getElementById('featured-context-icon')) document.getElementById('featured-context-icon').className = `fa-solid ${video.representationIcon} text-burgundy-800`;
             document.getElementById('featured-index-indicator').innerText = `Capsule ${video.id} sur ${videosData.length}`;
 
             filterVideos();
@@ -669,50 +652,25 @@ SOCIÉTÉ DES DIX
                 const isSelected = currentVideo && currentVideo.id === video.id;
                 return `
                     <article onclick="selectFeaturedVideo(${video.id}, true)" 
-                        class="shrink-0 w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] bg-white rounded-xl border-2 ${isSelected ? 'border-burgundy-800 ring-2 ring-gold-400/40' : 'border-academic-border'} overflow-hidden academic-shadow group hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col justify-between">
-                        <div>
-                            <div class="relative h-44 bg-gray-900 overflow-hidden">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" style="background-image: url('${video.thumb}');"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25"></div>
-                                
-                                <span class="absolute top-3 left-3 ${video.categoryBadgeClass} text-[10px] font-bold px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 shadow">
-                                    <i class="fa-solid ${video.subjectIcon}"></i>
-                                    <span>${video.category}</span>
-                                </span>
+                        class="shrink-0 w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] bg-white rounded-xl border-2 ${isSelected ? 'border-burgundy-800 ring-2 ring-gold-400/40' : 'border-academic-border'} overflow-hidden academic-shadow group hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col">
+                        <div class="relative h-44 bg-gray-900 overflow-hidden shrink-0">
+                            <div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" style="background-image: url('${video.thumb}');"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25"></div>
 
-                                <div title="${video.representationLabel}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-burgundy-800 flex items-center justify-center shadow-md border border-gold-400/50">
-                                    <i class="fa-solid ${video.representationIcon} text-xs"></i>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-12 h-12 rounded-full ${isSelected ? 'bg-gold-500 text-burgundy-900' : 'bg-burgundy-800/90 text-gold-400'} flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/50">
+                                    <i class="fa-solid ${isSelected ? 'fa-volume-high' : 'fa-play'} text-sm ${isSelected ? '' : 'pl-0.5'}"></i>
                                 </div>
-
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full ${isSelected ? 'bg-gold-500 text-burgundy-900' : 'bg-burgundy-800/90 text-gold-400'} flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border border-gold-400/50">
-                                        <i class="fa-solid ${isSelected ? 'fa-volume-high' : 'fa-play'} text-sm ${isSelected ? '' : 'pl-0.5'}"></i>
-                                    </div>
-                                </div>
-
-                                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] text-gray-200">
-                                    <span class="font-medium truncate">${video.representationLabel}</span>
-                                    ${isSelected ? '<span class="bg-gold-500 text-burgundy-950 font-bold px-2 py-0.5 rounded">En cours</span>' : ''}
-                                </div>
-                            </div>
-
-                            <div class="p-4 space-y-2">
-                                <div class="flex items-center justify-between text-[11px] text-gold-600 font-semibold">
-                                    <span>${video.subtitle}</span>
-                                    <span>#${video.id}</span>
-                                </div>
-                                <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-2 leading-snug">
-                                    ${video.title}
-                                </h4>
-                                <p class="text-[11px] text-academic-muted line-clamp-3 leading-relaxed">
-                                    ${video.synopsis}
-                                </p>
                             </div>
                         </div>
 
-                        <div class="px-4 py-2.5 bg-[#fdfcfb] border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold text-burgundy-800">
-                            <span>${isSelected ? 'Lecture active' : 'Visionner & lire le synopsis'}</span>
-                            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                        <div class="p-4 space-y-2">
+                            <h4 class="font-serif font-bold text-gray-900 text-base group-hover:text-burgundy-800 transition-colors line-clamp-2 leading-snug">
+                                ${video.title}
+                            </h4>
+                            <p class="text-[11px] text-academic-muted line-clamp-3 leading-relaxed">
+                                ${video.synopsis}
+                            </p>
                         </div>
                     </article>
                 `;
