@@ -64,34 +64,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Styles spécifiques au curseur de la ligne du temps */
-        input[type="range"].timeline-range {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type="range"].timeline-range::-webkit-slider-runnable-track {
-            height: 8px;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, #6b1d2f 0%, #c59b27 60%, #e8e5e0 100%);
-        }
-        input[type="range"].timeline-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #6b1d2f;
-            border: 3px solid #d4af37;
-            margin-top: -7px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-            transition: transform 0.15s ease;
-        }
-        input[type="range"].timeline-range::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
-
         /* Barre de défilement discrète pour la case de biographie */
         .bio-scroll::-webkit-scrollbar {
             width: 6px;
@@ -155,7 +127,7 @@
                             <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0">2026</time>
                         </div>
                         <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded-r font-semibold text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">Le prix des Dix</a>
+                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded-r font-semibold text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">Le Prix des Dix</a>
                         <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
                     </div>
                 </div>
@@ -220,17 +192,6 @@ SOCIÉTÉ DES DIX
 
         <main class="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto" id="main-content">
 <div class="max-w-7xl mx-auto space-y-8 fade-in">
-                <!-- En-tête de section -->
-                <section class="bg-white rounded-2xl border border-academic-border p-6 md:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div class="space-y-2 max-w-3xl">
-                        <h1 class="font-serif text-3xl md:text-4xl font-bold text-burgundy-800">
-                            Le Prix des Dix — Chronologie
-                        </h1>
-                        <p class="text-sm text-gray-600 leading-relaxed">
-                            Sélectionnez ou survolez une année dans la ligne du temps.
-                        </p>
-                    </div>
-                </section>
 
                 <!-- Ligne du temps + Carte conceptuelle -->
                 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -238,33 +199,12 @@ SOCIÉTÉ DES DIX
                     <div id="left-timeline-card" class="lg:col-span-7 bg-white rounded-2xl border border-academic-border p-6 shadow-sm space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-academic-border pb-3">
                             <div>
-                                <h2 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
+                                <h2 class="font-serif text-4xl font-bold text-burgundy-800 flex items-center gap-2">
                                     <i class="fa-solid fa-award text-gold-500 text-lg"></i>
-                                    Ligne du temps des lauréats
+                                    Le Prix des Dix
                                 </h2>
-                                <p class="text-xs text-academic-muted">
-                                    Déplacez le curseur ou cliquez / survolez un lauréat.
-                                </p>
                             </div>
                             <span id="laureate-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-200"></span>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex justify-between text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
-                                <span id="timeline-start"></span>
-                                <span id="timeline-active-year" class="text-burgundy-800 font-bold"></span>
-                                <span id="timeline-end"></span>
-                            </div>
-                            <input
-                                id="laureates-slider"
-                                type="range"
-                                min="0"
-                                max="0"
-                                value="0"
-                                step="1"
-                                aria-label="Ligne du temps de l'index chronologique des lauréats"
-                                class="w-full timeline-range"
-                            />
                         </div>
 
                         <div id="laureates-stops" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
@@ -620,17 +560,10 @@ SOCIÉTÉ DES DIX
 
         function renderLaureatesTimeline() {
             const container = document.getElementById("laureates-stops");
-            const slider = document.getElementById("laureates-slider");
             container.innerHTML = "";
 
-            slider.max = laureatesIndexData.length - 1;
             document.getElementById("laureate-count-badge").textContent =
-                `${laureatesIndexData.length} lauréats (Index chronologique)`;
-            document.getElementById("timeline-start").textContent =
-                `${laureatesIndexData[0].year} • ${laureatesIndexData[0].name}`;
-            const last = laureatesIndexData[laureatesIndexData.length - 1];
-            document.getElementById("timeline-end").textContent =
-                `${last.year} • ${last.name}`;
+                `${laureatesIndexData.length} lauréats depuis 1965`;
 
             laureatesIndexData.forEach((item, idx) => {
                 const btn = document.createElement("button");
@@ -650,10 +583,6 @@ SOCIÉTÉ DES DIX
             if (!item) return;
             activeIndex = idx;
 
-            const slider = document.getElementById("laureates-slider");
-            if (Number(slider.value) !== idx) slider.value = idx;
-
-            document.getElementById("timeline-active-year").textContent = `${item.year} — ${item.name}`;
             document.getElementById("concept-year-badge").textContent = `Année ${item.year}`;
             document.getElementById("concept-name").textContent = item.name;
 
@@ -806,9 +735,6 @@ SOCIÉTÉ DES DIX
             renderLaureatesTimeline();
             selectLaureate(0);
             syncRightCardHeight();
-
-            const slider = document.getElementById("laureates-slider");
-            slider.addEventListener("input", (e) => selectLaureate(Number(e.target.value)));
 
             window.addEventListener("resize", syncRightCardHeight);
             const leftCard = document.getElementById("left-timeline-card");
