@@ -435,9 +435,8 @@ SOCIÉTÉ DES DIX
                         <div>
                             <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2.5">
                                 <i class="fa-solid fa-users-between-lines text-gold-500 text-lg"></i>
-                                Société des Dix
+                                Activités des Dix
                             </h3>
-                            <p class="text-xs text-academic-muted">Composition et activités de la Société des Dix</p>
                         </div>
                     </div>
 
@@ -465,8 +464,7 @@ SOCIÉTÉ DES DIX
                                 </div>
 
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-gold-600">Les Dix Titulaires</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
+                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
                                         FAUTEUILS (1 à 10)
                                     </h4>
                                 </div>
@@ -476,12 +474,6 @@ SOCIÉTÉ DES DIX
                                 </p>
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Composition actuelle</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
                         </a>
 
                         <!-- CASE 2 : MEMBRES ÉMÉRITES -->
@@ -506,8 +498,7 @@ SOCIÉTÉ DES DIX
                                 </div>
 
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-burgundy-700">Héritage & Distinction</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
+                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
                                         MEMBRES ÉMÉRITES
                                     </h4>
                                 </div>
@@ -517,12 +508,6 @@ SOCIÉTÉ DES DIX
                                 </p>
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Qui sont-ils et qui sont-elles ?</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
                         </a>
 
                         <!-- CASE 3 : AMIS DES DIX -->
@@ -547,8 +532,7 @@ SOCIÉTÉ DES DIX
                                 </div>
 
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-gold-600">Cercle & Mécénat</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
+                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
                                         AMIS DES DIX
                                     </h4>
                                 </div>
@@ -558,12 +542,6 @@ SOCIÉTÉ DES DIX
                                 </p>
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Contribuer à la recherche des Dix</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
                         </a>
 
                         <!-- CASE 4 : LE PRIX DES DIX -->
@@ -588,8 +566,7 @@ SOCIÉTÉ DES DIX
                                 </div>
 
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-widest font-bold text-burgundy-700">Reconnaissance & Lauréats</span>
-                                    <h4 class="font-serif text-2xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
+                                    <h4 class="font-serif text-xl font-bold text-burgundy-800 tracking-wide mt-0.5 group-hover:text-burgundy-900">
                                         LE PRIX DES DIX
                                     </h4>
                                 </div>
@@ -599,12 +576,6 @@ SOCIÉTÉ DES DIX
                                 </p>
                             </div>
 
-                            <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-burgundy-800 relative z-10">
-                                <span>Des contribution remarquables</span>
-                                <span class="w-7 h-7 rounded-full bg-burgundy-50 group-hover:bg-burgundy-800 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                                </span>
-                            </div>
                         </a>
 
                     </div>
@@ -926,6 +897,9 @@ SOCIÉTÉ DES DIX
                             <i class="fa-solid fa-play text-sm pl-0.5"></i>
                         </div>
                     </div>
+                    <button type="button" onclick="event.stopPropagation(); openCinemaModal(${index});" title="Agrandir la vidéo en mode cinéma" aria-label="Agrandir la vidéo ${video.cardTitle} en mode cinéma" class="absolute bottom-2.5 right-2.5 z-10 w-8 h-8 rounded-lg bg-black/70 hover:bg-burgundy-800 text-white hover:text-gold-400 border border-white/20 hover:border-gold-400/50 flex items-center justify-center transition-colors shadow-md">
+                        <i class="fa-solid fa-expand text-xs"></i>
+                    </button>
                 </div>
             `;
         }
@@ -951,22 +925,13 @@ SOCIÉTÉ DES DIX
                         </div>
 
                         <!-- Informations textuelles -->
-                        <div class="p-4 pb-2 space-y-1.5">
+                        <div class="p-4 space-y-1.5">
                             <h4 onclick="playInlineVideo(${index})" class="${titleClasses}" title="${video.cardTitle}">
                                 ${video.cardTitle}
                             </h4>
                             <p class="text-xs text-gray-500">${video.subtitle}</p>
                             <p class="${synopsisClasses}">${video.synopsis}</p>
                         </div>
-                    </div>
-
-                    <!-- Barre d'actions : Bouton Mode cinéma -->
-                    <div class="px-4 pb-3.5 pt-2.5 mt-1 border-t border-gray-100 flex items-center justify-between gap-2">
-                            <i class="fa-solid fa-play text-[10px] text-burgundy-800"></i>
-                        <button type="button" onclick="openCinemaModal(${index})" class="px-2.5 py-1.5 rounded-lg bg-burgundy-50 hover:bg-burgundy-800 text-burgundy-800 hover:text-white border border-burgundy-200 hover:border-burgundy-800 text-[11px] font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-expand text-[10px]"></i>
-                            <span>Mode cinéma</span>
-                        </button>
                     </div>
                 </article>
             `;
