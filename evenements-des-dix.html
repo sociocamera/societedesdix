@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Communiqués Société des Dix</title>
+    <title>Actualités Société des Dix</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts Google : Cormorant Garamond & Inter -->
@@ -198,11 +198,12 @@ SOCIÉTÉ DES DIX
                 <div class="flex items-center justify-between border-b border-academic-border pb-3 shrink-0">
                     <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
                         <i class="fa-solid fa-clock-rotate-left text-gold-500 text-lg"></i>
-                        Communiqués
+                        Actualités
                     </h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
 
                     <!-- Carte 1 -->
                     <article onclick="toggleArticle('chantal')" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer">
@@ -350,6 +351,62 @@ SOCIÉTÉ DES DIX
                         </div>
                     </article>
 
+                    <!-- Carte 0 (Parution) -->
+                    <article onclick="toggleArticle('palomino')" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 bg-burgundy-800 text-white text-[11px] font-semibold rounded mb-2">Parution</span>
+                            <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
+                                Cartographier la Nouvelle-France
+                            </h4>
+<p class="text-xs text-academic-muted mt-2 leading-relaxed">
+    Cet ouvrage de Jean-François Palomino (fauteuil # 2) est le fruit d’une enquête magistrale qui dévoile les dessous de l’opération cartographique en Nouvelle-France.
+    <a href="https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 ml-1 font-semibold text-burgundy-800 hover:text-gold-600 underline transition-colors">
+        <i class="fa-solid fa-book-open text-gold-500"></i>
+        <span>Acheter ce livre</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+    </a>
+</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                            <span>27 avril 2026</span>
+                            <span id="palomino-toggle-label" class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Afficher le communiqué &rarr;</span>
+                        </div>
+
+                        <!-- Contenu déployé -->
+                        <div id="palomino-details" onclick="event.stopPropagation()" class="hidden mt-4 pt-4 border-t border-academic-border space-y-4 fade-in cursor-default">
+                            <div class="w-full rounded-xl overflow-hidden border border-academic-border bg-gray-50">
+                                <a href="https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html" target="_blank" rel="noopener noreferrer" class="block">
+                                    <img src="https://www.editionsboreal.qc.ca/DATA/PRODUITIMAGE/2621~v~cartographier-la-nouvelle-france.jpg" alt="Cartographier la Nouvelle-France - Jean-François Palomino" class="w-full h-auto block">
+                                </a>
+                                <div class="bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1.5 flex items-center justify-between">
+                                    <span>Éditions du Boréal — Fauteuil # 2</span>
+                                    <a href="https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold-400">
+                                        Acheter ce livre
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="space-y-3 text-sm text-gray-700 leading-relaxed text-justify">
+                                <p>
+                                    Cet ouvrage est le fruit d’une enquête magistrale qui dévoile les dessous de l’opération cartographique en Nouvelle-France. Pour en percer les secrets, il aura fallu parcourir archives et bibliothèques des deux côtés de l’Atlantique, confronter mémoires de géographes, rapports d’ingénieurs, récits de voyageurs, correspondances administratives et notes diplomatiques. On y découvre une diversité de motivations politiques, économiques, scientifiques et techniques qui ont guidé la confection des cartes et l’usage qu’en faisaient les rois, les ministres et les autorités coloniales.
+                                </p>
+                                <p>
+                                    De chapitre en chapitre, le lecteur suit la prise de possession de l’Amérique du Nord, de la vallée du Saint-Laurent aux Grands Lacs et du Mississippi à Terre-Neuve. Fonctionnaires, géographes, ingénieurs, hydrographes et explorateurs y apparaissent comme les artisans d’un immense chantier de connaissance et de contrôle du territoire. Des ateliers du cartographe à la cour de Versailles, des postes de traite aux bureaux des administrateurs coloniaux, se tisse un réseau d’interactions qui éclaire la fabrication de ces documents stratégiques et symboliques.
+                                </p>
+                                <p>
+                                    En offrant une plongée inédite dans les coulisses de la cartographie française en Amérique du Nord, l’essai de Jean-François Palomino s’impose comme une lecture essentielle pour quiconque souhaite comprendre, interpréter et contextualiser les cartes de la Nouvelle-France.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
+                                <span>Société des Dix &copy; 2026</span>
+                                <button onclick="toggleArticle('palomino')" class="px-3.5 py-1.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
+                                    Réduire
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+
                 </div>
             </section>
         </main>
@@ -435,6 +492,7 @@ SOCIÉTÉ DES DIX
         }
 
         const articleTitles = {
+            palomino: 'Article : Cartographier la Nouvelle-France',
             chantal: 'Article : Nomination de Chantal Savoie',
             langlois: 'Article : Archives Wendat - Simon Langlois',
             harvey: 'Article : Hommage à Fernand Harvey'
@@ -450,7 +508,7 @@ SOCIÉTÉ DES DIX
                 logPageVisit(articleTitles[id]);
             } else {
                 details.classList.add('hidden');
-                label.innerHTML = 'Lire plus &rarr;';
+                label.innerHTML = 'Afficher le communiqué &rarr;';
             }
         }
     </script>
