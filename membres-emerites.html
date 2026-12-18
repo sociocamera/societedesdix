@@ -43,23 +43,6 @@
         .academic-shadow {
             box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
         }
-
-        /* Styles spécifiques à la carte conceptuelle */
-        .concept-node {
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-        }
-        .concept-node:hover, .concept-node.active-node {
-            transform: translate(-50%, -50%) scale(1.12);
-            z-index: 30;
-        }
-        .concept-node.active-node .node-ring {
-            border-color: #d4af37;
-            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 10px 25px -5px rgba(107, 29, 47, 0.35);
-        }
-        .concept-line {
-            transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
-        }
-    
     </style>
 </head>
 <body class="min-h-full font-sans text-academic-text bg-academic-bg flex flex-col antialiased">
@@ -158,8 +141,6 @@
               <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
 SOCIÉTÉ DES DIX
                 </span></a>
-
-
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
@@ -176,7 +157,7 @@ SOCIÉTÉ DES DIX
         </header>
 
         <main class="flex-1 p-4 sm:p-5 md:p-6 bg-[#fcfbf9]" id="main-content">
-<div class="h-full max-w-[1440px] mx-auto flex flex-col gap-4 fade-in">
+            <div class="max-w-[1440px] mx-auto flex flex-col gap-5 fade-in">
                 
                 <!-- En-tête introductif compact -->
                 <div class="bg-white rounded-xl border border-academic-border px-6 py-4 academic-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-4 shrink-0">
@@ -203,147 +184,14 @@ SOCIÉTÉ DES DIX
                     </div>
                 </div>
 
-                <!-- CORPS PRINCIPAL : CARTE CONCEPTUELLE (GAUCHE) + CASE BIOGRAPHIE (DROITE) -->
-                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[580px] lg:h-[620px]">
-                    
-                    <!-- COLONNE GAUCHE : CARTE CONCEPTUELLE INTERACTIVE (8/12) -->
-                    <div class="lg:col-span-8 bg-white rounded-2xl border border-academic-border academic-shadow relative overflow-hidden flex flex-col justify-between select-none min-h-[540px]" id="concept-map-container">
-                        
-                        <!-- Arrière-plan décoratif parchemin & grille infographique -->
-                        <div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#6b1d2f 0.5px, #fcfbf9 0.5px); background-size: 28px 28px; background-position: 0 0, 14px 14px;"></div>
-                        
-                        <!-- Anneaux concentriques infographiques -->
-                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 650" preserveAspectRatio="xMidYMid meet">
-                            <defs>
-                                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#6b1d2f" stop-opacity="0.12"/>
-                                    <stop offset="100%" stop-color="#fcfbf9" stop-opacity="0"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="400" cy="325" r="270" fill="url(#centerGlow)" />
-                            <circle cx="400" cy="325" r="145" fill="none" stroke="#e8e5e0" stroke-width="1.5" stroke-dasharray="5 5" />
-                            <circle cx="400" cy="325" r="245" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 6" />
-                            
-                            <!-- Groupe pour les lignes de connexion dynamiques -->
-                            <g id="concept-lines"></g>
-                        </svg>
-
-                        <!-- Étiquettes contextuelles des pôles infographiques -->
-                        <div class="relative z-10 p-4 flex justify-between items-start pointer-events-none text-[11px] font-semibold">
-
-                            <!-- Case dynamique affichant la catégorie du membre émérite survolé -->
-                            <div id="map-active-category-badge" class="bg-amber-50/95 backdrop-blur-sm border border-amber-200/90 text-amber-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300">
-                                <i class="fa-solid fa-users-viewfinder text-amber-700"></i>
-                                <span>Catégorie : Société & Politique</span>
-                            </div>
-                        </div>
-
-                        <!-- NŒUD CENTRAL : SOCIÉTÉ DES DIX -->
-                        <div style="left: 50%; top: 50%;" class="absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center pointer-events-none">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-burgundy-800 to-burgundy-950 text-gold-400 border-4 border-gold-400/70 shadow-xl flex flex-col items-center justify-center text-center p-2">
-                                <span class="font-serif text-2xl font-bold leading-none">X</span>
-                                <span class="text-[9px] uppercase tracking-widest text-white/90 font-semibold mt-1 leading-tight">Membres<br>Émérites</span>
-                            </div>
-                        </div>
-
-                        <!-- CONTENEUR DES 12 NŒUDS MEMBRES ÉMÉRITES (Injectés via JS) -->
-                        <div id="concept-nodes-layer" class="absolute inset-0 z-20"></div>
-
-                        <!-- Légende infographique en bas de carte -->
-                        <div class="relative z-10 px-4 py-2.5 bg-white/90 backdrop-blur-sm border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-academic-muted">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-gold-400 inline-block"></span>
-                                <span>Chaque icône satellite symbolise l'objet d'étude ou le contexte du chercheur</span>
-                            </div>
-                            <span class="font-serif italic text-burgundy-800 font-semibold">12 figures d'érudition</span>
-                        </div>
-                    </div>
-
-                    <!-- COLONNE DROITE : CASE BIOGRAPHIE DYNAMIQUE (4/12) -->
-                    <div class="lg:col-span-4 bg-white rounded-2xl border border-academic-border academic-shadow flex flex-col overflow-hidden h-full max-h-[620px]">
-                        
-                        <!-- En-tête visuel de la fiche biographique -->
-                        <div class="p-4 sm:p-5 bg-[#fdfcfb] border-b border-academic-border shrink-0">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span id="bio-card-badge" class="bg-burgundy-800 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm border border-gold-400/40">
-                                        Membre émérite
-                                    </span>
-                                    <span id="bio-card-domain-pill" class="bg-amber-50 text-amber-900 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-200 flex items-center gap-1">
-                                        <i class="fa-solid fa-users-viewfinder text-amber-700"></i>
-                                        <span>Société & Politique</span>
-                                    </span>
-                                </div>
-                                <div id="bio-card-infographic" class="w-8 h-8 rounded-lg bg-white border border-gold-400 shadow-sm flex items-center justify-center text-burgundy-800 text-sm shrink-0" title="Objet / Contexte de recherche">
-                                    <i class="fa-solid fa-chart-line"></i>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center justify-between gap-3.5">
-                                <div class="min-w-0 flex-1">
-                                    <p id="bio-card-context-label" class="text-[10px] text-gold-600 font-semibold tracking-wide uppercase leading-snug mb-1">
-                                        Sociologie • Tendances sociales
-                                    </p>
-                                    <h3 id="bio-card-name" class="font-serif text-2xl sm:text-[26px] font-bold text-burgundy-800 leading-tight">
-                                        Simon Langlois
-                                    </h3>
-                                </div>
-                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-gray-100 border-2 border-gold-400/60 shadow-md overflow-hidden shrink-0">
-                                    <img id="bio-card-img" src="https://lh3.googleusercontent.com/d/1_K6Jr0IQ27ugIsbHyqKNPxajcWI6qi9J" alt="Simon Langlois" class="w-full h-full object-cover object-top transition-all duration-300">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Corps de la biographie -->
-                        <div id="bio-scroll-body" class="p-6 flex-1 flex flex-col justify-between overflow-y-auto space-y-5">
-                            <div class="space-y-4">
-                                <!-- Encadré infographique des objets / contextes clés -->
-                                <div class="bg-[#fdfcfb] border border-academic-border rounded-xl p-3.5 flex items-center gap-3.5">
-                                    <div id="bio-context-icon-box" class="w-11 h-11 rounded-lg bg-burgundy-50 text-burgundy-800 border border-burgundy-200 flex items-center justify-center text-lg shrink-0">
-                                        <i class="fa-solid fa-chart-line"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-[10px] uppercase tracking-wider font-bold text-gold-600">Contexte & Objets d'érudition</div>
-                                        <div id="bio-context-objects" class="text-xs font-semibold text-gray-800 mt-0.5">
-                                            Mutations sociales, comparaisons internationales, archives de la Nouvelle-France
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="w-12 h-0.5 bg-gold-400"></div>
-
-                                <!-- Texte biographique -->
-                                <div id="bio-card-text-container" class="text-sm text-gray-700 leading-relaxed text-justify">
-                                    <p id="bio-card-text" class="inline"></p>
-                                    <button id="bio-toggle-btn" onclick="toggleBioExpand()" class="hidden ml-1.5 text-burgundy-800 hover:text-burgundy-900 font-semibold underline underline-offset-2 text-xs cursor-pointer transition-colors">
-                                        Afficher plus...
-                                    </button>
-                                    <p class="mt-3 text-[11px] italic text-academic-muted text-left">
-                                        Sources : Université ou institution d'attache, encyclopédies spécialisées, Wikipedia
-                                    </p>
-                                </div>
-
-                            </div>
-
-                            <!-- Pied de la fiche avec horodateur annuel dynamique -->
-                            <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                                <span class="flex items-center gap-1.5">
-                                    <i class="fa-solid fa-award text-gold-500"></i>
-                                    Société des Dix &copy; <span class="current-year"></span>
-                                </span>
-                                <span id="bio-card-index" class="font-mono text-[11px] bg-gray-100 px-2 py-0.5 rounded text-gray-600">
-                                    Membre 01 / 12
-                                </span>
-                            </div>
-                        </div>
-
-                    </div>
-
+                <!-- GRILLE DES MEMBRES ÉMÉRITES (4 CASES PAR LIGNE) -->
+                <div id="emerites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Les cases sont injectées via JavaScript -->
                 </div>
+
             </div>
         </main>
     </div>
-
 
     <!-- SCRIPTS JAVASCRIPT -->
     <script>
@@ -534,208 +382,52 @@ SOCIÉTÉ DES DIX
             }
         ];
 
-        const domainColors = {
-            sociologie: {
-                ring: "border-amber-600",
-                badge: "bg-amber-700",
-                stroke: "#b45309",
-                pillBg: "bg-amber-50 text-amber-900 border border-amber-200",
-                mapTopBadge: "bg-amber-50/95 backdrop-blur-sm border border-amber-200/90 text-amber-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300",
-                mapTopIconColor: "text-amber-700"
-            },
-            arts: {
-                ring: "border-emerald-600",
-                badge: "bg-emerald-700",
-                stroke: "#047857",
-                pillBg: "bg-emerald-50 text-emerald-900 border border-emerald-200",
-                mapTopBadge: "bg-emerald-50/95 backdrop-blur-sm border border-emerald-200/90 text-emerald-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300",
-                mapTopIconColor: "text-emerald-700"
-            },
-            lettres: {
-                ring: "border-indigo-600",
-                badge: "bg-indigo-700",
-                stroke: "#4338ca",
-                pillBg: "bg-indigo-50 text-indigo-900 border border-indigo-200",
-                mapTopBadge: "bg-indigo-50/95 backdrop-blur-sm border border-indigo-200/90 text-indigo-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300",
-                mapTopIconColor: "text-indigo-700"
-            }
-        };
-
-        let activeMemberId = emeritesMembers[0].id;
         let currentDomainFilter = "all";
+        const expandedBios = {};
 
-        // Initialisation de la carte conceptuelle
-        function renderConceptMap() {
-            const nodesLayer = document.getElementById("concept-nodes-layer");
-            const linesGroup = document.getElementById("concept-lines");
-            nodesLayer.innerHTML = "";
-            linesGroup.innerHTML = "";
+        function renderEmeritesGrid() {
+            const grid = document.getElementById("emerites-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
 
-            emeritesMembers.forEach((member) => {
-                const isFilteredOut = currentDomainFilter !== "all" && member.domain !== currentDomainFilter;
-                const isActive = member.id === activeMemberId;
-                const colors = domainColors[member.domain];
+            const filteredMembers = currentDomainFilter === "all"
+                ? emeritesMembers
+                : emeritesMembers.filter(m => m.domain === currentDomainFilter);
 
-                // 1. Ligne SVG reliant le centre (400, 325) au nœud
-                const svgX = (member.x / 100) * 800;
-                const svgY = (member.y / 100) * 650;
+            filteredMembers.forEach((member) => {
+                const words = member.bio.trim().split(/\s+/);
+                const isTruncatable = words.length > 60;
+                const isExpanded = !!expandedBios[member.id];
+                const displayBio = isTruncatable && !isExpanded
+                    ? words.slice(0, 60).join(" ")
+                    : member.bio.trim();
 
-                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-                line.setAttribute("x1", "400");
-                line.setAttribute("y1", "325");
-                line.setAttribute("x2", svgX);
-                line.setAttribute("y2", svgY);
-                line.setAttribute("id", `line-${member.id}`);
-                line.setAttribute("class", "concept-line");
-                line.setAttribute("stroke", isActive ? colors.stroke : "#cbd5e1");
-                line.setAttribute("stroke-width", isActive ? "3" : "1.5");
-                if (!isActive) {
-                    line.setAttribute("stroke-dasharray", "4 4");
-                }
-                line.setAttribute("opacity", isFilteredOut ? "0.15" : (isActive ? "1" : "0.75"));
-                linesGroup.appendChild(line);
+                const card = document.createElement("article");
+                card.className = "bg-white rounded-xl border border-academic-border p-4 academic-shadow flex flex-col gap-3 transition-all";
 
-                // 2. Nœud HTML interactif (Personne + Pastille infographique)
-                const nodeEl = document.createElement("div");
-                nodeEl.id = `node-${member.id}`;
-                nodeEl.style.left = `${member.x}%`;
-                nodeEl.style.top = `${member.y}%`;
-                nodeEl.className = `concept-node absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer group ${isActive ? 'active-node' : ''} ${isFilteredOut ? 'opacity-25 pointer-events-none' : 'opacity-100'}`;
+                const toggleHtml = isTruncatable
+                    ? ` <button type="button" onclick="toggleMemberBio('${member.id}')" class="text-burgundy-800 hover:text-burgundy-900 font-semibold underline underline-offset-2 text-xs cursor-pointer transition-colors">${isExpanded ? "Afficher moins" : "Afficher plus..."}</button>`
+                    : "";
 
-                // Déclenchement uniquement au clic de la souris
-                nodeEl.onclick = () => selectMember(member.id);
-
-                nodeEl.innerHTML = `
-                    <div class="relative">
-                        <!-- Portrait du membre -->
-                        <div class="node-ring w-20 h-20 md:w-24 md:h-24 rounded-full bg-gray-900 border-[3px] ${isActive ? 'border-gold-400' : colors.ring} overflow-hidden shadow-md transition-all">
-                            <img src="${member.img}" alt="${member.name}" class="w-full h-full object-cover">
+                card.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-20 h-20 rounded-lg bg-gray-100 border border-academic-border overflow-hidden shrink-0">
+                            <img src="${member.img}" alt="${member.name}" class="w-full h-full object-cover object-top">
                         </div>
-                        <!-- Pastille infographique représentant l'objet / contexte -->
-                        <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full ${colors.badge} text-white border-2 border-white shadow flex items-center justify-center text-[10px]" title="${member.contextObjects}">
-                            <i class="${member.infographicIcon}"></i>
-                        </div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy-800 leading-tight">
+                            ${member.name}
+                        </h3>
                     </div>
-                    <!-- Étiquette nom -->
-                    <span class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold whitespace-nowrap shadow-sm border transition-colors ${isActive ? 'bg-burgundy-800 text-white border-gold-400' : 'bg-white/95 text-gray-800 border-academic-border group-hover:border-burgundy-800'}">
-                        ${member.name}
-                    </span>
+                    <p class="text-xs text-gray-700 leading-relaxed text-justify">${displayBio}${toggleHtml}</p>
                 `;
 
-                nodesLayer.appendChild(nodeEl);
+                grid.appendChild(card);
             });
         }
 
-                let isBioExpanded = false;
-        let currentFullBio = "";
-
-        function renderBioText(bioText) {
-            currentFullBio = bioText;
-            isBioExpanded = false;
-            const textEl = document.getElementById("bio-card-text");
-            const toggleBtn = document.getElementById("bio-toggle-btn");
-            const words = bioText.trim().split(/\s+/);
-
-            if (words.length > 75) {
-                textEl.innerText = words.slice(0, 75).join(" ") + " ";
-                toggleBtn.innerText = "Afficher plus...";
-                toggleBtn.classList.remove("hidden");
-            } else {
-                textEl.innerText = bioText;
-                toggleBtn.classList.add("hidden");
-            }
-        }
-
-        function toggleBioExpand() {
-            const textEl = document.getElementById("bio-card-text");
-            const toggleBtn = document.getElementById("bio-toggle-btn");
-            const words = currentFullBio.trim().split(/\s+/);
-
-            if (!isBioExpanded) {
-                isBioExpanded = true;
-                textEl.innerText = currentFullBio + " ";
-                toggleBtn.innerText = "Afficher moins";
-            } else {
-                isBioExpanded = false;
-                textEl.innerText = words.slice(0, 75).join(" ") + " ";
-                toggleBtn.innerText = "Afficher plus...";
-            }
-        }
-
-        // Sélection d'un membre au clic et mise à jour de la case de droite + de la catégorie sur la carte
-        function selectMember(memberId) {
-            if (activeMemberId === memberId) return;
-            activeMemberId = memberId;
-
-            const index = emeritesMembers.findIndex(m => m.id === memberId);
-            const member = emeritesMembers[index];
-            if (!member) return;
-
-            const colors = domainColors[member.domain];
-
-            // Mise à jour visuelle des nœuds et des lignes
-            emeritesMembers.forEach(m => {
-                const node = document.getElementById(`node-${m.id}`);
-                const line = document.getElementById(`line-${m.id}`);
-                const mColors = domainColors[m.domain];
-                const isCurrent = m.id === memberId;
-
-                if (node) {
-                    const ring = node.querySelector(".node-ring");
-                    const label = node.querySelector("span");
-                    if (isCurrent) {
-                        node.classList.add("active-node");
-                        ring.classList.remove(mColors.ring);
-                        ring.classList.add("border-gold-400");
-                        label.className = "mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold whitespace-nowrap shadow-sm border transition-colors bg-burgundy-800 text-white border-gold-400";
-                    } else {
-                        node.classList.remove("active-node");
-                        ring.classList.remove("border-gold-400");
-                        ring.classList.add(mColors.ring);
-                        label.className = "mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold whitespace-nowrap shadow-sm border transition-colors bg-white/95 text-gray-800 border-academic-border group-hover:border-burgundy-800";
-                    }
-                }
-
-                if (line) {
-                    line.setAttribute("stroke", isCurrent ? mColors.stroke : "#cbd5e1");
-                    line.setAttribute("stroke-width", isCurrent ? "3" : "1.5");
-                    if (isCurrent) {
-                        line.removeAttribute("stroke-dasharray");
-                        line.setAttribute("opacity", "1");
-                    } else {
-                        line.setAttribute("stroke-dasharray", "4 4");
-                        line.setAttribute("opacity", currentDomainFilter !== "all" && m.domain !== currentDomainFilter ? "0.15" : "0.75");
-                    }
-                }
-            });
-
-            // Mise à jour dynamique de la case catégorie en haut à droite de la carte conceptuelle
-            const mapCategoryBadge = document.getElementById("map-active-category-badge");
-            if (mapCategoryBadge) {
-                mapCategoryBadge.className = colors.mapTopBadge;
-                mapCategoryBadge.innerHTML = `<i class="${member.domainIcon} ${colors.mapTopIconColor}"></i><span>Catégorie : ${member.domainLabel}</span>`;
-            }
-
-            // Mise à jour de la case biographique à droite
-            const bioImg = document.getElementById("bio-card-img");
-            bioImg.src = member.img;
-            bioImg.alt = member.name;
-            document.getElementById("bio-card-badge").innerText = member.status;
-            document.getElementById("bio-card-name").innerText = member.name;
-            document.getElementById("bio-card-context-label").innerText = member.contextLabel;
-            renderBioText(member.bio);
-            const scrollBody = document.getElementById("bio-scroll-body");
-            if (scrollBody) scrollBody.scrollTop = 0;
-            document.getElementById("bio-context-objects").innerText = member.contextObjects;
-            document.getElementById("bio-card-index").innerText = `Membre ${String(index + 1).padStart(2, '0')} / ${emeritesMembers.length}`;
-
-            // Icônes infographiques
-            document.getElementById("bio-card-infographic").innerHTML = `<i class="${member.infographicIcon}"></i>`;
-            document.getElementById("bio-context-icon-box").innerHTML = `<i class="${member.infographicIcon}"></i>`;
-
-            const pill = document.getElementById("bio-card-domain-pill");
-            pill.className = `${colors.pillBg} text-[10px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1`;
-            pill.innerHTML = `<i class="${member.domainIcon}"></i><span>${member.domainLabel}</span>`;
+        function toggleMemberBio(memberId) {
+            expandedBios[memberId] = !expandedBios[memberId];
+            renderEmeritesGrid();
         }
 
         // Filtrage par pôle disciplinaire
@@ -751,21 +443,7 @@ SOCIÉTÉ DES DIX
                 activeBtn.classList.add("ring-2", "ring-burgundy-800", "font-bold");
             }
 
-            // Si le membre actif n'appartient pas au filtre sélectionné, sélectionner le premier du groupe
-            if (domain !== "all") {
-                const currentMember = emeritesMembers.find(m => m.id === activeMemberId);
-                if (currentMember && currentMember.domain !== domain) {
-                    const firstInDomain = emeritesMembers.find(m => m.domain === domain);
-                    if (firstInDomain) activeMemberId = firstInDomain.id;
-                }
-            }
-
-            renderConceptMap();
-            const current = emeritesMembers.find(m => m.id === activeMemberId);
-            if (current) {
-                activeMemberId = null;
-                selectMember(current.id);
-            }
+            renderEmeritesGrid();
         }
 
         // Fonctions d'origine de frame03.html
@@ -805,11 +483,7 @@ SOCIÉTÉ DES DIX
         window.addEventListener('DOMContentLoaded', () => {
             applyCurrentYearTimestamp();
             logPageVisit('Membres émérites et associés');
-            renderConceptMap();
-            // Sélection initiale (Simon Langlois)
-            const initialId = activeMemberId;
-            activeMemberId = null;
-            selectMember(initialId);
+            renderEmeritesGrid();
         });
     
         /* Gestion du menu flottant */
