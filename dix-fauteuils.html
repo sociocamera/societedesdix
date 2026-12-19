@@ -116,6 +116,51 @@
         .connector-line.is-active {
             stroke: #c59b27; stroke-width: 2.8; stroke-dasharray: none; opacity: 1;
         }
+
+        /* Liste arborescente des anciens occupants du fauteuil */
+        .fauteuil-tree {
+            position: relative;
+            list-style: none;
+            margin: 0.35rem 0 0.25rem 0.45rem;
+            padding: 0.15rem 0 0 1.15rem;
+        }
+        .fauteuil-tree::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0.65rem;
+            left: 0;
+            width: 1px;
+            background-color: #d4af37;
+            opacity: 0.75;
+        }
+        .fauteuil-tree li {
+            position: relative;
+            padding: 0.18rem 0;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            color: #4a4745;
+        }
+        .fauteuil-tree li::before {
+            content: "";
+            position: absolute;
+            top: 0.85em;
+            left: -1.15rem;
+            width: 0.85rem;
+            height: 1px;
+            background-color: #d4af37;
+            opacity: 0.75;
+        }
+        .fauteuil-tree li::after {
+            content: "";
+            position: absolute;
+            top: calc(0.85em - 2px);
+            left: -0.35rem;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background-color: #8b2035;
+        }
     </style>
 </head>
 <body class="min-h-full font-sans text-academic-text bg-academic-bg flex flex-col antialiased">
@@ -341,9 +386,22 @@ SOCIÉTÉ DES DIX
                                     <h3 id="bio-nom" class="font-serif text-2xl font-bold text-burgundy-800 leading-tight">
                                         Chantal Savoie
                                     </h3>
-                                    <p id="bio-discipline" class="text-xs font-medium text-gold-600 mt-0.5">
-                                        Membre titulaire • Fauteuil #1
-                                    </p>
+                                    <div id="bio-discipline" class="text-xs font-medium text-gold-600 mt-0.5">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Membre titulaire •</span>
+                                            <span id="bio-fauteuil-toggle" role="button" tabindex="0" onclick="basculerHistoriqueFauteuil()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerHistoriqueFauteuil();}" aria-expanded="false" class="inline-flex items-center gap-1 cursor-pointer select-none hover:text-burgundy-800 transition-colors">
+                                                <span id="bio-fauteuil-label">Fauteuil #1</span>
+                                                <i id="bio-fauteuil-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                                            </span>
+                                            <span class="text-gray-700">•</span>
+                                            <span id="publications-toggle" role="button" tabindex="0" onclick="basculerAffichagePublications()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerAffichagePublications();}" aria-expanded="false" aria-controls="publications-contenu" class="inline-flex items-center gap-1 cursor-pointer select-none text-gray-700 hover:text-burgundy-800 transition-colors">
+                                                <span>Publications</span>
+                                                <i id="publications-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                                            </span>
+                                        </div>
+                                        <div id="bio-fauteuil-history-container"></div>
+                                        <div id="publications-contenu" class="hidden"></div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -352,6 +410,8 @@ SOCIÉTÉ DES DIX
                             <div id="bio-texte" class="text-sm text-gray-700 leading-relaxed space-y-3 text-justify">
                                 <!-- Injecté dynamiquement -->
                             </div>
+
+
                         </div>
 
                         <div class="pt-4 mt-4 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
@@ -434,103 +494,113 @@ SOCIÉTÉ DES DIX
         const fauteuilsDix = [
             {
                 id: 1,
-                fauteuil: "",
+                fauteuil: "Fauteuil # 1",
                 nom: "Chantal Savoie",
                 nomCourtLigne1: "Chantal",
                 nomCourtLigne2: "Savoie",
-                contexte: "",
+                contexte: "Depuis 2026",
                 img: "https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz",
-                bio: `* Fauteuil précédemment occupé par Simon Langlois (2007), Pierre Trépanier (1988), Philippe Sylvain (1969), Gérard Malchelosse (1935).\n\nChantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec, dont elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) parus aux Presses de l’Université Laval.\n\nChantal Savoie signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.`
+                bio: `* Fauteuil précédemment occupé par Simon Langlois (2007), Pierre Trépanier (1988), Philippe Sylvain (1969), Gérard Malchelosse (1935).\n\nChantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec, dont elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) parus aux Presses de l’Université Laval.\n\nChantal Savoie signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 2,
-                fauteuil: "",
+                fauteuil: "Fauteuil # 2",
                 nom: "Jean-François Palomino",
                 nomCourtLigne1: "J.-F.",
                 nomCourtLigne2: "Palomino",
-                contexte: "",
+                contexte: "Depuis 2022",
                 img: "https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Victor Morin (1935), Louis-Philippe Audet (1959), Lucien Campeau (1973), Mireille Barrière (1998), Yvan Lamonde (2000), Andrée Fortin (2015).\n\nProfesseur au Département d’histoire de l’Université du Québec à Montréal, Jean-François Palomino est spécialiste de la cartographie de la Nouvelle-France. Détenteur d’un doctorat en histoire à l’Université de Montréal, il se mérite en 2019 le prix Louise-Dechêne de l’Institut d’histoire de l’Amérique française. Membre de la Commission de toponymie du Québec et du Centre de recherche interuniversitaire sur les humanités numériques, il a occupé les postes de cartothécaire et de coordonnateur à Bibliothèque et Archives nationales du Québec entre 2000 et 2023. Dans ces fonctions, il a contribué à l’enrichissement et à la valorisation des collections patrimoniales, tout en développant des projets de recherche et de diffusion numérique. Avec Raymonde Litalien et Denis Vaugeois, il est co-auteur du livre La mesure d’un continent : atlas historique de l’Amérique du Nord, 1492-1814, récipiendaire du prix Marcel-Couture et du prix Hercule-Catenacci. Il publie en 2026 aux éditions Boréal le livre Cartographier la Nouvelle-France : le savoir géographique au service de l’État (1534-1744).`
+                bio: `* Fauteuil précédemment occupé par Victor Morin (1935), Louis-Philippe Audet (1959), Lucien Campeau (1973), Mireille Barrière (1998), Yvan Lamonde (2000), Andrée Fortin (2015).\n\nProfesseur au Département d’histoire de l’Université du Québec à Montréal, Jean-François Palomino est spécialiste de la cartographie de la Nouvelle-France. Détenteur d’un doctorat en histoire à l’Université de Montréal, il se mérite en 2019 le prix Louise-Dechêne de l’Institut d’histoire de l’Amérique française. Membre de la Commission de toponymie du Québec et du Centre de recherche interuniversitaire sur les humanités numériques, il a occupé les postes de cartothécaire et de coordonnateur à Bibliothèque et Archives nationales du Québec entre 2000 et 2023. Dans ces fonctions, il a contribué à l’enrichissement et à la valorisation des collections patrimoniales, tout en développant des projets de recherche et de diffusion numérique. Avec Raymonde Litalien et Denis Vaugeois, il est co-auteur du livre La mesure d’un continent : atlas historique de l’Amérique du Nord, 1492-1814, récipiendaire du prix Marcel-Couture et du prix Hercule-Catenacci. Il publie en 2026 aux éditions Boréal le livre Cartographier la Nouvelle-France : le savoir géographique au service de l’État (1534-1744).`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 3,
-                fauteuil: "Fauteuil #3",
+                fauteuil: "Fauteuil # 3",
                 nom: "Christian Blais",
                 nomCourtLigne1: "Christian",
                 nomCourtLigne2: "Blais",
-                contexte: "",
+                contexte: "Depuis 2019",
                 img: "https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Gilles Gallichan (1993), Luc Lacourcière (1967), Léo-Paul Desrosiers (1941), Ægidius Fauteux (1935).\n\nChristian Blais est originaire de Carleton-sur-Mer, en Gaspésie. Diplômé en histoire à l’Université de Montréal et à l’Université Laval. Depuis 2002, il est historien à la Bibliothèque de l’Assemblée nationale, où il a notamment travaillé au programme de reconstitution des débats parlementaires antérieurs à 1963. Il est membre de la Société des Dix depuis 2019.\n\nSpécialiste de l’histoire politique et parlementaire du XVIIIe siècle, ses recherches sur le Québec couvrent également l’époque de la Nouvelle-France ainsi que l’État libéral moderne depuis le XIXe siècle jusqu’à nos jours.`
+                bio: `* Fauteuil précédemment occupé par Gilles Gallichan (1993), Luc Lacourcière (1967), Léo-Paul Desrosiers (1941), Ægidius Fauteux (1935).\n\nChristian Blais est originaire de Carleton-sur-Mer, en Gaspésie. Diplômé en histoire à l’Université de Montréal et à l’Université Laval. Depuis 2002, il est historien à la Bibliothèque de l’Assemblée nationale, où il a notamment travaillé au programme de reconstitution des débats parlementaires antérieurs à 1963. Il est membre de la Société des Dix depuis 2019.\n\nSpécialiste de l’histoire politique et parlementaire du XVIIIe siècle, ses recherches sur le Québec couvrent également l’époque de la Nouvelle-France ainsi que l’État libéral moderne depuis le XIXe siècle jusqu’à nos jours.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 4,
-                fauteuil: "Fauteuil #4",
+                fauteuil: "Fauteuil # 4",
                 nom: "Denys Delâge",
                 nomCourtLigne1: "Denys",
                 nomCourtLigne2: "Delâge",
-                contexte: "",
+                contexte: "Depuis 2005",
                 img: "https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Roger Le Moine (1988), Raymond Douville (1948), É.-Z. Massicotte (1935).\n\nDenys Delâge est membre de la Société des Dix depuis décembre 2004. Historien et sociologue rattaché au département de sociologie de l’Université Laval, il est reconnu pour la qualité de ses travaux sur l’histoire des Amérindiens et sur les réseaux d’alliance franco et anglo amérindiens dans l’est de l’Amérique du Nord aux XVIIe et XVIIIIe siècles.\n\nIl détient une licence en histoire de l’Université de Montréal (1965), une maîtrise en sociologie de la même université (1968) et un doctorat en histoire de l’École des Hautes Études en Sciences Sociales de l’Université de Paris I (1981), réalisé sous la direction d’Emmanuel Le Roy Ladurie.\n\nSon ouvrage, Le Pays renversé, Amérindiens et Européens en Amérique du Nord-Est 1600-1664 (Éditions du Boréal, 1985 et 1991), également paru en anglais chez UBC Press, lui a mérité de prix Lionel-Groulx du meilleur livre d’histoire (1986) et le prix John-Porter du meilleur livre canadien en sciences sociales. Mentionnons également un ouvrage dont il est coauteur avec Jean-Pierre Sawaya : Les traités des Sept-Feux avec les Britanniques : droits et pièges d’un héritage colonial au Québec (Septentrion, 2001). Il a publié de nombreux articles dans diverses revues dont Recherches Amérindiennes au Québec. On y trouve notamment une histoire du commerce dans le village huron de Wendake (Lorette) et deux articles sur la Grande Paix de 1701. Ses recherches en cours portent sur les dynamiques foncière, scolaire et judiciaire dans les rapports entre Européens et Amérindiens.`
+                bio: `* Fauteuil précédemment occupé par Roger Le Moine (1988), Raymond Douville (1948), É.-Z. Massicotte (1935).\n\nDenys Delâge est membre de la Société des Dix depuis décembre 2004. Historien et sociologue rattaché au département de sociologie de l’Université Laval, il est reconnu pour la qualité de ses travaux sur l’histoire des Amérindiens et sur les réseaux d’alliance franco et anglo amérindiens dans l’est de l’Amérique du Nord aux XVIIe et XVIIIIe siècles.\n\nIl détient une licence en histoire de l’Université de Montréal (1965), une maîtrise en sociologie de la même université (1968) et un doctorat en histoire de l’École des Hautes Études en Sciences Sociales de l’Université de Paris I (1981), réalisé sous la direction d’Emmanuel Le Roy Ladurie.\n\nSon ouvrage, Le Pays renversé, Amérindiens et Européens en Amérique du Nord-Est 1600-1664 (Éditions du Boréal, 1985 et 1991), également paru en anglais chez UBC Press, lui a mérité de prix Lionel-Groulx du meilleur livre d’histoire (1986) et le prix John-Porter du meilleur livre canadien en sciences sociales. Mentionnons également un ouvrage dont il est coauteur avec Jean-Pierre Sawaya : Les traités des Sept-Feux avec les Britanniques : droits et pièges d’un héritage colonial au Québec (Septentrion, 2001). Il a publié de nombreux articles dans diverses revues dont Recherches Amérindiennes au Québec. On y trouve notamment une histoire du commerce dans le village huron de Wendake (Lorette) et deux articles sur la Grande Paix de 1701. Ses recherches en cours portent sur les dynamiques foncière, scolaire et judiciaire dans les rapports entre Européens et Amérindiens.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 5,
-                fauteuil: "Fauteuil #5",
+                fauteuil: "Fauteuil # 5",
                 nom: "Jacques Des Rochers",
                 nomCourtLigne1: "Jacques",
                 nomCourtLigne2: "Des Rochers",
-                contexte: "",
+                contexte: "Depuis 2025",
                 img: "https://lh3.googleusercontent.com/d/1GqUX0fplaeQyNj8sCFzx7TA4_eoozGOO?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Laurier Lacroix (2005), Claude Galarneau (1978), Jean-Charles Bonenfant (1963), Jean Bruchési (1943), Francis-J. Audet (1935).\n\nJacques Des Rochers est conservateur principal de l’art québécois et canadien au Musée des beaux-arts de Montréal depuis 2023, après avoir été conservateur de l’art québécois et canadien avant 1945, depuis 2002. Il a développé le concept d’exposition des collections dont il est responsable au nouveau pavillon Claire et Marc Bourgie, inauguré en 2011, et dirigé à cette occasion la première publication d’envergure dédiée à ce corpus. Il a été commissaire de plusieurs expositions, notamment L’Héritage artistique des Sulpiciens de Montréal (2007). Plus récemment, il a été co-commissaire de l’exposition et co-directeur de la publication Une modernité des années vingt. Montréal. Le Groupe de Beaver Hall (2015), de même que Riopelle. À la rencontre des territoires nordiques et des cultures autochtones (2020). Ses projets ont été plusieurs fois primés.`
+                bio: `* Fauteuil précédemment occupé par Laurier Lacroix (2005), Claude Galarneau (1978), Jean-Charles Bonenfant (1963), Jean Bruchési (1943), Francis-J. Audet (1935).\n\nJacques Des Rochers est conservateur principal de l’art québécois et canadien au Musée des beaux-arts de Montréal depuis 2023, après avoir été conservateur de l’art québécois et canadien avant 1945, depuis 2002. Il a développé le concept d’exposition des collections dont il est responsable au nouveau pavillon Claire et Marc Bourgie, inauguré en 2011, et dirigé à cette occasion la première publication d’envergure dédiée à ce corpus. Il a été commissaire de plusieurs expositions, notamment L’Héritage artistique des Sulpiciens de Montréal (2007). Plus récemment, il a été co-commissaire de l’exposition et co-directeur de la publication Une modernité des années vingt. Montréal. Le Groupe de Beaver Hall (2015), de même que Riopelle. À la rencontre des territoires nordiques et des cultures autochtones (2020). Ses projets ont été plusieurs fois primés.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 6,
-                fauteuil: "Fauteuil #6",
+                fauteuil: "Fauteuil # 6",
                 nom: "Lucie Robert",
                 nomCourtLigne1: "Lucie",
                 nomCourtLigne2: "Robert",
-                contexte: "",
+                contexte: "Depuis 2018",
                 img: "https://lh3.googleusercontent.com/d/18bCDdim7E0mlJRjMezb6X4qB1Ny7RC5K?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Olivier Maurault (1935), Armand Yon (1966), Pierre Savard (1979), Bernard Andrès (1999).\n\n« La langue est la métaphore de l’histoire ». Lucie Robert, vous le savez, est ma collègue au Département d’Études littéraires de l’UQAM. Elle y fut même ma directrice durant quelques années. Un département où nous avons elle et moi enseigné les Lettres et la dramaturgie québécoises, mais aussi la sociocritique. C’est dire que nos intérêts académiques ont toujours convergé et qu’ils se recoupent encore. C’est pourquoi je me réjouis aujourd’hui de lui passer le relais à la Société des Dix, en vous adressant ces quelques mots de présentation.\n\nLucie a été formée à l’Université Laval où ses études doctorales ont porté sur le Manuel d’histoire littéraire de Camille Roy et sur l’institution littéraire au Québec. Elle a reçu deux fois le Prix Raymond-Klibansky, d’abord pour la publication de sa thèse, puis, en collaboration, pour sa participation au premier tome de La Vie littéraire au Québec. Ce tome, placé sous la direction de Maurice Lemire, portait sur ma période de prédilection : 1764-1805. Il est paru en 1991, à l’époque où je lançais moi-même le chantier de l’Archéologie du littéraire au Québec.\n\nFidèle artisane du vaste projet La Vie littéraire au Québec, initié par l’Université Laval, Lucie a co-dirigé avec Denis Saint-Jacques le tome V (sur le tournant du XXe s). Avant même La Vie littéraire au Québec, Lucie collaborait déjà au projet antérieur du Dictionnaire des œuvres littéraires du Québec (tomes 2 à 5, 8, 9).\n\nDans La Vie littéraire Lucie est responsable des sections sur les Biographies, l’histoire (comme genre littéraire), la vie théâtrale et les textes dramatiques. J’ajoute que, spécialiste de la dramaturgie québécoise, Lucie tient avec application, depuis plus de 30 ans, la chronique « Dramaturgie », dans Voix et images. Vous l’avez peut-être aussi entendu ses chroniques de dramaturgie à Radio-Canada.\n\nCe qu’on sait moins, car c’est secret (j’ai mes renseignements!), c’est que Lucie a fourni dans l’ombre (sans signature) la majeure partie des chapitres sur l’Éloquence religieuse, les Satires, les Pamphlets et la Polémique au XIXe siècle. Actuellement, elle s’occupe des radioromans, des causeries radiophoniques et de la Littérature jeunesse. Bientôt viendra, en plus de ces sujets, la littérature télévisuelle avec le prochain tome de La vie littéraire: 1948-1962.\n\nSpécialiste du XIXe siècle québécois, mais aussi de la première moitié du XXe, Lucie s’intéresse à l’histoire littéraire des femmes, mais, plus largement, aux Lettres et à la scène québécoises (en théâtre, elle « couvre » aussi toute la production contemporaine). Elle a dirigé d’importants projets subventionnés, dont le fameux CRILCQ (Centre interuniversitaire de recherche sur la littérature et la culture québécoises). Durant ces 10 dernières années, elle a aussi animé deux projets CRSH, l’un sur l’Histoire de la vie artistique au Québec de la fin du XIXe siècle à la Deuxième guerre mondiale, et l’autre sur la vie artistique au Québec (1895-1948).`
+                bio: `* Fauteuil précédemment occupé par Olivier Maurault (1935), Armand Yon (1966), Pierre Savard (1979), Bernard Andrès (1999).\n\n« La langue est la métaphore de l’histoire ». Lucie Robert, vous le savez, est ma collègue au Département d’Études littéraires de l’UQAM. Elle y fut même ma directrice durant quelques années. Un département où nous avons elle et moi enseigné les Lettres et la dramaturgie québécoises, mais aussi la sociocritique. C’est dire que nos intérêts académiques ont toujours convergé et qu’ils se recoupent encore. C’est pourquoi je me réjouis aujourd’hui de lui passer le relais à la Société des Dix, en vous adressant ces quelques mots de présentation.\n\nLucie a été formée à l’Université Laval où ses études doctorales ont porté sur le Manuel d’histoire littéraire de Camille Roy et sur l’institution littéraire au Québec. Elle a reçu deux fois le Prix Raymond-Klibansky, d’abord pour la publication de sa thèse, puis, en collaboration, pour sa participation au premier tome de La Vie littéraire au Québec. Ce tome, placé sous la direction de Maurice Lemire, portait sur ma période de prédilection : 1764-1805. Il est paru en 1991, à l’époque où je lançais moi-même le chantier de l’Archéologie du littéraire au Québec.\n\nFidèle artisane du vaste projet La Vie littéraire au Québec, initié par l’Université Laval, Lucie a co-dirigé avec Denis Saint-Jacques le tome V (sur le tournant du XXe s). Avant même La Vie littéraire au Québec, Lucie collaborait déjà au projet antérieur du Dictionnaire des œuvres littéraires du Québec (tomes 2 à 5, 8, 9).\n\nDans La Vie littéraire Lucie est responsable des sections sur les Biographies, l’histoire (comme genre littéraire), la vie théâtrale et les textes dramatiques. J’ajoute que, spécialiste de la dramaturgie québécoise, Lucie tient avec application, depuis plus de 30 ans, la chronique « Dramaturgie », dans Voix et images. Vous l’avez peut-être aussi entendu ses chroniques de dramaturgie à Radio-Canada.\n\nCe qu’on sait moins, car c’est secret (j’ai mes renseignements!), c’est que Lucie a fourni dans l’ombre (sans signature) la majeure partie des chapitres sur l’Éloquence religieuse, les Satires, les Pamphlets et la Polémique au XIXe siècle. Actuellement, elle s’occupe des radioromans, des causeries radiophoniques et de la Littérature jeunesse. Bientôt viendra, en plus de ces sujets, la littérature télévisuelle avec le prochain tome de La vie littéraire: 1948-1962.\n\nSpécialiste du XIXe siècle québécois, mais aussi de la première moitié du XXe, Lucie s’intéresse à l’histoire littéraire des femmes, mais, plus largement, aux Lettres et à la scène québécoises (en théâtre, elle « couvre » aussi toute la production contemporaine). Elle a dirigé d’importants projets subventionnés, dont le fameux CRILCQ (Centre interuniversitaire de recherche sur la littérature et la culture québécoises). Durant ces 10 dernières années, elle a aussi animé deux projets CRSH, l’un sur l’Histoire de la vie artistique au Québec de la fin du XIXe siècle à la Deuxième guerre mondiale, et l’autre sur la vie artistique au Québec (1895-1948).`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 7,
-                fauteuil: "Fauteuil #7",
+                fauteuil: "Fauteuil # 7",
                 nom: "Jocelyne Mathieu",
                 nomCourtLigne1: "Jocelyne",
                 nomCourtLigne2: "Mathieu",
-                contexte: "",
+                contexte: "Depuis 1999",
                 img: "https://lh3.googleusercontent.com/d/1_kWiRb8HH2k24RpRPjjKXeuMqdqo3PkU?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Jean Simard (1991), Benoît Lacroix (1982), Robert-Lionel Séguin (1963), Antoine Roy (1953), Pierre Georges Roy (1935).\n\nJocelyne Mathieu est détentrice d’un doctorat en ethnologie de l’École des hautes études en sciences sociales de Paris et professeure titulaire en ethnologie du Québec et des francophones en Amérique du Nord au Département des sciences historiques à la Faculté des lettres et des sciences humaines de l’Université Laval à Québec. Comme professeure-chercheure, elle s’intéresse à la culture matérielle et aux coutumes, notamment en ce qui touche le costume et le textile, la vie domestique et quotidienne, les manières d’habiter, les arts populaires. Elle porte une attention toute spéciale à la vie des femmes, dans leurs témoignages oraux et écrits, entre autres dans la littérature personnelle. Directrice de plusieurs recherches de maitrise et de doctorat, l’Université Laval lui a décerné en 2014 un prix d’excellence en enseignement, volet «Encadrement aux cycles supérieurs», pour la qualité de sa supervision et la reconnaissance des étudiants diplômés. Elle a aussi été appelée à occuper plusieurs fonctions universitaires, notamment comme vice-doyenne aux études à la Faculté des lettres (1995-1997), adjointe au vice-rectorat aux études (1997-1999) et présidente de la Commission des études de l’Université Laval (1999-2007). Elle est membre de la Société des Dix depuis 2000.`
+                bio: `* Fauteuil précédemment occupé par Jean Simard (1991), Benoît Lacroix (1982), Robert-Lionel Séguin (1963), Antoine Roy (1953), Pierre Georges Roy (1935).\n\nJocelyne Mathieu est détentrice d’un doctorat en ethnologie de l’École des hautes études en sciences sociales de Paris et professeure titulaire en ethnologie du Québec et des francophones en Amérique du Nord au Département des sciences historiques à la Faculté des lettres et des sciences humaines de l’Université Laval à Québec. Comme professeure-chercheure, elle s’intéresse à la culture matérielle et aux coutumes, notamment en ce qui touche le costume et le textile, la vie domestique et quotidienne, les manières d’habiter, les arts populaires. Elle porte une attention toute spéciale à la vie des femmes, dans leurs témoignages oraux et écrits, entre autres dans la littérature personnelle. Directrice de plusieurs recherches de maitrise et de doctorat, l’Université Laval lui a décerné en 2014 un prix d’excellence en enseignement, volet «Encadrement aux cycles supérieurs», pour la qualité de sa supervision et la reconnaissance des étudiants diplômés. Elle a aussi été appelée à occuper plusieurs fonctions universitaires, notamment comme vice-doyenne aux études à la Faculté des lettres (1995-1997), adjointe au vice-rectorat aux études (1997-1999) et présidente de la Commission des études de l’Université Laval (1999-2007). Elle est membre de la Société des Dix depuis 2000.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 8,
-                fauteuil: "Fauteuil #8",
+                fauteuil: "Fauteuil # 8",
                 nom: "Louise Pothier",
                 nomCourtLigne1: "Louise",
                 nomCourtLigne2: "Pothier",
-                contexte: "",
+                contexte: "Depuis 2020",
                 img: "https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Fernand Harvey (1997), Guy-Marie Oury (1983), Séraphin Marion (1962), Albert Tessier (1935).\n\nConservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier oeuvre en interprétation du patrimoine depuis plus de 25 ans. Cofondatrice et directrice de la revue québécoise d’archéologie Mémoires vives (1992-1996), elle a également publié plusieurs textes dans des revues d’archéologie et d’histoire et des ouvrages collectifs.\n\nAprès une dizaine d’années comme chargée de projets en exposition à Pointe-à-Callière, elle est maintenant responsable du volet archéologie et conservation dans le cadre du projet d’expansion du Musée, notamment pour la mise en valeur du Fort de Ville-Marie et pour les travaux de recherches archéologiques menés sur le site du marché Sainte-Anne/Parlement de la province du Canada. Elle dirige la collection « Archéologie du Québec », produite par Pointe-à-Callière en partenariat avec le ministère de la Culture et des Communications, éditée par les Éditions de l’Homme. En 2019, elle a reçu le prix des Dix décerné par la Société des Dix pour souligner son engagement dans la recherche et sa contribution à l’histoire de Montréal et du Québec. La Société historique de Montréal a également remis sa médaille 2019 à Louise Pothier et son équipe d’archéologues à Pointe-à-Callière pour leur contribution à l’histoire de Montréal.`
+                bio: `* Fauteuil précédemment occupé par Fernand Harvey (1997), Guy-Marie Oury (1983), Séraphin Marion (1962), Albert Tessier (1935).\n\nConservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier oeuvre en interprétation du patrimoine depuis plus de 25 ans. Cofondatrice et directrice de la revue québécoise d’archéologie Mémoires vives (1992-1996), elle a également publié plusieurs textes dans des revues d’archéologie et d’histoire et des ouvrages collectifs.\n\nAprès une dizaine d’années comme chargée de projets en exposition à Pointe-à-Callière, elle est maintenant responsable du volet archéologie et conservation dans le cadre du projet d’expansion du Musée, notamment pour la mise en valeur du Fort de Ville-Marie et pour les travaux de recherches archéologiques menés sur le site du marché Sainte-Anne/Parlement de la province du Canada. Elle dirige la collection « Archéologie du Québec », produite par Pointe-à-Callière en partenariat avec le ministère de la Culture et des Communications, éditée par les Éditions de l’Homme. En 2019, elle a reçu le prix des Dix décerné par la Société des Dix pour souligner son engagement dans la recherche et sa contribution à l’histoire de Montréal et du Québec. La Société historique de Montréal a également remis sa médaille 2019 à Louise Pothier et son équipe d’archéologues à Pointe-à-Callière pour leur contribution à l’histoire de Montréal.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 9,
-                fauteuil: "Fauteuil #9",
+                fauteuil: "Fauteuil # 9",
                 nom: "Louis-Georges Harvey",
                 nomCourtLigne1: "L.-G.",
                 nomCourtLigne2: "Harvey",
-                contexte: "",
+                contexte: "Depuis 2011",
                 img: "https://lh3.googleusercontent.com/d/1Kr7mis6M0ZDgAm1csJ6Yqv1ROyW2deDC?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marcel Moussette (1997), André Vachon (1970), Jacques Rousseau (1951), Aristide-Beaugrand-Champagne (1935).\n\nLouis-Georges Harvey est professeur titulaire au Département d’histoire de l’Université Bishop. Il y enseigne notamment l’histoire du Québec et des États-Unis, ainsi que l’histoire des Amériques dans une perspective comparative. Spécialiste de l’histoire politique et de l’histoire culturelle, il a publié de nombreux articles sur la diffusion de l’imprimé en Amérique au XVIIIe et XIXe siècle et sur le discours politique au Québec et aux États-Unis avant 1840.\n\nSon ouvrage Le Printemps de l’Amérique française, Américanité, anticolonialisme et républicanisme dans le discours politique québécois, 1805-1837 (Boréal, 2005) a contesté les interprétations dominantes du mouvement patriote. Il travaille actuellement sur le discours politique des Anglophones du Bas-Canada.`
+                bio: `* Fauteuil précédemment occupé par Marcel Moussette (1997), André Vachon (1970), Jacques Rousseau (1951), Aristide-Beaugrand-Champagne (1935).\n\nLouis-Georges Harvey est professeur titulaire au Département d’histoire de l’Université Bishop. Il y enseigne notamment l’histoire du Québec et des États-Unis, ainsi que l’histoire des Amériques dans une perspective comparative. Spécialiste de l’histoire politique et de l’histoire culturelle, il a publié de nombreux articles sur la diffusion de l’imprimé en Amérique au XVIIIe et XIXe siècle et sur le discours politique au Québec et aux États-Unis avant 1840.\n\nSon ouvrage Le Printemps de l’Amérique française, Américanité, anticolonialisme et républicanisme dans le discours politique québécois, 1805-1837 (Boréal, 2005) a contesté les interprétations dominantes du mouvement patriote. Il travaille actuellement sur le discours politique des Anglophones du Bas-Canada.`,
+                publications: `Disponible sous peu...`
             },
             {
                 id: 10,
-                fauteuil: "Fauteuil #10",
+                fauteuil: "Fauteuil # 10",
                 nom: "Dominique Deslandres",
                 nomCourtLigne1: "Dominique",
                 nomCourtLigne2: "Deslandres",
-                contexte: "",
+                contexte: "Depuis 2017",
                 img: "https://lh3.googleusercontent.com/d/1rpl3xNu6xh85o6h4B_WOVOBXSZG-uIQL?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marie-Thérèse Lefebvre (2002), Michel Lessard (1994), André Sévigny (1988), Sylvio LeBlond (1969), Léon Trépanier (1954), Maréchal Nantel (1940), Montarville Boucher de la Bruère (1935).\n\nLa Société des Dix a accueilli en novembre 2017 Dominique Deslandres en remplacement de Marie-Thérèse Lefebvre, devenue membre émérite.\n\nProfesseure titulaire au Département d’histoire de l’Université de Montréal, elle consacre ses travaux à l’histoire comparée des mentalités socioreligieuses d’Europe et d’Amérique à l’époque moderne. Ses recherches portent aussi sur l’histoire comparée de la construction identitaire aux 16e-18e siècles en Europe et en Amérique.\n\nParmi plusieurs publications de Dominique Deslandres, signalons son ouvrage Croire et faire croire. Les missions françaises au 17e siècle (Paris, Fayard, 2003) qui démontre les liens profonds unissant la perception de l’altérité et les représentations de l’identité moderne dans le contexte de la première mondialisation que constitue l’impérialisme missionnaire alors même que la France subissait une véritable colonisation interne. Elle rédige en ce moment une biographie de Marie Guyart de l’Incarnation, fondatrice du tout premier établissement d’enseignement féminin en Amérique, tout en poursuivant ses travaux sur les rôles des sexes, de la religion et de la politique dans l’histoire de l’expansion française moderne.`
+                bio: `* Fauteuil précédemment occupé par Marie-Thérèse Lefebvre (2002), Michel Lessard (1994), André Sévigny (1988), Sylvio LeBlond (1969), Léon Trépanier (1954), Maréchal Nantel (1940), Montarville Boucher de la Bruère (1935).\n\nLa Société des Dix a accueilli en novembre 2017 Dominique Deslandres en remplacement de Marie-Thérèse Lefebvre, devenue membre émérite.\n\nProfesseure titulaire au Département d’histoire de l’Université de Montréal, elle consacre ses travaux à l’histoire comparée des mentalités socioreligieuses d’Europe et d’Amérique à l’époque moderne. Ses recherches portent aussi sur l’histoire comparée de la construction identitaire aux 16e-18e siècles en Europe et en Amérique.\n\nParmi plusieurs publications de Dominique Deslandres, signalons son ouvrage Croire et faire croire. Les missions françaises au 17e siècle (Paris, Fayard, 2003) qui démontre les liens profonds unissant la perception de l’altérité et les représentations de l’identité moderne dans le contexte de la première mondialisation que constitue l’impérialisme missionnaire alors même que la France subissait une véritable colonisation interne. Elle rédige en ce moment une biographie de Marie Guyart de l’Incarnation, fondatrice du tout premier établissement d’enseignement féminin en Amérique, tout en poursuivant ses travaux sur les rôles des sexes, de la religion et de la politique dans l’histoire de l’expansion française moderne.`,
+                publications: `Disponible sous peu...`
             }
         ];
 
@@ -548,6 +618,8 @@ SOCIÉTÉ DES DIX
 
         let activeFauteuilId = 1;
         let isBioExpanded = false;
+        let isPublicationsExpanded = false;
+        let isFauteuilHistoryExpanded = false;
 
         function synchroniserHauteurBiographie() {
             const leftCard = document.getElementById('carte-conceptuelle-container');
@@ -562,12 +634,40 @@ SOCIÉTÉ DES DIX
                 }
             } else {
                 rightPanel.style.height = '';
-                rightPanel.style.maxHeight = isBioExpanded ? '540px' : '';
+                rightPanel.style.maxHeight = (isBioExpanded || isFauteuilHistoryExpanded || isPublicationsExpanded) ? '540px' : '';
             }
         }
 
         function compterMots(texte) {
             return texte.trim().split(/\s+/).filter(Boolean).length;
+        }
+
+        function extraireFauteuilPrecedent(bioTexte) {
+            const paragraphes = bioTexte
+                .split('\n\n')
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            if (paragraphes.length > 0 && /^\*\s*Fauteuil/i.test(paragraphes[0])) {
+                const ligneFauteuil = paragraphes[0];
+                const corpsBio = paragraphes.slice(1).join('\n\n');
+                const sansPrefixe = ligneFauteuil
+                    .replace(/^\*\s*Fauteuil\s+(?:précédemment\s+occupé|occupé\s+précédemment)\s+par\s*/i, '')
+                    .replace(/\.$/, '')
+                    .trim();
+                const occupants = sansPrefixe
+                    .split(',')
+                    .map(item => item.trim())
+                    .filter(Boolean);
+                return { occupants, corpsBio };
+            }
+
+            return { occupants: [], corpsBio: bioTexte };
+        }
+
+        function basculerHistoriqueFauteuil() {
+            isFauteuilHistoryExpanded = !isFauteuilHistoryExpanded;
+            rendreTexteBiographie();
         }
 
         function tronquerParagraphesMots(bioTexte, limiteMots) {
@@ -617,44 +717,72 @@ SOCIÉTÉ DES DIX
 
             const bioContainer = document.getElementById('bio-texte');
             const scrollContainer = document.getElementById('bio-scroll-container');
-            const tousParagraphes = membre.bio
+            const fauteuilToggle = document.getElementById('bio-fauteuil-toggle');
+            const fauteuilIcon = document.getElementById('bio-fauteuil-icon');
+            const fauteuilHistoryContainer = document.getElementById('bio-fauteuil-history-container');
+            const { occupants, corpsBio } = extraireFauteuilPrecedent(membre.bio);
+
+            if (fauteuilToggle) {
+                fauteuilToggle.setAttribute('aria-expanded', isFauteuilHistoryExpanded ? 'true' : 'false');
+            }
+            if (fauteuilIcon) {
+                if (isFauteuilHistoryExpanded) {
+                    fauteuilIcon.classList.add('rotate-180');
+                } else {
+                    fauteuilIcon.classList.remove('rotate-180');
+                }
+            }
+            if (fauteuilHistoryContainer) {
+                if (occupants.length > 0) {
+                    const itemsHtml = occupants.map(occ => `<li>${occ}</li>`).join('');
+                    fauteuilHistoryContainer.innerHTML = `
+                        <ul class="fauteuil-tree font-normal text-left ${isFauteuilHistoryExpanded ? '' : 'hidden'}">
+                            ${itemsHtml}
+                        </ul>
+                    `;
+                } else {
+                    fauteuilHistoryContainer.innerHTML = '';
+                }
+            }
+
+            const tousParagraphes = corpsBio
                 .split('\n\n')
                 .map(p => p.trim())
                 .filter(Boolean);
 
-            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(membre.bio, 100);
+            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(corpsBio, 100);
+            let htmlBio = '';
 
             if (!estTronque) {
-                bioContainer.innerHTML = tousParagraphes
+                htmlBio = tousParagraphes
                     .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
                     .join('');
-                if (scrollContainer) {
-                    scrollContainer.classList.remove('overflow-y-auto');
-                }
             } else if (!isBioExpanded) {
-                const htmlParagraphes = paragraphesCourts.map((p, index) => {
+                htmlBio = paragraphesCourts.map((p, index) => {
                     const contenu = p.replace(/\n/g, '<br>');
                     if (index === paragraphesCourts.length - 1) {
                         return `<p>${contenu} <button type="button" onclick="basculerAffichageBiographie()" class="inline font-semibold text-burgundy-800 hover:text-gold-600 underline underline-offset-2 cursor-pointer transition-colors">Afficher plus</button></p>`;
                     }
                     return `<p>${contenu}</p>`;
                 }).join('');
-                bioContainer.innerHTML = htmlParagraphes;
-                if (scrollContainer) {
-                    scrollContainer.classList.remove('overflow-y-auto');
-                    scrollContainer.scrollTop = 0;
-                }
             } else {
-                const htmlParagraphes = tousParagraphes.map((p, index) => {
+                htmlBio = tousParagraphes.map((p, index) => {
                     const contenu = p.replace(/\n/g, '<br>');
                     if (index === tousParagraphes.length - 1) {
                         return `<p>${contenu} <button type="button" onclick="basculerAffichageBiographie()" class="inline font-semibold text-burgundy-800 hover:text-gold-600 underline underline-offset-2 cursor-pointer transition-colors">Afficher moins</button></p>`;
                     }
                     return `<p>${contenu}</p>`;
                 }).join('');
-                bioContainer.innerHTML = htmlParagraphes;
-                if (scrollContainer) {
+            }
+
+            bioContainer.innerHTML = htmlBio;
+
+            if (scrollContainer) {
+                if (isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded) {
                     scrollContainer.classList.add('overflow-y-auto');
+                } else {
+                    scrollContainer.classList.remove('overflow-y-auto');
+                    scrollContainer.scrollTop = 0;
                 }
             }
 
@@ -793,11 +921,76 @@ SOCIÉTÉ DES DIX
             document.getElementById('bio-contexte-tag').textContent = membre.contexte;
 
             document.getElementById('bio-nom').textContent = membre.nom;
-            document.getElementById('bio-discipline').textContent = `Membre titulaire • ${membre.fauteuil}`;
+            const fauteuilLabelEl = document.getElementById('bio-fauteuil-label');
+            if (fauteuilLabelEl) {
+                fauteuilLabelEl.textContent = membre.fauteuil || `Fauteuil #${membre.id}`;
+            }
             document.getElementById('bio-navigation-hint').textContent = `Fauteuil actif : #${membre.id} sur 10`;
 
             isBioExpanded = false;
+            isPublicationsExpanded = false;
+            isFauteuilHistoryExpanded = false;
             rendreTexteBiographie();
+            rendrePublications();
+        }
+
+        function basculerAffichagePublications() {
+            isPublicationsExpanded = !isPublicationsExpanded;
+            rendrePublications();
+        }
+
+        function formaterContenuPublications(texte) {
+            if (!texte || !texte.trim()) {
+                return '<p>Disponible sous peu...</p>';
+            }
+            return texte
+                .split(/\n\s*\n/)
+                .map(bloc => bloc.trim())
+                .filter(Boolean)
+                .map(bloc => {
+                    const contenu = bloc.replace(/\n/g, '<br>');
+                    if (/^<(ul|ol|div|p|blockquote|h[1-6])\b/i.test(contenu)) {
+                        return contenu;
+                    }
+                    return `<p>${contenu}</p>`;
+                })
+                .join('');
+        }
+
+        function rendrePublications() {
+            const membre = fauteuilsDix.find(m => m.id === activeFauteuilId);
+            if (!membre) return;
+
+            const contenuEl = document.getElementById('publications-contenu');
+            const toggleBtn = document.getElementById('publications-toggle');
+            const iconEl = document.getElementById('publications-icon');
+            const scrollContainer = document.getElementById('bio-scroll-container');
+            if (!contenuEl || !toggleBtn || !iconEl) return;
+
+            const blocs = (membre.publications && membre.publications.trim() ? membre.publications : 'Disponible sous peu...')
+                .split(/\n\s*\n/)
+                .map(b => b.trim())
+                .filter(Boolean);
+            const itemsHtml = blocs.map(bloc => `<li>${bloc.replace(/\n/g, '<br>')}</li>`).join('');
+            contenuEl.innerHTML = `<ul class="fauteuil-tree font-normal text-left">${itemsHtml}</ul>`;
+
+            if (isPublicationsExpanded) {
+                contenuEl.classList.remove('hidden');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+                iconEl.classList.add('rotate-180');
+                if (scrollContainer) {
+                    scrollContainer.classList.add('overflow-y-auto');
+                }
+            } else {
+                contenuEl.classList.add('hidden');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+                iconEl.classList.remove('rotate-180');
+                if (scrollContainer && !isBioExpanded && !isFauteuilHistoryExpanded) {
+                    scrollContainer.classList.remove('overflow-y-auto');
+                }
+            }
+
+            synchroniserHauteurBiographie();
         }
 
         function stepFauteuil(delta) {
