@@ -178,21 +178,23 @@ SOCIÉTÉ DES DIX
                         <!-- Généré dynamiquement par JS -->
                     </div>
 
-                    <!-- Boutons de contrôle du slider -->
+                    <!-- Compteur de résultats -->
                     <div class="flex items-center gap-2 ml-auto shrink-0">
-                        <span id="results-count" class="text-xs font-medium text-academic-muted mr-2 hidden sm:inline">7 capsules</span>
-                        <button onclick="scrollVideoSlider(-1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
-                            <i class="fa-solid fa-chevron-left text-xs"></i>
-                        </button>
-                        <button onclick="scrollVideoSlider(1)" class="w-9 h-9 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
-                            <i class="fa-solid fa-chevron-right text-xs"></i>
-                        </button>
+                        <span id="results-count" class="text-xs font-medium text-academic-muted hidden sm:inline">7 capsules</span>
                     </div>
                 </div>
 
-                <!-- Conteneur du Slider -->
-                <div id="video-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
-                    <!-- Cartes vidéo injectées dynamiquement -->
+                <!-- Conteneur du Slider avec boutons aux extrémités gauche et droite -->
+                <div class="relative group/slider">
+                    <button onclick="scrollVideoSlider(-1)" class="absolute left-0 sm:-left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-academic-border hover:bg-burgundy-800 hover:text-white hover:border-burgundy-800 flex items-center justify-center transition-colors shadow-md" aria-label="Précédent">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <div id="video-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-3 px-1">
+                        <!-- Cartes vidéo injectées dynamiquement -->
+                    </div>
+                    <button onclick="scrollVideoSlider(1)" class="absolute right-0 sm:-right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-academic-border hover:bg-burgundy-800 hover:text-white hover:border-burgundy-800 flex items-center justify-center transition-colors shadow-md" aria-label="Suivant">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
                 </div>
             </section>
 
