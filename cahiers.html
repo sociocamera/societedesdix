@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Société des Dix — Numéros numérisés (1936 à aujourd'hui)</title>
+    <title>Cahier des Dix</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,14 +22,11 @@
                         burgundy: {
                             50: '#fdf2f4',
                             100: '#fbe5e9',
-                            200: '#f5ccd4',
                             700: '#8b2035',
                             800: '#6b1d2f',
                             900: '#4a121e',
                         },
                         gold: {
-                            50: '#fbf8ee',
-                            100: '#f5edd3',
                             400: '#d4af37',
                             500: '#c59b27',
                             600: '#aa820a',
@@ -82,29 +79,17 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Animation de transition douce */
+        .academic-shadow {
+            box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Animation de transition douce pour les vues */
         .fade-in {
             animation: fadeIn 0.3s ease-in-out forwards;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Barre de défilement élégante */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #fcfbf9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #dcd6ce;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #6b1d2f;
         }
     </style>
 </head>
@@ -116,10 +101,10 @@
     <!-- MENU FLOTTANT DÉPLOYABLE DANS LE COIN SUPÉRIEUR GAUCHE -->
     <div id="floating-menu-wrapper" class="fixed top-2.5 left-3 sm:left-4 z-40">
         <!-- Bouton déclencheur flottant -->
-        <button id="floating-menu-toggle" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floating-menu-panel" aria-label="Ouvrir le menu de navigation" class="h-11 px-3.5 bg-white/95 hover:bg-burgundy-50 backdrop-blur-md border border-academic-border hover:border-burgundy-300 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2.5 text-burgundy-800">
-            <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png" alt="" class="w-6 h-6 rounded-full object-cover">
+        <button id="floating-menu-toggle" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floating-menu-panel" aria-label="Ouvrir le menu de navigation" class="h-11 px-3.5 bg-white/95 hover:bg-burgundy-50 backdrop-blur-md border border-academic-border hover:border-burgundy-300 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-burgundy-800">
+            <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png" alt="" class="w-6 h-6 rounded-full object-cover shrink-0">
             <i id="floating-menu-icon" class="fa-solid fa-bars text-sm"></i>
-            <span class="text-xs font-semibold tracking-wide hidden sm:inline">Menu</span>
+            <span class="text-xs font-semibold tracking-wide">MENU</span>
         </button>
 
         <!-- Panneau flottant déployable -->
@@ -141,7 +126,9 @@
 
             <!-- Navigation Principale -->
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
-                <!-- Liens directs -->
+
+                <!-- Menu Déroulant: Les Cahiers des Dix (Actif) -->
+                <div class="space-y-1">
                 <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
                     <span>Historique</span>
@@ -172,21 +159,21 @@
 
                 <!-- Sous-menu déroulant Cahiers des Dix -->
                 <div>
-                    <button type="button" onclick="toggleSubmenu('submenu-cahiers')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50/70 transition-colors">
+                    <button type="button" onclick="toggleSubmenu('submenu-cahiers')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                         <span class="flex items-center gap-3">
-                            <i class="fa-solid fa-book-open w-5 text-center text-burgundy-800"></i>
+                            <i class="fa-solid fa-book-open w-5 text-center text-gray-500"></i>
                             <span>Cahiers des Dix</span>
                         </span>
-                        <i id="submenu-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 rotate-180 transition-transform duration-200"></i>
+                        <i id="submenu-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
                     </button>
-                    <div id="submenu-cahiers" class="pl-4 mt-1 space-y-1">
+                    <div id="submenu-cahiers" class="hidden pl-4 mt-1 space-y-1">
                         <a href="https://societedesdix.com/cahiers.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
                             <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
                             <span>Commander</span>
                         </a>
 
-                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-semibold text-burgundy-800 bg-burgundy-50 border-l-2 border-burgundy-800 transition-colors text-[13px]">
-                            <i class="fa-solid fa-box-archive w-5 text-center text-burgundy-800"></i>
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-box-archive w-5 text-center text-gray-500"></i>
                             <span>Consulter en ligne</span>
                         </a>
 
@@ -208,7 +195,6 @@
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
-
             </nav>
 
             <!-- Bas du menu flottant : Bouton Nous rejoindre -->
@@ -225,7 +211,7 @@
     <div class="flex-1 flex flex-col min-h-screen w-full">
         
         <!-- BARRE FIXE EN HAUT (Top Bar / Header) avec dégagement élargi à gauche pour le bouton flottant -->
-        <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-28 sm:pl-36 md:pl-40 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
+        <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-32 sm:pl-40 md:pl-44 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-3 min-w-0">
               <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
 SOCIÉTÉ DES DIX
@@ -249,283 +235,153 @@ SOCIÉTÉ DES DIX
         </header>
 
         <!-- ESPACE DE CONTENU DYNAMIQUE -->
-        <main class="flex-1 overflow-y-auto p-6 md:p-8" id="main-content">
+        <main class="flex-1 p-4 sm:p-6 md:p-8 max-w-6xl w-full mx-auto space-y-6 fade-in" id="main-content">
 
-            <!-- EXPLORATEUR INTERACTIF DES NUMÉROS NUMÉRISÉS (1936 À AUJOURD'HUI) -->
-            <section id="catalogue-numeros" class="w-full lg:w-[70%] mx-auto bg-white border border-academic-border rounded-2xl shadow-sm p-6 md:p-8 space-y-6">
-                
-                <!-- En-tête et accès direct rapide -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-academic-border pb-5">
-                    <div class="flex items-start gap-3.5">
-                        <div class="w-11 h-11 rounded-xl bg-burgundy-50 border border-burgundy-200 flex items-center justify-center shrink-0 mt-0.5 text-burgundy-800 shadow-xs">
-                            <i class="fa-solid fa-box-archive text-lg text-burgundy-800"></i>
-                        </div>
-                        <div>
-                            <h2 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800">
-                                Cahiers des Dix — Lire en ligne
-                            </h2>
-                            <p class="text-xs md:text-sm text-academic-muted mt-1">
-                                Choisissez un numéro ou une année pour ouvrir le volume sur Érudit.
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-academic-border pb-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <h2 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
+                        <i class="fa-solid fa-book text-gold-500 text-lg"></i>
+                        Cahiers des Dix - Commander les derniers numéro
+                    </h2>
+<p>
+                    <a href="https://laliberte.leslibraires.ca/auteurs/societe-des-dix-590859?sort=date_published" target="_blank" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-box-archive text-gold-600"></i>
+                        <span>Éditions La Liberté</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
+                    </a>
+
+                    <a href="https://www.pulaval.com/livres/cahiers-des-dix-numero-80" target="_blank" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-box-archive text-gold-600"></i>
+                        <span>Presses de l'Université Laval</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
+                    </a>
+
+
+
+                    <a href="https://societedesdix.com/numeros-numerises.html" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-box-archive text-gold-600"></i>
+                        <span>Consulter les cahiers en ligne (1936 à aujourd'hui)</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
+                    </a>
+</p>
+                </div>
+            </div>
+
+            <!-- Grille : 2 cases par ligne sur écran moyen/grand, 4 cases au total -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Case 1 : Cahier N° 79 -->
+                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
+                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-79.jpg" alt="Couverture Cahier N° 79" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro</span>
+                                <span class="text-xs text-gray-500">2026</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 79</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                               Entre l'hommage à Yvan Lamonde et l'analyse de figures contrastées — Marie Pournin de La Faye, Adolphe Victor Roy, Pascal-Joseph Verbist, Gérald Fortin et Denis Vaugeois —, ce recueil savant interroge la mémoire, l'art, l'État, la cartographie et les tensions politiques, du Bas-Canada aux enjeux autochtones. 
                             </p>
                         </div>
-                    </div>
-
-                    <!-- Accès direct par menu déroulant + recherche -->
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <select 
-                            id="quick-select-numero" 
-                            onchange="if(this.value) window.open(this.value, '_blank', 'noopener,noreferrer')" 
-                            aria-label="Accès direct à un numéro"
-                            class="px-3.5 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg text-academic-text font-medium focus:outline-none focus:border-burgundy-800 cursor-pointer"
-                        >
-                            <option value="">Aller directement au numéro…</option>
-                        </select>
-
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input 
-                                type="text" 
-                                id="search-numero" 
-                                oninput="renderNumeros()" 
-                                placeholder="Filtrer par n° ou année…" 
-                                class="pl-9 pr-4 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800 w-52 transition-colors"
-                            >
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                                <span>Commander</span>
+                            </a>
+                            <span class="text-gray-400">2026</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Barre de saut rapide par décennie -->
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-[#fcfbf9] border border-academic-border rounded-xl px-4 py-2.5">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-academic-muted">Saut par décennie :</span>
-                    <div class="flex flex-wrap items-center gap-1.5" id="decade-nav"></div>
-                </div>
-
-                <!-- Index chronologique épuré groupé par décennie -->
-                <div id="numeros-container" class="space-y-6"></div>
-
-                <!-- Note éditoriale sur la numérotation historique & numéros récents -->
-                <div class="pt-4 border-t border-academic-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-academic-muted">
-                    <div class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-info text-burgundy-800 mt-0.5"></i>
-                        <p>
-                            <strong>Note bibliographique :</strong> La collection numérisée couvre l'ensemble des parutions depuis le <em>Numéro 1 (1936)</em> jusqu'aux volumes contemporains. Les volumes 1 à 34 (1936–1969) ont été numérisés grâce au soutien de l'Assemblée nationale du Québec.
-                        </p>
+                <!-- Case 2 : Cahier N° 78 -->
+                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
+                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-78.jpg" alt="Couverture Cahier N° 78" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
                     </div>
-                    <a href="https://www.erudit.org/fr/revues/cdd" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 text-burgundy-800 font-semibold hover:underline">
-                        <span>Portail complet Érudit</span>
-                        <i class="fa-solid fa-external-link-alt text-[10px]"></i>
-                    </a>
-                </div>
-            </section>
+                    <div class="flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-burgundy-50 text-burgundy-800 text-xs font-semibold px-3 py-1 rounded-full border border-burgundy-200">Parution</span>
+                                <span class="text-xs text-gray-500">2025</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 78</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Du traitement des stations de chemin de croix de Notre-Dame de Montréal, aux compromis législatifs de 1835-1836, des activités dela troupe Maugard à Québec en 1871, et de la cartographie atlantique de Cartier à Champlain, ce numéro aborde aussi la question de la recherche assistée par l'IA dans les archives. 
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <a href="https://www.leslibraires.ca/livres/les-cahiers-des-dix-vol-2025-societe-des-dix-9782890849785.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                                <span>Commander</span>
+                            </a>
+                            <span class="text-gray-400">2025</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 3 : Cahier N° 77 -->
+                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
+                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-77.png" alt="Couverture Cahier N° 77" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-burgundy-50 text-burgundy-800 text-xs font-semibold px-3 py-1 rounded-full border border-burgundy-200">Parution</span>
+                                <span class="text-xs text-gray-500">2024</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 77</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+Des cartes impériales du Mississippi aux patrouilles du Labrador bas-canadien, de la paix de 1701 aux fractures sociales de l’immigration, des plumes pionnières aux archives transcrites qui interrogent les identités, les institutions et les récits. Une traversée incisive et nuancée, où la rigueur du passé éclaire nos vertiges contemporains.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <a href="https://laliberte.leslibraires.ca/livres/les-cahiers-des-dix-vol-2023-societe-des-dix-9782890849778.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                                <span>Commander</span>
+                            </a>
+                            <span class="text-gray-400">2024</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 4 : Cahier N° 76 -->
+                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
+                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-76.jpg" alt="Couverture Cahier N° 76" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-burgundy-50 text-burgundy-800 text-xs font-semibold px-3 py-1 rounded-full border border-burgundy-200">Parution</span>
+                                <span class="text-xs text-gray-500">2023</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 76</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Des entrailles de pierre de la Petite Rivière à l’irrévérence des Cyniques, ce sont les angles morts du passé qui sont ici abordés : asservissement des enfants en Nouvelle-France, portraits parlementaires, théâtres d’amateurs, sociologie littéraire de Falardeau et Papineau. Une érudition vivante, incisive et jamais figée.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <a href="https://laliberte.leslibraires.ca/livres/les-cahiers-des-dix-vol-2022-societe-des-dix-9782890849761.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                                <span>Commander</span>
+                            </a>
+                            <span class="text-gray-400">2023</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
 
         </main>
-
-    </div>
-
-    <!-- MODALE DE DÉTAIL D'UN NUMÉRO -->
-    <div id="numero-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden fade-in">
-            <div class="bg-burgundy-800 px-6 py-5 text-white flex items-center justify-between">
-                <div>
-                    <span id="modal-badge" class="text-[11px] uppercase tracking-wider bg-gold-400/20 text-gold-400 border border-gold-400/40 px-2.5 py-0.5 rounded-full font-semibold">
-                        Les Cahiers des Dix
-                    </span>
-                    <h3 id="modal-title" class="font-serif text-2xl font-bold mt-1.5">
-                        Numéro 73, 2019
-                    </h3>
-                </div>
-                <button onclick="closeNumeroModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Fermer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-[#fcfbf9] border border-academic-border">
-                        <span class="text-academic-muted block">Année de publication</span>
-                        <span id="modal-year" class="font-serif text-xl font-bold text-burgundy-800">2019</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-[#fcfbf9] border border-academic-border">
-                        <span class="text-academic-muted block">Programme de numérisation</span>
-                        <span id="modal-program" class="font-semibold text-academic-text mt-1 block">Collection Érudit</span>
-                    </div>
-                </div>
-
-                <p id="modal-desc" class="text-sm text-academic-text leading-relaxed">
-                    Ce volume des <em>Cahiers des Dix</em> réunit les études annuelles présentées par les membres titulaires de la Société des Dix.
-                </p>
-
-                <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                    <a id="modal-erudit-link" href="https://www.erudit.org/fr/revues/cdd" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
-                        <i class="fa-solid fa-book-open text-gold-400"></i>
-                        <span>Lire le numéro sur Érudit</span>
-                    </a>
-                    <a href="https://societedesdix.com/index-generaux.html" class="py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-academic-text rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
-                        <i class="fa-solid fa-list-ol text-burgundy-800"></i>
-                        <span>Index généraux</span>
-                    </a>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- SCRIPTS JAVASCRIPT -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
-
-        // Données exactes extraites de https://societedesdix.com/les-cahiers-des-dix/resumes-des-numeros/
-        const CAHIERS_NUMEROS = [
-            { num: 79, year: 2026, id: "2026-n79-cdd010792" }, { num: 78, year: 2025, id: "2025-n78-cdd010027" }, 
-            { num: 77, year: 2023, id: "2023-n77-cdd07977" }, { num: 76, year: 2022, id: "2022-n76-cdd09281" }, { num: 75, year: 2021, id: "2021-n75-cdd06984" }, { num: 74, year: 2020, id: "2020-n74-cdd06065" },
-            { num: 73, year: 2019, id: "2019-n73-cdd05166" }, { num: 72, year: 2018, id: "2018-n72-cdd04333" }, { num: 71, year: 2017, id: "2017-n71-cdd03628" }, { num: 70, year: 2016, id: "2016-n70-cdd02912" },
-            { num: 69, year: 2015, id: "2015-n69-cdd02408" }, { num: 68, year: 2014, id: "2014-n68-cdd01774" }, { num: 67, year: 2013, id: "2013-n67-cdd01324" }, { num: 66, year: 2012, id: "2012-n66-cdd0527" },
-            { num: 65, year: 2011, id: "2011-n65-cdd5006028" }, { num: 64, year: 2010, id: "2010-n64-cdd4016" }, { num: 63, year: 2009, id: "2009-n63-cdd3869" }, { num: 62, year: 2008, id: "2008-n62-cdd3423" },
-            { num: 61, year: 2007, id: "2007-n61-cdd3633" }, { num: 60, year: 2006, id: "2006-n60-cdd4014" }, { num: 59, year: 2005, id: "2005-n59-cdd4013" }, { num: 58, year: 2004, id: "2004-n58-cdd5007879" },
-            { num: 57, year: 2003, id: "2003-n57-cdd5007928" }, { num: 56, year: 2002, id: "2002-n56-cdd5007923" }, { num: 55, year: 2001, id: "2001-n55-cdd5007918" }, { num: 54, year: 2000, id: "2000-n54-cdd0340" },
-            { num: 53, year: 1999, id: "1999-n53-cdd0339" }, { num: 52, year: 1997, id: "1997-n52-cdd0337" }, { num: 51, year: 1996, id: "1996-n51-cdd0336" }, 
-            { num: 50, year: 1995, id: "1995-n50-cdd0334" }, { num: 49, year: 1994, id: "1994-n49-cdd0573" },
-            { num: 48, year: 1993, id: "1993-n48-cdd0572" }, { num: 47, year: 1992, id: "1992-n47-cdd0571" }, { num: 46, year: 1991, id: "1991-n46-cdd0570" }, { num: 45, year: 1990, id: "1990-n45-cdd0569" },
-            { num: 44, year: 1989, id: "1989-n44-cdd0568" }, { num: 43, year: 1983, id: "1983-n43-cdd0567" }, { num: 42, year: 1979, id: "1979-n42-cdd0625" }, { num: 41, year: 1976, id: "1976-n41-cdd0624" },
-            { num: 40, year: 1975, id: "1975-n40-cdd0623" }, { num: 39, year: 1974, id: "1974-n39-cdd01428" }, { num: 38, year: 1973, id: "1973-n38-cdd01427" }, { num: 37, year: 1972, id: "1972-n37-cdd01426" },
-            { num: 36, year: 1971, id: "1971-n36-cdd01425" }, { num: 35, year: 1970, id: "1970-n35-cdd01424" }, { num: 34, year: 1969, id: "1969-n34-cdd06218" }, { num: 33, year: 1968, id: "1968-n33-cdd06219" },
-            { num: 32, year: 1967, id: "1967-n32-cdd06220" }, { num: 31, year: 1966, id: "1966-n31-cdd06221" }, { num: 30, year: 1965, id: "1965-n30-cdd06222" }, { num: 29, year: 1964, id: "1964-n29-cdd06232" },
-            { num: 28, year: 1963, id: "1963-n28-cdd06224" }, { num: 27, year: 1962, id: "1962-n27-cdd06225" }, { num: 26, year: 1961, id: "1961-n26-cdd06262" }, { num: 25, year: 1960, id: "1960-n25-cdd06240" },
-            { num: 24, year: 1959, id: "1959-n24-cdd06241" }, { num: 23, year: 1958, id: "1958-n23-cdd06242" }, { num: 22, year: 1957, id: "1957-n22-cdd06243" }, { num: 21, year: 1956, id: "1956-n21-cdd06244" },
-            { num: 20, year: 1955, id: "1955-n20-cdd06246" }, { num: 19, year: 1954, id: "1954-n19-cdd06248" }, { num: 18, year: 1953, id: "1953-n18-cdd06249" }, { num: 17, year: 1952, id: "1952-n17-cdd06250" },
-            { num: 16, year: 1951, id: "1951-n16-cdd06251" }, { num: 15, year: 1950, id: "1950-n15-cdd06253" }, { num: 14, year: 1949, id: "1949-n14-cdd06254" }, { num: 13, year: 1948, id: "1948-n13-cdd06255" },
-            { num: 12, year: 1947, id: "1947-n12-cdd06256" }, { num: 11, year: 1946, id: "1946-n11-cdd06257" }, { num: 10, year: 1945, id: "1945-n10-cdd06258" }, { num: 9, year: 1944, id: "1944-n9-cdd06259" },
-            { num: 8, year: 1943, id: "1943-n8-cdd06260" },  { num: 7, year: 1942, id: "1942-n7-cdd06261" },  { num: 6, year: 1941, id: "1941-n6-cdd06262" },  { num: 5, year: 1940, id: "1940-n5-cdd06159" },
-            { num: 4, year: 1939, id: "1939-n4-cdd06158" },  { num: 3, year: 1938, id: "1938-n3-cdd06157" },  { num: 2, year: 1937, id: "1937-n2-cdd06156" },  { num: 1, year: 1936, id: "1936-n1-cdd06129" } 
-        ];   
-
-        const ERUDIT_BASE_URL = "https://www.erudit.org/fr/revues/cdd";
-
-        // Index de chaque numéro inscrit dans CAHIERS_NUMEROS vers https://www.erudit.org/fr/revues/cdd/<id>/
-        const ERUDIT_INDEX_PAR_NUMERO = Object.fromEntries(
-            CAHIERS_NUMEROS.map(item => [item.num, `${ERUDIT_BASE_URL}/${item.id}/`])
-        );
-
-        function getEruditUrlForNumero(num) {
-            const found = CAHIERS_NUMEROS.find(item => item.num === num);
-            return ERUDIT_INDEX_PAR_NUMERO[num] || (found ? `${ERUDIT_BASE_URL}/${found.id}/` : `${ERUDIT_BASE_URL}/`);
-        }
-
-        function initQuickSelect() {
-            const select = document.getElementById('quick-select-numero');
-            if (!select) return;
-            CAHIERS_NUMEROS.forEach(item => {
-                const opt = document.createElement('option');
-                opt.value = getEruditUrlForNumero(item.num);
-                opt.textContent = `Numéro ${item.num} (${item.year})`;
-                select.appendChild(opt);
-            });
-        }
-
-        function scrollToDecade(decade) {
-            const target = document.getElementById(`decade-${decade}`);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function renderNumeros() {
-            const container = document.getElementById('numeros-container');
-            const decadeNav = document.getElementById('decade-nav');
-            const query = (document.getElementById('search-numero').value || '').trim().toLowerCase();
-
-            const list = CAHIERS_NUMEROS.filter(item => {
-                if (!query) return true;
-                const label = `numéro ${item.num} ${item.year} n°${item.num} no ${item.num}`.toLowerCase();
-                return label.includes(query);
-            });
-
-            if (list.length === 0) {
-                decadeNav.innerHTML = '';
-                container.innerHTML = `
-                    <div class="py-10 text-center border border-dashed border-academic-border rounded-xl bg-[#fcfbf9]">
-                        <p class="font-serif text-xl text-burgundy-800 font-semibold">Aucun numéro ne correspond à « ${query} »</p>
-                        <button onclick="document.getElementById('search-numero').value=''; renderNumeros();" class="mt-3 px-4 py-1.5 bg-burgundy-800 text-white text-xs font-semibold rounded-lg">
-                            Afficher tous les numéros
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            // Regroupement par décennie (ex: 2020, 2010, ..., 1930)
-            const groups = {};
-            list.forEach(item => {
-                const decade = Math.floor(item.year / 10) * 10;
-                if (!groups[decade]) groups[decade] = [];
-                groups[decade].push(item);
-            });
-
-            const decades = Object.keys(groups).map(Number).sort((a, b) => b - a);
-
-            decadeNav.innerHTML = decades.map(dec => `
-                <button onclick="scrollToDecade(${dec})" class="px-2.5 py-1 rounded-md text-xs font-semibold text-burgundy-800 hover:bg-burgundy-800 hover:text-white transition-colors">
-                    ${dec === 1930 ? '1936–1939' : `Années ${dec}`}
-                </button>
-            `).join('');
-
-            container.innerHTML = decades.map(dec => {
-                const items = groups[dec];
-                const heading = dec === 1930 ? '1936 – 1939' : `Années ${dec}`;
-                return `
-                    <div id="decade-${dec}" class="scroll-mt-20">
-                        <div class="flex items-baseline justify-between border-b border-academic-border pb-1.5 mb-2.5">
-                            <h3 class="font-serif text-xl font-bold text-burgundy-800">${heading}</h3>
-                            <span class="text-[11px] text-academic-muted">${items.length} volume${items.length > 1 ? 's' : ''}</span>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            ${items.map(item => {
-                                const eruditUrl = getEruditUrlForNumero(item.num);
-                                return `
-                                    <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" 
-                                       class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-academic-border bg-[#fcfbf9] hover:bg-burgundy-800 hover:border-burgundy-800 text-academic-text hover:text-white text-xs md:text-sm transition-colors group">
-                                        <span class="font-semibold">N<sup>o</sup> ${item.num}</span>
-                                        <span class="text-academic-muted group-hover:text-gold-400">(${item.year})</span>
-                                    </a>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function openNumeroModal(num, year) {
-            const isAnq = num <= 34;
-            document.getElementById('modal-title').innerText = `Numéro ${num}, ${year}`;
-            document.getElementById('modal-year').innerText = year;
-            document.getElementById('modal-badge').innerText = `Les Cahiers des Dix • N° ${num}`;
-            document.getElementById('modal-program').innerText = isAnq 
-                ? "Soutien de l'Assemblée nationale du Québec (M. François Paradis)" 
-                : "Mise en ligne intégrale sur Érudit";
-            document.getElementById('modal-desc').innerText = isAnq
-                ? `Le Numéro ${num} (${year}) fait partie des 34 premiers volumes historiques des Cahiers des Dix dont la numérisation et la mise en ligne sur Érudit ont été généreusement financées par le président de l'Assemblée nationale du Québec, M. François Paradis.`
-                : `Le Numéro ${num} (${year}) des Cahiers des Dix rassemble les communications et travaux historiques annuels des membres de la Société des Dix, accessibles en texte intégral sur la plateforme Érudit.`;
-
-            const modalEruditLink = document.getElementById('modal-erudit-link');
-            if (modalEruditLink) {
-                modalEruditLink.href = getEruditUrlForNumero(num);
-            }
-
-            const modal = document.getElementById('numero-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeNumeroModal() {
-            const modal = document.getElementById('numero-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function closeModalOnBackdrop(event) {
-            if (event.target.id === 'numero-modal') {
-                closeNumeroModal();
-            }
-        }
 
         function logPageVisit(pageName) {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
@@ -547,6 +403,10 @@ SOCIÉTÉ DES DIX
                 })
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            logPageVisit('Derniers numéros');
+        });
 
         /* Gestion du menu flottant dans le coin supérieur gauche */
         function openFloatingMenu() {
@@ -589,7 +449,6 @@ SOCIÉTÉ DES DIX
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeFloatingMenu();
-                closeNumeroModal();
             }
         });
 
@@ -613,10 +472,6 @@ SOCIÉTÉ DES DIX
                 horodateur.textContent = anneeCourante;
                 horodateur.setAttribute('datetime', anneeCourante);
             }
-
-            logPageVisit("Numéros numérisés (1936 à aujourd'hui)");
-            initQuickSelect();
-            renderNumeros();
         });
     </script>
 </body>
