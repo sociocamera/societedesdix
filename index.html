@@ -411,19 +411,18 @@ SOCIÉTÉ DES DIX
                                         <span>Toutes les vidéos</span>
                                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </a>
-                                    <!-- Boutons de contrôle carrousel -->
-                                    <div class="flex items-center gap-2 shrink-0">
-                                        <button onclick="scrollNetflixSlider(-1)" class="w-8 h-8 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Précédent">
-                                            <i class="fa-solid fa-chevron-left text-xs"></i>
-                                        </button>
-                                        <button onclick="scrollNetflixSlider(1)" class="w-8 h-8 rounded-full bg-white border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-sm" aria-label="Suivant">
-                                            <i class="fa-solid fa-chevron-right text-xs"></i>
-                                        </button>
-                                    </div>
                                 </div>
 
-                                <!-- Carrousel horizontal à partir de la 2e vidéo -->
-                                <div id="netflix-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1 flex-1 items-stretch"></div>
+                                <!-- Carrousel horizontal à partir de la 2e vidéo avec boutons aux extrémités gauche et droite -->
+                                <div class="relative flex-1 flex items-center">
+                                    <button onclick="scrollNetflixSlider(-1)" class="w-9 h-9 rounded-full bg-white/95 border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-md absolute left-0 top-1/2 -translate-y-1/2 z-10" aria-label="Précédent">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <div id="netflix-slider" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-5 flex-1 items-stretch"></div>
+                                    <button onclick="scrollNetflixSlider(1)" class="w-9 h-9 rounded-full bg-white/95 border border-academic-border hover:bg-burgundy-800 hover:text-white flex items-center justify-center transition-colors shadow-md absolute right-0 top-1/2 -translate-y-1/2 z-10" aria-label="Suivant">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -881,15 +880,21 @@ SOCIÉTÉ DES DIX
         ];
 
         const inlineEndTimers = {};
+        let currentFeaturedIndex = 0;
 
         function appendAutoplay(url) {
             if (!url) return '';
             return url + (url.includes('?') ? '&autoplay=1' : '?autoplay=1');
         }
 
-        function getThumbnailMarkup(video, index) {
+        function getThumbnailMarkup(video, index, isFeatured = false) {
+            const clickHandler = isFeatured ? `playInlineVideo(${index})` : `playInFeaturedBox(${index})`;
+            const ariaLabel = isFeatured
+                ? `Lire la vidéo ${video.cardTitle} dans la vignette`
+                : `Lire la vidéo ${video.cardTitle} dans la case de gauche`;
+
             return `
-                <div onclick="playInlineVideo(${index})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInlineVideo(${index});}" aria-label="Lire la vidéo ${video.cardTitle} dans la vignette" class="w-full h-full cursor-pointer relative">
+                <div onclick="${clickHandler}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${clickHandler};}" aria-label="${ariaLabel}" class="w-full h-full cursor-pointer relative">
                     <div class="absolute inset-0 bg-cover bg-center opacity-85 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" style="background-image: url('${video.thumbnail}');"></div>
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
                     <div class="absolute inset-0 flex items-center justify-center">
@@ -915,18 +920,21 @@ SOCIÉTÉ DES DIX
             const synopsisClasses = isFeatured
                 ? 'text-xs text-academic-muted leading-relaxed mt-1.5'
                 : 'text-[11px] text-academic-muted line-clamp-2 mt-1';
+            const mediaId = isFeatured ? 'media-featured' : `media-${video.id}`;
+            const cardId = isFeatured ? 'card-featured' : `card-${video.id}`;
+            const clickHandler = isFeatured ? `playInlineVideo(${index})` : `playInFeaturedBox(${index})`;
 
             return `
-                <article id="card-${video.id}" class="${cardClasses}">
+                <article id="${cardId}" class="${cardClasses}">
                     <div>
                         <!-- Zone Vignette / Lecteur Inline -->
-                        <div id="media-${video.id}" class="relative ${mediaHeight} bg-gray-900 overflow-hidden">
-                            ${getThumbnailMarkup(video, index)}
+                        <div id="${mediaId}" class="relative ${mediaHeight} bg-gray-900 overflow-hidden">
+                            ${getThumbnailMarkup(video, index, isFeatured)}
                         </div>
 
                         <!-- Informations textuelles -->
                         <div class="p-4 space-y-1.5">
-                            <h4 onclick="playInlineVideo(${index})" class="${titleClasses}" title="${video.cardTitle}">
+                            <h4 onclick="${clickHandler}" class="${titleClasses}" title="${video.cardTitle}">
                                 ${video.cardTitle}
                             </h4>
                             <p class="text-xs text-gray-500">${video.subtitle}</p>
@@ -937,12 +945,33 @@ SOCIÉTÉ DES DIX
             `;
         }
 
-        function renderVideoSlider() {
+        function renderFeaturedCard(index, autoplay = false) {
             const featuredContainer = document.getElementById('featured-video-container');
+            const video = VIDEOS_DIX[index];
+            if (!featuredContainer || !video) return;
+
+            Object.keys(inlineEndTimers).forEach((key) => {
+                clearTimeout(inlineEndTimers[key]);
+                delete inlineEndTimers[key];
+            });
+
+            currentFeaturedIndex = index;
+            featuredContainer.innerHTML = buildVideoCardMarkup(video, index, true);
+
+            if (autoplay) {
+                playInlineVideo(index);
+            }
+        }
+
+        function playInFeaturedBox(index) {
+            renderFeaturedCard(index, true);
+        }
+
+        function renderVideoSlider() {
             const slider = document.getElementById('netflix-slider');
 
-            if (featuredContainer && VIDEOS_DIX.length > 0) {
-                featuredContainer.innerHTML = buildVideoCardMarkup(VIDEOS_DIX[0], 0, true);
+            if (VIDEOS_DIX.length > 0) {
+                renderFeaturedCard(0, false);
             }
 
             if (slider) {
@@ -961,20 +990,18 @@ SOCIÉTÉ DES DIX
                 delete inlineEndTimers[video.id];
             }
 
-            const mediaEl = document.getElementById(`media-${video.id}`);
+            const mediaEl = document.getElementById('media-featured');
             if (mediaEl) {
                 mediaEl.dataset.playing = 'false';
-                mediaEl.innerHTML = getThumbnailMarkup(video, index);
+                mediaEl.innerHTML = getThumbnailMarkup(video, index, true);
             }
         }
 
         function stopAllInlineVideos() {
-            VIDEOS_DIX.forEach((video, index) => {
-                const mediaEl = document.getElementById(`media-${video.id}`);
-                if (mediaEl && mediaEl.dataset.playing === 'true') {
-                    restoreThumbnail(index);
-                }
-            });
+            const mediaEl = document.getElementById('media-featured');
+            if (mediaEl && mediaEl.dataset.playing === 'true') {
+                restoreThumbnail(currentFeaturedIndex);
+            }
         }
 
         /* Écoute la fin de lecture lorsque le lecteur intégré envoie un message standard (ended / stateChange = 0) */
@@ -997,28 +1024,27 @@ SOCIÉTÉ DES DIX
 
             if (!isEnded) return;
 
-            VIDEOS_DIX.forEach((video, index) => {
-                const mediaEl = document.getElementById(`media-${video.id}`);
-                if (!mediaEl || mediaEl.dataset.playing !== 'true') return;
-                const iframe = mediaEl.querySelector('iframe');
-                if (iframe && (!event.source || iframe.contentWindow === event.source)) {
-                    restoreThumbnail(index);
-                }
-            });
+            const mediaEl = document.getElementById('media-featured');
+            if (!mediaEl || mediaEl.dataset.playing !== 'true') return;
+            const iframe = mediaEl.querySelector('iframe');
+            if (iframe && (!event.source || iframe.contentWindow === event.source)) {
+                restoreThumbnail(currentFeaturedIndex);
+            }
         });
 
         function playInlineVideo(index) {
             const video = VIDEOS_DIX[index];
             if (!video) return;
 
-            const mediaEl = document.getElementById(`media-${video.id}`);
+            if (currentFeaturedIndex !== index) {
+                renderFeaturedCard(index, false);
+            }
+
+            const mediaEl = document.getElementById('media-featured');
             if (!mediaEl) return;
 
             // Si cette vignette joue déjà, ne pas la recharger
             if (mediaEl.dataset.playing === 'true') return;
-
-            // Arrêter toute autre vidéo en cours de lecture dans le slider
-            stopAllInlineVideos();
 
             mediaEl.dataset.playing = 'true';
             mediaEl.innerHTML = `
