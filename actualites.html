@@ -3,17 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actualités Société des Dix</title>
+    <title>Société des Dix</title>
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts Google : Cormorant Garamond & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome 6.4.0 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <script>
         tailwind.config = {
@@ -49,11 +48,42 @@
         }
     </script>
     <style>
+        /* Protection explicite de Font Awesome 6 contre tout écrasement CSS externe */
+        i.fa-solid,
+        i.fas {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 900 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        i.fa-regular,
+        i.far {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        i.fa-brands,
+        i.fab {
+            font-family: "Font Awesome 6 Brands" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
         .academic-shadow {
             box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
         }
 
-        /* Animation de transition douce pour les vues */
+        /* Animation de transition douce */
         .fade-in {
             animation: fadeIn 0.3s ease-in-out forwards;
         }
@@ -63,101 +93,110 @@
         }
     </style>
 </head>
-<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+<body class="min-h-full font-sans text-academic-text bg-academic-bg flex flex-col antialiased">
 
-    <!-- MENU FLOTTANT À DÉPLOYER DANS LE COIN SUPÉRIEUR GAUCHE -->
-    <div id="floating-menu-container" class="fixed top-3 left-4 z-40">
-        <!-- Bouton déclencheur du menu flottant -->
-        <button id="floating-menu-btn" onclick="toggleFloatingMenu()" aria-expanded="false" aria-label="Ouvrir le menu de navigation" class="h-10 px-3.5 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2.5 text-sm font-medium">
-            <i id="floating-menu-icon" class="fa-solid fa-bars text-base"></i>
-            <span class="hidden sm:inline font-serif font-bold tracking-wide text-base">Menu</span>
+    <!-- ARRIÈRE-PLAN ASSOMBRI LORSQUE LE MENU FLOTTANT EST OUVERT -->
+    <div id="floating-menu-backdrop" onclick="closeFloatingMenu()" class="fixed inset-0 bg-black/25 backdrop-blur-[1px] z-30 hidden transition-opacity"></div>
+
+    <!-- MENU FLOTTANT DÉPLOYABLE DANS LE COIN SUPÉRIEUR GAUCHE -->
+    <div id="floating-menu-wrapper" class="fixed top-2.5 left-3 sm:left-4 z-40">
+        <!-- Bouton déclencheur flottant -->
+        <button id="floating-menu-toggle" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floating-menu-panel" aria-label="Ouvrir le menu de navigation" class="h-11 px-3.5 bg-white/95 hover:bg-burgundy-50 backdrop-blur-md border border-academic-border hover:border-burgundy-300 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2.5 text-burgundy-800">
+            <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png" alt="" class="w-6 h-6 rounded-full object-cover">
+            <i id="floating-menu-icon" class="fa-solid fa-bars text-sm"></i>
+            <span class="text-xs font-semibold tracking-wide hidden sm:inline">Menu</span>
         </button>
 
-        <!-- Panneau du menu flottant -->
-        <aside id="floating-menu-panel" class="hidden mt-2 w-80 bg-white border border-academic-border rounded-2xl shadow-2xl flex flex-col justify-between max-h-[calc(100vh-4.5rem)] overflow-hidden transition-all duration-300">
+        <!-- Panneau flottant déployable -->
+        <aside id="floating-menu-panel" class="hidden mt-2 w-[calc(100vw-1.5rem)] max-w-xs sm:w-80 bg-white border border-academic-border rounded-2xl shadow-2xl flex flex-col justify-between overflow-hidden max-h-[calc(100vh-4.5rem)]">
             
-            <!-- Haut du Menu : Logo & En-tête -->
-            <div class="flex flex-col overflow-hidden">
-                <!-- Branding / Logo -->
-                <div class="p-5 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb] relative">
-                    <button onclick="toggleFloatingMenu()" aria-label="Fermer le menu" class="absolute top-3 right-3 text-gray-400 hover:text-burgundy-800 w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                    <a href="https://societedesdix.com" title="Accueil - Société des Dix">
-                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/logo-societe-des-dix.png" 
-                             alt="Logo Société des Dix" 
-                             class="w-20 h-20 rounded-full object-cover mb-2.5 shadow-md transition-transform hover:scale-105">
-                    </a>
-                    <h1 class="font-serif text-xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+            <!-- En-tête du menu flottant : Logo & Titre -->
+            <div class="p-4 border-b border-academic-border flex items-center gap-3.5 bg-[#fdfcfb] shrink-0">
+                <a href="https://societedesdix.com" title="Accueil - Société des Dix" class="shrink-0">
+                    <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/logo-societe-des-dix.png" 
+                         alt="Logo Société des Dix" 
+                         class="w-14 h-14 rounded-full object-cover shadow-sm transition-transform hover:scale-105">
+                </a>
+                <div class="text-left min-w-0">
+                    <h2 class="font-serif text-xl font-bold tracking-tight text-burgundy-800 leading-tight">Société des Dix</h2>
                     <p class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold mt-0.5">Depuis 1935</p>
-                    <div class="w-12 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+                    <div class="w-10 h-0.5 bg-gold-400 mt-1.5 opacity-60"></div>
                 </div>
-
-                <!-- Navigation Principale -->
-                <nav class="p-3 overflow-y-auto space-y-1 text-sm">
-                    <!-- Accueil -->
-                    <a href="https://societedesdix.com" aria-pressed="false" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium transition-colors text-gray-700 hover:bg-gray-50 hover:text-burgundy-800">
-                        <i class="fa-solid fa-house w-5 text-center text-gray-500"></i>
-                        <span>Accueil</span>
-                    </a>
-
-                    <!-- Menu Déroulant: Société des Dix -->
-                    <div class="space-y-1">
-                        <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
-                                <span>Société des Dix</span>
-                            </div>
-                            <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                        </button>
-                        <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                            <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                            <a href="https://societedesdix.com/dix-fauteuils.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
-                            <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
-                            <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                            <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
-                        </div>
-                    </div>
-
-                    <!-- Menu Déroulant: Les Cahiers des Dix -->
-                    <div class="space-y-1">
-                        <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
-                                <span>Les Cahiers des Dix</span>
-                            </div>
-                            <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                        </button>
-                        <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                            <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
-                            <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
-                            <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-1.5 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
-                        </div>
-                    </div>
-
-                    <!-- La recherche des Dix -->
-                    <a href="https://societedesdix.com/recherche-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <i class="fa-solid fa-feather-pointed w-5 text-center text-gray-500"></i>
-                        <span>La recherche des Dix</span>
-                    </a>
-
-                    <!-- Événements -->
-                    <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
-                        <span>Événements</span>
-                    </a>
-
-                    <!-- Vidéos -->
-                    <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
-                        <span>Vidéos</span>
-                    </a>
-
-
-                </nav>
             </div>
 
-            <!-- Bas du Menu : Bouton Nous rejoindre -->
+            <!-- Navigation Principale -->
+            <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
+                <!-- Liens directs -->
+                <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
+                    <span>Historique</span>
+                </a>
+
+                <div class="flex items-center justify-between gap-2 rounded-lg hover:bg-gray-50 pr-3.5 group transition-colors">
+                    <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 flex items-center gap-3 px-3.5 py-2.5 font-medium text-gray-700 group-hover:text-burgundy-800 transition-colors">
+                        <i class="fa-solid fa-chair w-5 text-center text-gray-500"></i>
+                        <span>Membres actuels</span>
+                    </a>
+                    <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
+                </div>
+
+                <a href="https://societedesdix.com/membres-emerites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-user-graduate w-5 text-center text-gray-500"></i>
+                    <span>Membres émérites</span>
+                </a>
+
+                <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-trophy w-5 text-center text-gray-500"></i>
+                    <span>Prix des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-people-group w-5 text-center text-gray-500"></i>
+                    <span>Amis des Dix</span>
+                </a>
+
+                <!-- Sous-menu déroulant Cahiers des Dix -->
+                <div>
+                    <button type="button" onclick="toggleSubmenu('submenu-cahiers')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-open w-5 text-center text-gray-500"></i>
+                            <span>Cahiers des Dix</span>
+                        </span>
+                        <i id="submenu-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="submenu-cahiers" class="hidden pl-4 mt-1 space-y-1">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Commander</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-box-archive w-5 text-center text-gray-500"></i>
+                            <span>Consulter en ligne</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-list-ol w-5 text-center text-gray-500"></i>
+                            <span>Index généraux</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/actualites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Actualités</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+            </nav>
+
+            <!-- Bas du menu flottant : Bouton Nous rejoindre -->
             <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb] shrink-0">
                 <a href="https://societedesdix.com/contacter.html" class="w-full py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
                     <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
@@ -167,27 +206,29 @@
         </aside>
     </div>
 
-    <!-- ZONE DE CONTENU PRINCIPALE -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <!-- ZONE DE CONTENU PRINCIPALE PLEINE LARGEUR -->
+    <div class="flex-1 flex flex-col min-h-screen w-full">
         
-        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
-        <header class="h-16 bg-white border-b border-academic-border pl-28 sm:pl-32 pr-8 flex items-center justify-between shrink-0 shadow-sm z-20">
-            <div class="flex items-center gap-4">
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) avec dégagement élargi à gauche pour le bouton flottant -->
+        <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-28 sm:pl-36 md:pl-40 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-3 min-w-0">
               <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
 SOCIÉTÉ DES DIX
                 </span></a>
             </div>
 
-            <!-- Actions du Header -->
-            <div class="flex items-center gap-3">
-                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+            <!-- Actions du Header adaptées mobile, tablette et ordinateur -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
                     <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
-                    <span>Soutenir la recherche des Dix</span>
+                    <span class="hidden md:inline">Soutenir la recherche des Dix</span>
+                    <span class="hidden sm:inline md:hidden">Soutenir</span>
                 </a>
 
-                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                <a href="https://societedesdix.com/contacter.html" title="Contact et abonnement" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
                     <i class="fa-solid fa-envelope text-gold-400"></i>
-                    <span>Contact et abonnement</span>
+                    <span class="hidden md:inline">Contact et abonnement</span>
+                    <span class="hidden sm:inline md:hidden">Contact</span>
                 </a>
             </div>
         </header>
@@ -410,6 +451,7 @@ SOCIÉTÉ DES DIX
                 </div>
             </section>
         </main>
+
     </div>
 
     <!-- SCRIPTS JAVASCRIPT -->
@@ -437,77 +479,6 @@ SOCIÉTÉ DES DIX
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
-        function handleHashNavigation() {
-            const hash = window.location.hash ? window.location.hash.substring(1).toLowerCase() : '';
-            if (hash && articleTitles[hash]) {
-                const details = document.getElementById(hash + '-details');
-                const articleEl = document.getElementById(hash);
-                if (details && details.classList.contains('hidden')) {
-                    toggleArticle(hash);
-                }
-                if (articleEl) {
-                    articleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            logPageVisit('Accueil');
-            handleHashNavigation();
-        });
-
-        window.addEventListener('hashchange', handleHashNavigation);
-
-        function toggleFloatingMenu() {
-            const panel = document.getElementById('floating-menu-panel');
-            const btn = document.getElementById('floating-menu-btn');
-            const icon = document.getElementById('floating-menu-icon');
-
-            if (panel.classList.contains('hidden')) {
-                panel.classList.remove('hidden');
-                btn.setAttribute('aria-expanded', 'true');
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                panel.classList.add('hidden');
-                btn.setAttribute('aria-expanded', 'false');
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            }
-        }
-
-        document.addEventListener('click', (e) => {
-            const container = document.getElementById('floating-menu-container');
-            const panel = document.getElementById('floating-menu-panel');
-            const btn = document.getElementById('floating-menu-btn');
-            const icon = document.getElementById('floating-menu-icon');
-
-            if (!panel.classList.contains('hidden') && !container.contains(e.target)) {
-                panel.classList.add('hidden');
-                btn.setAttribute('aria-expanded', 'false');
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        function toggleSubmenu(id) {
-            const submenu = document.getElementById(id);
-            const icon = document.getElementById(id + '-icon');
-            
-            if (submenu.classList.contains('hidden')) {
-                submenu.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                submenu.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
-        }
-
-        function setPageTitle(pageTitle) {
-            document.getElementById('current-page-title').innerText = pageTitle;
-            logPageVisit(pageTitle);
-        }
-
         const articleTitles = {
             palomino: 'Article : Cartographier la Nouvelle-France',
             savoie: 'Article : Nomination de Chantal Savoie',
@@ -528,6 +499,90 @@ SOCIÉTÉ DES DIX
                 label.innerHTML = 'Afficher le communiqué &rarr;';
             }
         }
+
+        function handleHashNavigation() {
+            const hash = window.location.hash ? window.location.hash.substring(1).toLowerCase() : '';
+            if (hash && articleTitles[hash]) {
+                const details = document.getElementById(hash + '-details');
+                const articleEl = document.getElementById(hash);
+                if (details && details.classList.contains('hidden')) {
+                    toggleArticle(hash);
+                }
+                if (articleEl) {
+                    articleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        /* Gestion du menu flottant dans le coin supérieur gauche */
+        function openFloatingMenu() {
+            const panel = document.getElementById('floating-menu-panel');
+            const backdrop = document.getElementById('floating-menu-backdrop');
+            const toggleBtn = document.getElementById('floating-menu-toggle');
+            const icon = document.getElementById('floating-menu-icon');
+
+            panel.classList.remove('hidden');
+            panel.classList.add('fade-in');
+            backdrop.classList.remove('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-xmark');
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floating-menu-panel');
+            const backdrop = document.getElementById('floating-menu-backdrop');
+            const toggleBtn = document.getElementById('floating-menu-toggle');
+            const icon = document.getElementById('floating-menu-icon');
+
+            panel.classList.add('hidden');
+            panel.classList.remove('fade-in');
+            backdrop.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars');
+        }
+
+        function toggleFloatingMenu() {
+            const panel = document.getElementById('floating-menu-panel');
+            if (panel.classList.contains('hidden')) {
+                openFloatingMenu();
+            } else {
+                closeFloatingMenu();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFloatingMenu();
+            }
+        });
+
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const horodateur = document.getElementById('horodateur-annee-societe');
+            if (horodateur) {
+                const anneeCourante = String(new Date().getFullYear());
+                horodateur.textContent = anneeCourante;
+                horodateur.setAttribute('datetime', anneeCourante);
+            }
+            logPageVisit('Actualités');
+            handleHashNavigation();
+        });
+
+        window.addEventListener('hashchange', handleHashNavigation);
     </script>
 </body>
 </html>
