@@ -60,6 +60,51 @@
             transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
         }
     
+
+        /* Liste arborescente pour les publications */
+        .fauteuil-tree {
+            position: relative;
+            list-style: none;
+            margin: 0.35rem 0 0.25rem 0.45rem;
+            padding: 0.15rem 0 0 1.15rem;
+        }
+        .fauteuil-tree::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0.65rem;
+            left: 0;
+            width: 1px;
+            background-color: #d4af37;
+            opacity: 0.75;
+        }
+        .fauteuil-tree li {
+            position: relative;
+            padding: 0.18rem 0;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            color: #4a4745;
+        }
+        .fauteuil-tree li::before {
+            content: "";
+            position: absolute;
+            top: 0.85em;
+            left: -1.15rem;
+            width: 0.85rem;
+            height: 1px;
+            background-color: #d4af37;
+            opacity: 0.75;
+        }
+        .fauteuil-tree li::after {
+            content: "";
+            position: absolute;
+            top: calc(0.85em - 2px);
+            left: -0.35rem;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background-color: #8b2035;
+        }
     </style>
 </head>
 <body class="min-h-full font-sans text-academic-text bg-academic-bg flex flex-col antialiased">
@@ -85,69 +130,84 @@
                 </div>
             </div>
 
+
+
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
-                <a href="https://societedesdix.com/" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-gray-700 hover:bg-gray-50">
-                    <i class="fa-solid fa-house w-5 text-center text-gray-500"></i>
-                    <span>Accueil</span>
+                <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
+                    <span>Historique</span>
                 </a>
 
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-building-columns w-5 text-center text-burgundy-800"></i>
-                            <span>Société des Dix</span>
-                        </div>
-                        <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 transition-transform rotate-180"></i>
-                    </button>
-                    <div id="sub-societe" class="pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                        <div class="flex items-center justify-between gap-2 rounded hover:bg-gray-100 pr-2 group">
-                            <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 text-left py-2 px-2.5 text-gray-600 group-hover:text-burgundy-800">La Société des Dix</a>
-                            <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0">2026</time>
-                        </div>
-                        <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded-r font-semibold text-burgundy-800 bg-burgundy-50 border-l-4 border-burgundy-800">Membres émérites et associés</a>
-                        <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                        <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
-                    </div>
+                <div class="flex items-center justify-between gap-2 rounded-lg hover:bg-gray-50 pr-3.5 group transition-colors">
+                    <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 flex items-center gap-3 px-3.5 py-2.5 font-medium text-gray-700 group-hover:text-burgundy-800 transition-colors">
+                        <i class="fa-solid fa-chair w-5 text-center text-gray-500"></i>
+                        <span>Membres actuels</span>
+                    </a>
+                    <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
                 </div>
 
-                <div class="space-y-1">
-                    <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-3">
+                <a href="https://societedesdix.com/membres-emerites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-user-graduate w-5 text-center text-gray-500"></i>
+                    <span>Membres émérites</span>
+                </a>
+
+                <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-trophy w-5 text-center text-gray-500"></i>
+                    <span>Prix des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-people-group w-5 text-center text-gray-500"></i>
+                    <span>Amis des Dix</span>
+                </a>
+
+                <!-- Sous-menu déroulant Cahiers des Dix -->
+                <div>
+                    <button type="button" onclick="toggleSubmenu('submenu-cahiers')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-open w-5 text-center text-gray-500"></i>
+                            <span>Cahiers des Dix</span>
+                        </span>
+                        <i id="submenu-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="submenu-cahiers" class="hidden pl-4 mt-1 space-y-1">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
                             <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
-                            <span>Les Cahiers des Dix</span>
-                        </div>
-                        <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="sub-cahiers" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                        <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Derniers numéros</a>
-                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">1936 à aujourd'hui</a>
-                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
+                            <span>Commander</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-box-archive w-5 text-center text-gray-500"></i>
+                            <span>Consulter en ligne</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-list-ol w-5 text-center text-gray-500"></i>
+                            <span>Index généraux</span>
+                        </a>
                     </div>
                 </div>
 
-                <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                <!-- Événements -->
+                <a href="https://societedesdix.com/actualites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
-                    <span>Événements</span>
+                    <span>Actualités</span>
                 </a>
 
+                <!-- Vidéos -->
                 <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
 
-                <a href="https://societedesdix.com/contacter.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                    <i class="fa-solid fa-envelope w-5 text-center text-gray-500"></i>
-                    <span>Nous joindre</span>
-                </a>
+
             </nav>
 
             <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb] shrink-0">
                 <a href="https://societedesdix.com/contacter.html" class="w-full py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
                     <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
-                    <span>Nous rejoindre</span>
+                    <span>Nous joindre</span>
                 </a>
-                <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
             </div>
         </aside>
     </div>
@@ -181,25 +241,10 @@ SOCIÉTÉ DES DIX
                 <!-- En-tête introductif compact -->
                 <div class="bg-white rounded-xl border border-academic-border px-6 py-4 academic-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-4 shrink-0">
                     <div>
-                        <h2 class="font-serif text-2xl font-bold text-burgundy-800 mt-1">
-                            Membres émérites et associés
+                        <h2 class="font-serif text-2xl font-bold text-burgundy-800 mt-1 flex items-center gap-2.5">
+                            <i class="fa-solid fa-award text-gold-600"></i>
+                            <span>Membres émérites et associés</span>
                         </h2>
-                    </div>
-
-                    <!-- Filtres par pôle disciplinaire -->
-                    <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <button onclick="filterDomain('all')" id="btn-filter-all" class="domain-btn px-3 py-1.5 rounded-full font-semibold bg-burgundy-800 text-white shadow-sm transition-all">
-                            Tous (12)
-                        </button>
-                        <button onclick="filterDomain('sociologie')" id="btn-filter-sociologie" class="domain-btn px-3 py-1.5 rounded-full font-medium bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-users-viewfinder text-amber-700"></i> Société & Politique
-                        </button>
-                        <button onclick="filterDomain('arts')" id="btn-filter-arts" class="domain-btn px-3 py-1.5 rounded-full font-medium bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-palette text-emerald-700"></i> Arts, Musique & Patrimoine
-                        </button>
-                        <button onclick="filterDomain('lettres')" id="btn-filter-lettres" class="domain-btn px-3 py-1.5 rounded-full font-medium bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-feather-pointed text-indigo-700"></i> Littérature & Idées
-                        </button>
                     </div>
                 </div>
 
@@ -228,15 +273,7 @@ SOCIÉTÉ DES DIX
                             <g id="concept-lines"></g>
                         </svg>
 
-                        <!-- Étiquettes contextuelles des pôles infographiques -->
-                        <div class="relative z-10 p-4 flex justify-between items-start pointer-events-none text-[11px] font-semibold">
 
-                            <!-- Case dynamique affichant la catégorie du membre émérite survolé -->
-                            <div id="map-active-category-badge" class="bg-amber-50/95 backdrop-blur-sm border border-amber-200/90 text-amber-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300">
-                                <i class="fa-solid fa-users-viewfinder text-amber-700"></i>
-                                <span>Catégorie : Société & Politique</span>
-                            </div>
-                        </div>
 
                         <!-- NŒUD CENTRAL : SOCIÉTÉ DES DIX -->
                         <div style="left: 50%; top: 50%;" class="absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center pointer-events-none">
@@ -251,93 +288,51 @@ SOCIÉTÉ DES DIX
 
                         <!-- Légende infographique en bas de carte -->
                         <div class="relative z-10 px-4 py-2.5 bg-white/90 backdrop-blur-sm border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-academic-muted">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-gold-400 inline-block"></span>
-                                <span>Chaque icône satellite symbolise l'objet d'étude ou le contexte du chercheur</span>
-                            </div>
-                            <span class="font-serif italic text-burgundy-800 font-semibold">12 figures d'érudition</span>
                         </div>
                     </div>
 
                     <!-- COLONNE DROITE : CASE BIOGRAPHIE DYNAMIQUE (4/12) -->
-                    <div class="lg:col-span-4 bg-white rounded-2xl border border-academic-border academic-shadow flex flex-col overflow-hidden h-full max-h-[620px]">
-                        
-                        <!-- En-tête visuel de la fiche biographique -->
-                        <div class="p-4 sm:p-5 bg-[#fdfcfb] border-b border-academic-border shrink-0">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span id="bio-card-badge" class="bg-burgundy-800 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm border border-gold-400/40">
-                                        Membre émérite
-                                    </span>
-                                    <span id="bio-card-domain-pill" class="bg-amber-50 text-amber-900 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-200 flex items-center gap-1">
-                                        <i class="fa-solid fa-users-viewfinder text-amber-700"></i>
-                                        <span>Société & Politique</span>
-                                    </span>
-                                </div>
-                                <div id="bio-card-infographic" class="w-8 h-8 rounded-lg bg-white border border-gold-400 shadow-sm flex items-center justify-center text-burgundy-800 text-sm shrink-0" title="Objet / Contexte de recherche">
-                                    <i class="fa-solid fa-chart-line"></i>
-                                </div>
+                    <aside id="biographie-panel" aria-live="polite" class="lg:col-span-4 bg-[#fcfbf9] rounded-2xl border border-academic-border p-6 shadow-sm flex flex-col justify-between min-h-[540px] overflow-hidden">
+                        <div id="bio-scroll-container" class="space-y-4 flex-1 min-h-0 pr-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="bio-contexte-tag" class="text-[11px] font-medium text-academic-muted bg-white border border-academic-border px-2.5 py-0.5 rounded-full">
+                                    De 2007 à 2026
+                                </span>
                             </div>
 
-                            <div class="flex items-center justify-between gap-3.5">
-                                <div class="min-w-0 flex-1">
-                                    <p id="bio-card-context-label" class="text-[10px] text-gold-600 font-semibold tracking-wide uppercase leading-snug mb-1">
-                                        Sociologie • Tendances sociales
-                                    </p>
-                                    <h3 id="bio-card-name" class="font-serif text-2xl sm:text-[26px] font-bold text-burgundy-800 leading-tight">
+                            <div class="flex items-center gap-4 pt-1">
+                                <div>
+                                    <h3 id="bio-nom" class="font-serif text-2xl font-bold text-burgundy-800 leading-tight">
                                         Simon Langlois
                                     </h3>
-                                </div>
-                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-gray-100 border-2 border-gold-400/60 shadow-md overflow-hidden shrink-0">
-                                    <img id="bio-card-img" src="https://lh3.googleusercontent.com/d/1_K6Jr0IQ27ugIsbHyqKNPxajcWI6qi9J" alt="Simon Langlois" class="w-full h-full object-cover object-top transition-all duration-300">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Corps de la biographie -->
-                        <div id="bio-scroll-body" class="p-6 flex-1 flex flex-col justify-between overflow-y-auto space-y-5">
-                            <div class="space-y-4">
-                                <!-- Encadré infographique des objets / contextes clés -->
-                                <div class="bg-[#fdfcfb] border border-academic-border rounded-xl p-3.5 flex items-center gap-3.5">
-                                    <div id="bio-context-icon-box" class="w-11 h-11 rounded-lg bg-burgundy-50 text-burgundy-800 border border-burgundy-200 flex items-center justify-center text-lg shrink-0">
-                                        <i class="fa-solid fa-chart-line"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-[10px] uppercase tracking-wider font-bold text-gold-600">Contexte & Objets d'érudition</div>
-                                        <div id="bio-context-objects" class="text-xs font-semibold text-gray-800 mt-0.5">
-                                            Mutations sociales, comparaisons internationales, archives de la Nouvelle-France
+                                    <div id="bio-discipline" class="text-xs font-medium text-gold-600 mt-0.5">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span id="bio-statut-label">Membre émérite</span>
+                                            <span>•</span>
+                                            <span id="bio-fauteuil-toggle" role="button" tabindex="0" onclick="basculerHistoriqueFauteuil()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerHistoriqueFauteuil();}" aria-expanded="false" class="inline-flex items-center gap-1 cursor-pointer select-none hover:text-burgundy-800 transition-colors">
+                                                <span id="bio-fauteuil-label">Fauteuil # 1</span>
+                                                <i id="bio-fauteuil-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                                            </span>
+                                            <span class="text-gray-700">•</span>
+                                            <span id="publications-toggle" role="button" tabindex="0" onclick="basculerAffichagePublications()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerAffichagePublications();}" aria-expanded="false" aria-controls="publications-contenu" class="inline-flex items-center gap-1 cursor-pointer select-none text-gray-700 hover:text-burgundy-800 transition-colors">
+                                                <span>Publications</span>
+                                                <i id="publications-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                                            </span>
                                         </div>
+                                        <div id="bio-fauteuil-history-container"></div>
+                                        <div id="publications-contenu" class="hidden"></div>
                                     </div>
                                 </div>
-
-                                <div class="w-12 h-0.5 bg-gold-400"></div>
-
-                                <!-- Texte biographique -->
-                                <div id="bio-card-text-container" class="text-sm text-gray-700 leading-relaxed text-justify">
-                                    <p id="bio-card-text" class="inline"></p>
-                                    <button id="bio-toggle-btn" onclick="toggleBioExpand()" class="hidden ml-1.5 text-burgundy-800 hover:text-burgundy-900 font-semibold underline underline-offset-2 text-xs cursor-pointer transition-colors">
-                                        Afficher plus...
-                                    </button>
-                                    <p class="mt-3 text-[11px] italic text-academic-muted text-left">
-                                        Sources : Université ou institution d'attache, encyclopédies spécialisées, Wikipedia
-                                    </p>
-                                </div>
-
                             </div>
 
-                            <!-- Pied de la fiche avec horodateur annuel dynamique -->
-                            <div class="pt-4 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                                <span class="flex items-center gap-1.5">
-                                    <i class="fa-solid fa-award text-gold-500"></i>
-                                    Société des Dix &copy; <span class="current-year"></span>
-                                </span>
-                                <span id="bio-card-index" class="font-mono text-[11px] bg-gray-100 px-2 py-0.5 rounded text-gray-600">
-                                    Membre 01 / 12
-                                </span>
+                            <div class="w-14 h-0.5 bg-gold-400"></div>
+
+                            <div id="bio-texte" class="text-sm text-gray-700 leading-relaxed space-y-3 text-justify">
+                                <!-- Injecté dynamiquement -->
                             </div>
                         </div>
 
-                    </div>
+                    </aside>
 
                 </div>
             </div>
@@ -366,6 +361,8 @@ SOCIÉTÉ DES DIX
         const emeritesMembers = [
             {
                 id: "simon-langlois",
+                fauteuil: "Fauteuil # 1",
+                fauteuilHistory: ["Chantal Savoie (2026)", "Simon Langlois (2007)", "Pierre Trépanier (1988)", "Philippe Sylvain (1969)", "Gérard Malchelosse (1935)"],
                 name: "Simon Langlois",
                 status: "Membre émérite",
                 domain: "sociologie",
@@ -380,6 +377,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "fernand-harvey",
+                fauteuil: "Fauteuil # 8",
+                fauteuilHistory: ["Louise Pothier (2020)", "Fernand Harvey (1997)", "Guy-Marie Oury (1983)", "Séraphin Marion (1962)", "Albert Tessier (1935)"],
                 name: "Fernand Harvey",
                 status: "Membre émérite",
                 domain: "sociologie",
@@ -394,6 +393,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "gilles-gallichan",
+                fauteuil: "Fauteuil # 3",
+                fauteuilHistory: ["Christian Blais (2019)", "Gilles Gallichan (1993)", "Luc Lacourcière (1967)", "Léo-Paul Desrosiers (1941)", "Ægidius Fauteux (1935)"],
                 name: "Gilles Gallichan",
                 status: "Membre émérite",
                 domain: "sociologie",
@@ -408,6 +409,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "pierre-trepanier",
+                fauteuil: "Fauteuil # 1",
+                fauteuilHistory: ["Chantal Savoie (2026)", "Simon Langlois (2007)", "Pierre Trépanier (1988)", "Philippe Sylvain (1969)", "Gérard Malchelosse (1935)"],
                 name: "Pierre Trépanier",
                 status: "Membre émérite",
                 domain: "sociologie",
@@ -422,6 +425,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "laurier-lacroix",
+                fauteuil: "Fauteuil # 5",
+                fauteuilHistory: ["Jacques Des Rochers (2025)", "Laurier Lacroix (2005)", "Claude Galarneau (1978)", "Jean-Charles Bonenfant (1963)", "Jean Bruchési (1943)", "Francis-J. Audet (1935)"],
                 name: "Laurier Lacroix",
                 status: "Membre émérite",
                 domain: "arts",
@@ -436,6 +441,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "jean-simard",
+                fauteuil: "Fauteuil # 7",
+                fauteuilHistory: ["Jocelyne Mathieu (1999)", "Jean Simard (1991)", "Benoît Lacroix (1982)", "Robert-Lionel Séguin (1963)", "Antoine Roy (1953)", "Pierre Georges Roy (1935)"],
                 name: "Jean Simard",
                 status: "Membre émérite",
                 domain: "arts",
@@ -450,6 +457,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "marcel-moussette",
+                fauteuil: "Fauteuil # 9",
+                fauteuilHistory: ["Louis-Georges Harvey (2011)", "Marcel Moussette (1997)", "André Vachon (1970)", "Jacques Rousseau (1951)", "Aristide-Beaugrand-Champagne (1935)"],
                 name: "Marcel Moussette",
                 status: "Membre émérite",
                 domain: "arts",
@@ -464,6 +473,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "marie-therese-lefebvre",
+                fauteuil: "Fauteuil # 10",
+                fauteuilHistory: ["Dominique Deslandres (2017)", "Marie-Thérèse Lefebvre (2002)", "Michel Lessard (1994)", "André Sévigny (1988)", "Sylvio LeBlond (1969)", "Léon Trépanier (1954)", "Maréchal Nantel (1940)", "Montarville Boucher de la Bruère (1935)"],
                 name: "Marie-Thérèse Lefebvre",
                 status: "Membre émérite",
                 domain: "arts",
@@ -478,6 +489,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "bernard-andres",
+                fauteuil: "Fauteuil # 6",
+                fauteuilHistory: ["Lucie Robert (2018)", "Bernard Andrès (1999)", "Pierre Savard (1979)", "Armand Yon (1966)", "Olivier Maurault (1935)"],
                 name: "Bernard Andrès",
                 status: "Membre émérite",
                 domain: "lettres",
@@ -492,6 +505,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "yvan-lamonde",
+                fauteuil: "Fauteuil # 2",
+                fauteuilHistory: ["Jean-François Palomino (2022)", "Andrée Fortin (2015)", "Yvan Lamonde (2000)", "Mireille Barrière (1998)", "Lucien Campeau (1973)", "Louis-Philippe Audet (1959)", "Victor Morin (1935)"],
                 name: "Yvan Lamonde",
                 status: "Membre émérite",
                 domain: "lettres",
@@ -506,6 +521,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "roger-lemoine",
+                fauteuil: "Fauteuil # 4",
+                fauteuilHistory: ["Denys Delâge (2005)", "Roger Le Moine (1988)", "Raymond Douville (1948)", "É.-Z. Massicotte (1935)"],
                 name: "Roger LeMoine",
                 status: "Membre émérite",
                 domain: "lettres",
@@ -520,6 +537,8 @@ SOCIÉTÉ DES DIX
             },
             {
                 id: "mireille-barriere",
+                fauteuil: "Fauteuil # 2",
+                fauteuilHistory: ["Jean-François Palomino (2022)", "Andrée Fortin (2015)", "Yvan Lamonde (2000)", "Mireille Barrière (1998)", "Lucien Campeau (1973)", "Louis-Philippe Audet (1959)", "Victor Morin (1935)"],
                 name: "Mireille Barrière",
                 status: "Membre émérite",
                 domain: "lettres",
@@ -626,40 +645,203 @@ SOCIÉTÉ DES DIX
             });
         }
 
-                let isBioExpanded = false;
-        let currentFullBio = "";
+        let isBioExpanded = false;
+        let isPublicationsExpanded = false;
+        let isFauteuilHistoryExpanded = false;
 
-        function renderBioText(bioText) {
-            currentFullBio = bioText;
-            isBioExpanded = false;
-            const textEl = document.getElementById("bio-card-text");
-            const toggleBtn = document.getElementById("bio-toggle-btn");
-            const words = bioText.trim().split(/\s+/);
+        function synchroniserHauteurBiographie() {
+            const leftCard = document.getElementById('concept-map-container');
+            const rightPanel = document.getElementById('biographie-panel');
+            if (!leftCard || !rightPanel) return;
 
-            if (words.length > 75) {
-                textEl.innerText = words.slice(0, 75).join(" ") + " ";
-                toggleBtn.innerText = "Afficher plus...";
-                toggleBtn.classList.remove("hidden");
+            if (window.innerWidth >= 1024) {
+                const leftHeight = leftCard.offsetHeight;
+                if (leftHeight > 0) {
+                    rightPanel.style.height = `${leftHeight}px`;
+                    rightPanel.style.maxHeight = `${leftHeight}px`;
+                }
             } else {
-                textEl.innerText = bioText;
-                toggleBtn.classList.add("hidden");
+                rightPanel.style.height = '';
+                rightPanel.style.maxHeight = (isBioExpanded || isFauteuilHistoryExpanded || isPublicationsExpanded) ? '540px' : '';
             }
         }
 
-        function toggleBioExpand() {
-            const textEl = document.getElementById("bio-card-text");
-            const toggleBtn = document.getElementById("bio-toggle-btn");
-            const words = currentFullBio.trim().split(/\s+/);
+        function basculerHistoriqueFauteuil() {
+            isFauteuilHistoryExpanded = !isFauteuilHistoryExpanded;
+            rendreTexteBiographie();
+        }
 
-            if (!isBioExpanded) {
-                isBioExpanded = true;
-                textEl.innerText = currentFullBio + " ";
-                toggleBtn.innerText = "Afficher moins";
-            } else {
-                isBioExpanded = false;
-                textEl.innerText = words.slice(0, 75).join(" ") + " ";
-                toggleBtn.innerText = "Afficher plus...";
+        function tronquerParagraphesMots(bioTexte, limiteMots) {
+            const paragraphes = bioTexte
+                .split('\n\n')
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            let motsRestants = limiteMots;
+            const paragraphesTronques = [];
+            let estTronque = false;
+
+            for (let i = 0; i < paragraphes.length; i++) {
+                const mots = paragraphes[i].split(/\s+/).filter(Boolean);
+                if (motsRestants <= 0) {
+                    estTronque = true;
+                    break;
+                }
+                if (mots.length <= motsRestants) {
+                    paragraphesTronques.push(paragraphes[i]);
+                    motsRestants -= mots.length;
+                    if (motsRestants === 0 && i < paragraphes.length - 1) {
+                        estTronque = true;
+                    }
+                } else {
+                    paragraphesTronques.push(mots.slice(0, motsRestants).join(' ') + '…');
+                    motsRestants = 0;
+                    estTronque = true;
+                    break;
+                }
             }
+
+            return {
+                paragraphes: paragraphesTronques,
+                estTronque
+            };
+        }
+
+        function basculerAffichageBiographie() {
+            isBioExpanded = !isBioExpanded;
+            rendreTexteBiographie();
+        }
+
+        function rendreTexteBiographie() {
+            const membre = emeritesMembers.find(m => m.id === activeMemberId);
+            if (!membre) return;
+
+            const bioContainer = document.getElementById('bio-texte');
+            const scrollContainer = document.getElementById('bio-scroll-container');
+            const fauteuilToggle = document.getElementById('bio-fauteuil-toggle');
+            const fauteuilIcon = document.getElementById('bio-fauteuil-icon');
+            const fauteuilHistoryContainer = document.getElementById('bio-fauteuil-history-container');
+            const occupants = membre.fauteuilHistory || [];
+            const corpsBio = membre.bio || '';
+
+            if (fauteuilToggle) {
+                fauteuilToggle.setAttribute('aria-expanded', isFauteuilHistoryExpanded ? 'true' : 'false');
+            }
+            if (fauteuilIcon) {
+                if (isFauteuilHistoryExpanded) {
+                    fauteuilIcon.classList.add('rotate-180');
+                } else {
+                    fauteuilIcon.classList.remove('rotate-180');
+                }
+            }
+            if (fauteuilHistoryContainer) {
+                if (occupants.length > 0) {
+                    const itemsHtml = occupants.map(occ => `<li>${occ}</li>`).join('');
+                    fauteuilHistoryContainer.innerHTML = `
+                        <ul class="fauteuil-tree font-normal text-left ${isFauteuilHistoryExpanded ? '' : 'hidden'}">
+                            ${itemsHtml}
+                        </ul>
+                    `;
+                } else {
+                    fauteuilHistoryContainer.innerHTML = '';
+                }
+            }
+
+            const tousParagraphes = corpsBio
+                .split('\n\n')
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(corpsBio, 100);
+            let htmlBio = '';
+
+            if (!estTronque) {
+                htmlBio = tousParagraphes
+                    .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+                    .join('');
+            } else if (!isBioExpanded) {
+                htmlBio = paragraphesCourts.map((p, index) => {
+                    const contenu = p.replace(/\n/g, '<br>');
+                    if (index === paragraphesCourts.length - 1) {
+                        return `<p>${contenu} <button type="button" onclick="basculerAffichageBiographie()" class="inline font-semibold text-burgundy-800 hover:text-gold-600 underline underline-offset-2 cursor-pointer transition-colors">Afficher plus</button></p>`;
+                    }
+                    return `<p>${contenu}</p>`;
+                }).join('');
+            } else {
+                htmlBio = tousParagraphes.map((p, index) => {
+                    const contenu = p.replace(/\n/g, '<br>');
+                    if (index === tousParagraphes.length - 1) {
+                        return `<p>${contenu} <button type="button" onclick="basculerAffichageBiographie()" class="inline font-semibold text-burgundy-800 hover:text-gold-600 underline underline-offset-2 cursor-pointer transition-colors">Afficher moins</button></p>`;
+                    }
+                    return `<p>${contenu}</p>`;
+                }).join('');
+            }
+
+            htmlBio += `<p class="text-[11px] italic text-academic-muted text-left pt-1">Sources : Université ou institution d'attache, encyclopédies spécialisées, Wikipedia</p>`;
+
+            bioContainer.innerHTML = htmlBio;
+
+            if (scrollContainer) {
+                if (isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded) {
+                    scrollContainer.classList.add('overflow-y-auto');
+                } else {
+                    scrollContainer.classList.remove('overflow-y-auto');
+                    scrollContainer.scrollTop = 0;
+                }
+            }
+
+            synchroniserHauteurBiographie();
+        }
+
+        function basculerAffichagePublications() {
+            isPublicationsExpanded = !isPublicationsExpanded;
+            rendrePublications();
+        }
+
+        function rendrePublications() {
+            const membre = emeritesMembers.find(m => m.id === activeMemberId);
+            if (!membre) return;
+
+            const contenuEl = document.getElementById('publications-contenu');
+            const toggleBtn = document.getElementById('publications-toggle');
+            const iconEl = document.getElementById('publications-icon');
+            const scrollContainer = document.getElementById('bio-scroll-container');
+            if (!contenuEl || !toggleBtn || !iconEl) return;
+
+            const blocs = (membre.publications && membre.publications.trim() ? membre.publications : 'Disponible sous peu...')
+                .split(/\n\s*\n/)
+                .map(b => b.trim())
+                .filter(Boolean);
+            const itemsHtml = blocs.map(bloc => `<li>${bloc.replace(/\n/g, '<br>')}</li>`).join('');
+            contenuEl.innerHTML = `<ul class="fauteuil-tree font-normal text-left">${itemsHtml}</ul>`;
+
+            if (isPublicationsExpanded) {
+                contenuEl.classList.remove('hidden');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+                iconEl.classList.add('rotate-180');
+                if (scrollContainer) {
+                    scrollContainer.classList.add('overflow-y-auto');
+                }
+            } else {
+                contenuEl.classList.add('hidden');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+                iconEl.classList.remove('rotate-180');
+                if (scrollContainer && !isBioExpanded && !isFauteuilHistoryExpanded) {
+                    scrollContainer.classList.remove('overflow-y-auto');
+                }
+            }
+
+            synchroniserHauteurBiographie();
+        }
+
+        function stepMember(delta) {
+            const visibleMembers = currentDomainFilter === 'all'
+                ? emeritesMembers
+                : emeritesMembers.filter(m => m.domain === currentDomainFilter);
+            if (!visibleMembers.length) return;
+            const currentIdx = visibleMembers.findIndex(m => m.id === activeMemberId);
+            const nextIdx = (currentIdx + delta + visibleMembers.length) % visibleMembers.length;
+            selectMember(visibleMembers[nextIdx].id);
         }
 
         // Sélection d'un membre au clic et mise à jour de la case de droite + de la catégorie sur la carte
@@ -716,26 +898,50 @@ SOCIÉTÉ DES DIX
                 mapCategoryBadge.innerHTML = `<i class="${member.domainIcon} ${colors.mapTopIconColor}"></i><span>Catégorie : ${member.domainLabel}</span>`;
             }
 
-            // Mise à jour de la case biographique à droite
-            const bioImg = document.getElementById("bio-card-img");
-            bioImg.src = member.img;
-            bioImg.alt = member.name;
-            document.getElementById("bio-card-badge").innerText = member.status;
-            document.getElementById("bio-card-name").innerText = member.name;
-            document.getElementById("bio-card-context-label").innerText = member.contextLabel;
-            renderBioText(member.bio);
-            const scrollBody = document.getElementById("bio-scroll-body");
-            if (scrollBody) scrollBody.scrollTop = 0;
-            document.getElementById("bio-context-objects").innerText = member.contextObjects;
-            document.getElementById("bio-card-index").innerText = `Membre ${String(index + 1).padStart(2, '0')} / ${emeritesMembers.length}`;
+            // Mise à jour de la case biographique à droite (structure identique à dix-fauteuils-23.html)
+            const contexteTag = document.getElementById("bio-contexte-tag");
+            if (contexteTag) {
+                const normalizeName = (str) => str
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\s+/g, "")
+                    .toLowerCase();
+                const targetName = normalizeName(member.name);
+                const history = Array.isArray(member.fauteuilHistory) ? member.fauteuilHistory : [];
+                const histIndex = history.findIndex(entry => {
+                    const entryName = entry.replace(/\s*\(\d{4}\)\s*$/, "");
+                    return normalizeName(entryName) === targetName;
+                });
+                let periodeTexte = member.contextLabel;
+                if (histIndex !== -1) {
+                    const startMatch = history[histIndex].match(/\((\d{4})\)/);
+                    const endMatch = histIndex > 0 ? history[histIndex - 1].match(/\((\d{4})\)/) : null;
+                    if (startMatch && endMatch) {
+                        periodeTexte = `De ${startMatch[1]} à ${endMatch[1]}`;
+                    } else if (startMatch) {
+                        periodeTexte = `De ${startMatch[1]} à aujourd'hui`;
+                    }
+                }
+                contexteTag.textContent = periodeTexte;
+            }
 
-            // Icônes infographiques
-            document.getElementById("bio-card-infographic").innerHTML = `<i class="${member.infographicIcon}"></i>`;
-            document.getElementById("bio-context-icon-box").innerHTML = `<i class="${member.infographicIcon}"></i>`;
+            const bioNom = document.getElementById("bio-nom");
+            if (bioNom) bioNom.textContent = member.name;
 
-            const pill = document.getElementById("bio-card-domain-pill");
-            pill.className = `${colors.pillBg} text-[10px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1`;
-            pill.innerHTML = `<i class="${member.domainIcon}"></i><span>${member.domainLabel}</span>`;
+            const statutLabel = document.getElementById("bio-statut-label");
+            if (statutLabel) statutLabel.textContent = member.status;
+
+            const fauteuilLabelEl = document.getElementById("bio-fauteuil-label");
+            if (fauteuilLabelEl) fauteuilLabelEl.textContent = member.fauteuil;
+
+            const navHint = document.getElementById("bio-navigation-hint");
+            if (navHint) navHint.textContent = `Membre actif : #${String(index + 1).padStart(2, '0')} sur ${emeritesMembers.length}`;
+
+            isBioExpanded = false;
+            isPublicationsExpanded = false;
+            isFauteuilHistoryExpanded = false;
+            rendreTexteBiographie();
+            rendrePublications();
         }
 
         // Filtrage par pôle disciplinaire
@@ -810,6 +1016,14 @@ SOCIÉTÉ DES DIX
             const initialId = activeMemberId;
             activeMemberId = null;
             selectMember(initialId);
+            synchroniserHauteurBiographie();
+            window.addEventListener('resize', synchroniserHauteurBiographie);
+            if (typeof ResizeObserver !== 'undefined') {
+                const leftCard = document.getElementById('concept-map-container');
+                if (leftCard) {
+                    new ResizeObserver(synchroniserHauteurBiographie).observe(leftCard);
+                }
+            }
         });
     
         /* Gestion du menu flottant */
