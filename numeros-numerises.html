@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Numéros numérisés (1936 à aujourd'hui)</title>
+    <title>Numéros numérisés (1936 à aujourd'hui) - Société des Dix</title>
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonts Google : Cormorant Garamond & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome 6.4.0 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <script>
         tailwind.config = {
@@ -51,30 +51,44 @@
         }
     </script>
     <style>
-        /* Animation de transition douce pour les vues */
+        /* Protection explicite de Font Awesome 6 contre tout écrasement CSS externe */
+        i.fa-solid,
+        i.fas {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 900 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        i.fa-regular,
+        i.far {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        i.fa-brands,
+        i.fab {
+            font-family: "Font Awesome 6 Brands" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animation de transition douce */
         .fade-in {
-            animation: fadeIn 0.35s ease-in-out forwards;
+            animation: fadeIn 0.3s ease-in-out forwards;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Animations infographiques subtiles */
-        @keyframes pulseFlow {
-            0%, 100% { stroke-dashoffset: 24; }
-            50% { stroke-dashoffset: 0; }
-        }
-        .concept-flow-line {
-            stroke-dasharray: 6 6;
-            animation: pulseFlow 3s linear infinite;
-        }
-        .concept-node {
-            transition: transform 0.25s ease, filter 0.25s ease;
-            cursor: pointer;
-        }
-        .concept-node:hover {
-            filter: drop-shadow(0 6px 12px rgba(107, 29, 47, 0.16));
         }
 
         /* Barre de défilement élégante */
@@ -94,118 +108,142 @@
         }
     </style>
 </head>
-<body class="h-full font-sans text-academic-text bg-academic-bg flex overflow-hidden antialiased">
+<body class="min-h-full font-sans text-academic-text bg-academic-bg flex flex-col antialiased">
 
-    <!-- MENU FLOTTANT À DÉPLOYER DANS LE COIN SUPÉRIEUR GAUCHE -->
-    <div id="floating-menu-wrapper" class="fixed top-3 left-3 z-50">
-        <button id="floating-menu-toggle" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floating-menu-panel" class="px-4 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white font-semibold text-xs tracking-widest uppercase rounded-xl shadow-lg hover:shadow-xl border border-gold-400/40 flex items-center gap-2.5 transition-all cursor-pointer">
-            <i id="floating-menu-icon" class="fa-solid fa-bars text-gold-400 text-sm"></i>
-            <span>MENU</span>
+    <!-- ARRIÈRE-PLAN ASSOMBRI LORSQUE LE MENU FLOTTANT EST OUVERT -->
+    <div id="floating-menu-backdrop" onclick="closeFloatingMenu()" class="fixed inset-0 bg-black/25 backdrop-blur-[1px] z-30 hidden transition-opacity"></div>
+
+    <!-- MENU FLOTTANT DÉPLOYABLE DANS LE COIN SUPÉRIEUR GAUCHE -->
+    <div id="floating-menu-wrapper" class="fixed top-2.5 left-3 sm:left-4 z-40">
+        <!-- Bouton déclencheur flottant -->
+        <button id="floating-menu-toggle" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floating-menu-panel" aria-label="Ouvrir le menu de navigation" class="h-11 px-3.5 bg-white/95 hover:bg-burgundy-50 backdrop-blur-md border border-academic-border hover:border-burgundy-300 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2.5 text-burgundy-800">
+            <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png" alt="" class="w-6 h-6 rounded-full object-cover">
+            <i id="floating-menu-icon" class="fa-solid fa-bars text-sm"></i>
+            <span class="text-xs font-semibold tracking-wide hidden sm:inline">Menu</span>
         </button>
 
-        <!-- Panneau déployable du menu -->
-        <div id="floating-menu-panel" class="hidden mt-2 w-80 max-w-[calc(100vw-1.5rem)] bg-white border border-academic-border rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between max-h-[calc(100vh-4.5rem)] fade-in">
-            <!-- Haut du menu : Logo & En-tête -->
-            <div class="flex flex-col overflow-y-auto">
-                <div class="p-5 border-b border-academic-border flex flex-col items-center text-center bg-[#fdfcfb]">
-                    <a href="https://societedesdix.com" title="Accueil - Société des Dix">
-                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/logo-societe-des-dix.png" 
-                             alt="Logo Société des Dix" 
-                             class="w-20 h-20 rounded-full object-cover mb-2.5 shadow-md transition-transform hover:scale-105">
-                    </a>
-                    <h1 class="font-serif text-xl font-bold tracking-tight text-burgundy-800">Société des Dix</h1>
+        <!-- Panneau flottant déployable -->
+        <aside id="floating-menu-panel" class="hidden mt-2 w-[calc(100vw-1.5rem)] max-w-xs sm:w-80 bg-white border border-academic-border rounded-2xl shadow-2xl flex flex-col justify-between overflow-hidden max-h-[calc(100vh-4.5rem)]">
+            
+            <!-- En-tête du menu flottant : Logo & Titre -->
+            <div class="p-4 border-b border-academic-border flex items-center gap-3.5 bg-[#fdfcfb] shrink-0">
+                <a href="https://societedesdix.com" title="Accueil - Société des Dix" class="shrink-0">
+                    <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/logo-societe-des-dix.png" 
+                         alt="Logo Société des Dix" 
+                         class="w-14 h-14 rounded-full object-cover shadow-sm transition-transform hover:scale-105">
+                </a>
+                <div class="text-left min-w-0">
+                    <h2 class="font-serif text-xl font-bold tracking-tight text-burgundy-800 leading-tight">Société des Dix</h2>
                     <p class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold mt-0.5">Depuis 1935</p>
-                    <div class="w-10 h-0.5 bg-gold-400 mt-2 opacity-60"></div>
+                    <div class="w-10 h-0.5 bg-gold-400 mt-1.5 opacity-60"></div>
                 </div>
-
-                <!-- Navigation Principale -->
-                <nav class="p-3.5 space-y-1 text-sm">
-                    <!-- Accueil -->
-                    <a href="https://societedesdix.com" aria-pressed="false" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium transition-colors text-gray-700 hover:bg-gray-50 hover:text-burgundy-800">
-                        <i class="fa-solid fa-house w-5 text-center text-gray-500"></i>
-                        <span>Accueil</span>
-                    </a>
-
-                    <!-- Menu Déroulant: Société des Dix -->
-                    <div class="space-y-1">
-                        <button onclick="toggleSubmenu('sub-societe')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <i class="fa-solid fa-building-columns w-5 text-center text-gray-500"></i>
-                                <span>Société des Dix</span>
-                            </div>
-                            <i id="sub-societe-icon" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
-                        </button>
-                        <div id="sub-societe" class="hidden pl-9 pr-2 space-y-1 text-xs">
-                            <a href="https://societedesdix.com/historique.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Historique depuis 1935</a>
-                            <a href="https://societedesdix.com/dix-fauteuils.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">La Société des Dix en 2026</a>
-                            <a href="https://societedesdix.com/membres-emerites.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Membres émérites et associés</a>
-                            <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Le prix des Dix</a>
-                            <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Les amis des Dix</a>
-                        </div>
-                    </div>
-
-                    <!-- Menu Déroulant: Les Cahiers des Dix (Actif) -->
-                    <div class="space-y-1">
-                        <button onclick="toggleSubmenu('sub-cahiers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50/70 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <i class="fa-solid fa-book-bookmark w-5 text-center text-burgundy-800"></i>
-                                <span>Les Cahiers des Dix</span>
-                            </div>
-                            <i id="sub-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 rotate-180 transition-transform"></i>
-                        </button>
-                        <div id="sub-cahiers" class="pl-9 pr-2 space-y-1 text-xs">
-                            <a href="https://societedesdix.com/cahiers.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Numéros récents</a>
-                            <a href="#catalogue-numeros" onclick="setPageTitle('Numéros numérisés : 1936 à aujourd\'hui'); toggleFloatingMenu();" class="block w-full text-left py-2 px-2.5 rounded bg-burgundy-50 text-burgundy-800 font-semibold border-l-2 border-burgundy-800">1936 à aujourd'hui</a>
-                            <a href="https://societedesdix.com/index-generaux.html" class="block w-full text-left py-2 px-2.5 rounded hover:bg-gray-100 text-gray-600 hover:text-burgundy-800">Index généraux</a>
-                        </div>
-                    </div>
-
-                    <!-- Événements -->
-                    <a href="https://societedesdix.com/evenements-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
-                        <span>Événements</span>
-                    </a>
-
-                    <!-- Vidéos -->
-                    <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                        <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
-                        <span>Vidéos</span>
-                    </a>
-                </nav>
             </div>
 
-            <!-- Bas du menu : Bouton Nous rejoindre -->
-            <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb]">
+            <!-- Navigation Principale -->
+            <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
+                <!-- Liens directs -->
+                <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
+                    <span>Historique</span>
+                </a>
+
+                <div class="flex items-center justify-between gap-2 rounded-lg hover:bg-gray-50 pr-3.5 group transition-colors">
+                    <a href="https://societedesdix.com/dix-fauteuils.html" class="flex-1 flex items-center gap-3 px-3.5 py-2.5 font-medium text-gray-700 group-hover:text-burgundy-800 transition-colors">
+                        <i class="fa-solid fa-chair w-5 text-center text-gray-500"></i>
+                        <span>Membres actuels</span>
+                    </a>
+                    <time id="horodateur-annee-societe" datetime="2026" class="text-[11px] font-mono text-gold-600 shrink-0" aria-label="Année courante">2026</time>
+                </div>
+
+                <a href="https://societedesdix.com/membres-emerites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-user-graduate w-5 text-center text-gray-500"></i>
+                    <span>Membres émérites</span>
+                </a>
+
+                <a href="https://societedesdix.com/prix-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-trophy w-5 text-center text-gray-500"></i>
+                    <span>Prix des Dix</span>
+                </a>
+
+                <a href="https://societedesdix.com/amis-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-people-group w-5 text-center text-gray-500"></i>
+                    <span>Amis des Dix</span>
+                </a>
+
+                <!-- Sous-menu déroulant Cahiers des Dix -->
+                <div>
+                    <button type="button" onclick="toggleSubmenu('submenu-cahiers')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg font-medium text-burgundy-800 bg-burgundy-50/70 transition-colors">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-open w-5 text-center text-burgundy-800"></i>
+                            <span>Cahiers des Dix</span>
+                        </span>
+                        <i id="submenu-cahiers-icon" class="fa-solid fa-chevron-down text-xs text-burgundy-800 rotate-180 transition-transform duration-200"></i>
+                    </button>
+                    <div id="submenu-cahiers" class="pl-4 mt-1 space-y-1">
+                        <a href="https://societedesdix.com/cahiers.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-book-bookmark w-5 text-center text-gray-500"></i>
+                            <span>Commander</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-semibold text-burgundy-800 bg-burgundy-50 border-l-2 border-burgundy-800 transition-colors text-[13px]">
+                            <i class="fa-solid fa-box-archive w-5 text-center text-burgundy-800"></i>
+                            <span>Consulter en ligne</span>
+                        </a>
+
+                        <a href="https://societedesdix.com/index-generaux.html" class="block w-full flex items-center gap-3 px-3.5 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors text-[13px]">
+                            <i class="fa-solid fa-list-ol w-5 text-center text-gray-500"></i>
+                            <span>Index généraux</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Événements -->
+                <a href="https://societedesdix.com/actualites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
+                    <span>Actualités</span>
+                </a>
+
+                <!-- Vidéos -->
+                <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
+                    <span>Vidéos</span>
+                </a>
+
+            </nav>
+
+            <!-- Bas du menu flottant : Bouton Nous rejoindre -->
+            <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb] shrink-0">
                 <a href="https://societedesdix.com/contacter.html" class="w-full py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group text-sm">
                     <i class="fa-solid fa-user-plus text-gold-400 group-hover:scale-110 transition-transform"></i>
                     <span>Nous joindre</span>
                 </a>
-                <p class="text-[11px] text-center text-academic-muted mt-2">Recherches en histoire du Québec & d'Amérique française</p>
             </div>
-        </div>
+        </aside>
     </div>
 
-    <!-- ZONE DE CONTENU PRINCIPALE -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <!-- ZONE DE CONTENU PRINCIPALE PLEINE LARGEUR -->
+    <div class="flex-1 flex flex-col min-h-screen w-full">
         
-        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
-        <header class="h-16 bg-white border-b border-academic-border pl-32 pr-8 flex items-center justify-between shrink-0 shadow-sm z-20">
-            <div class="flex items-center gap-4">
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) avec dégagement élargi à gauche pour le bouton flottant -->
+        <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-28 sm:pl-36 md:pl-40 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-3 min-w-0">
               <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
 SOCIÉTÉ DES DIX
                 </span></a>
             </div>
 
-            <!-- Actions du Header -->
-            <div class="flex items-center gap-3">
-                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+            <!-- Actions du Header adaptées mobile, tablette et ordinateur -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
                     <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
-                    <span>Soutenir la recherche des Dix</span>
+                    <span class="hidden md:inline">Soutenir la recherche des Dix</span>
+                    <span class="hidden sm:inline md:hidden">Soutenir</span>
                 </a>
 
-                <a href="https://societedesdix.com/contacter.html" class="px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-2">
+                <a href="https://societedesdix.com/contacter.html" title="Contact et abonnement" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
                     <i class="fa-solid fa-envelope text-gold-400"></i>
-                    <span>Contact et abonnement</span>
+                    <span class="hidden md:inline">Contact et abonnement</span>
+                    <span class="hidden sm:inline md:hidden">Contact</span>
                 </a>
             </div>
         </header>
@@ -213,88 +251,75 @@ SOCIÉTÉ DES DIX
         <!-- ESPACE DE CONTENU DYNAMIQUE -->
         <main class="flex-1 overflow-y-auto p-6 md:p-8" id="main-content">
 
-            <!-- 4. EXPLORATEUR INTERACTIF DES NUMÉROS NUMÉRISÉS (1936 À AUJOURD'HUI) -->
+            <!-- EXPLORATEUR INTERACTIF DES NUMÉROS NUMÉRISÉS (1936 À AUJOURD'HUI) -->
             <section id="catalogue-numeros" class="w-full lg:w-[70%] mx-auto bg-white border border-academic-border rounded-2xl shadow-sm p-6 md:p-8 space-y-6">
                 
-                <!-- En-tête et contrôles de recherche/filtrage -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-academic-border pb-5">
-                    <div>
-                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800">
-                            Répertoire chronologique des numéros numérisés
-                        </h2>
-                        <p class="text-xs md:text-sm text-academic-muted mt-1">
-                            Sélectionnez un numéro pour ouvrir sa notice ou le consulter directement sur le portail Érudit.
-                        </p>
+                <!-- En-tête et accès direct rapide -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-academic-border pb-5">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-burgundy-50 border border-burgundy-200 flex items-center justify-center shrink-0 mt-0.5 text-burgundy-800 shadow-xs">
+                            <i class="fa-solid fa-box-archive text-lg text-burgundy-800"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800">
+                                Cahiers des Dix — Lire en ligne
+                            </h2>
+                            <p class="text-xs md:text-sm text-academic-muted mt-1">
+                                Choisissez un numéro ou une année pour ouvrir le volume sur Érudit.
+                            </p>
+                        </div>
                     </div>
 
-                    <!-- Recherche rapide & Bascule d'affichage -->
-                    <div class="flex flex-wrap items-center gap-3">
+                    <!-- Accès direct par menu déroulant + recherche -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select 
+                            id="quick-select-numero" 
+                            onchange="if(this.value) window.open(this.value, '_blank', 'noopener,noreferrer')" 
+                            aria-label="Accès direct à un numéro"
+                            class="px-3.5 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg text-academic-text font-medium focus:outline-none focus:border-burgundy-800 cursor-pointer"
+                        >
+                            <option value="">Aller directement au numéro…</option>
+                        </select>
+
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
                             <input 
                                 type="text" 
                                 id="search-numero" 
                                 oninput="renderNumeros()" 
-                                placeholder="Rechercher n° ou année (ex: 34, 1936)..." 
-                                class="pl-9 pr-4 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800 w-64 transition-colors"
+                                placeholder="Filtrer par n° ou année…" 
+                                class="pl-9 pr-4 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800 w-52 transition-colors"
                             >
                         </div>
-
-                        <div class="inline-flex rounded-lg border border-academic-border bg-[#fcfbf9] p-1">
-                            <button id="btn-view-grid" onclick="setViewMode('grid')" class="px-3 py-1.5 rounded-md text-xs font-medium bg-burgundy-800 text-white transition-colors">
-                                <i class="fa-solid fa-grip mr-1"></i> Grille
-                            </button>
-                            <button id="btn-view-table" onclick="setViewMode('table')" class="px-3 py-1.5 rounded-md text-xs font-medium text-academic-muted hover:text-burgundy-800 transition-colors">
-                                <i class="fa-solid fa-list mr-1"></i> Liste
-                            </button>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Onglets de filtrage par période / financement -->
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2" id="filter-tabs">
-                        <button onclick="applyFilter('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-burgundy-800 text-white transition-all">
-                            Tous les numéros (73 → 1)
-                        </button>
-                        <button onclick="applyFilter('anq')" data-filter="anq" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-400/50 hover:bg-gold-100 transition-all">
-                            <i class="fa-solid fa-landmark mr-1"></i> Financement Assemblée nat. (N<sup>os</sup> 1 à 34)
-                        </button>
-                        <button onclick="applyFilter('recent')" data-filter="recent" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
-                            2000 – 2019 (N<sup>os</sup> 54 à 73)
-                        </button>
-                        <button onclick="applyFilter('1970-1999')" data-filter="1970-1999" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
-                            1970 – 1999 (N<sup>os</sup> 35 à 53)
-                        </button>
-                        <button onclick="applyFilter('1936-1969')" data-filter="1936-1969" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
-                            1936 – 1969 (N<sup>os</sup> 1 à 34)
-                        </button>
-                    </div>
-
-                    <div id="results-counter" class="text-xs font-medium text-academic-muted">
-                        Affichage de 72 numéros
-                    </div>
+                <!-- Barre de saut rapide par décennie -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-[#fcfbf9] border border-academic-border rounded-xl px-4 py-2.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-academic-muted">Saut par décennie :</span>
+                    <div class="flex flex-wrap items-center gap-1.5" id="decade-nav"></div>
                 </div>
 
-                <!-- Conteneur d'affichage des numéros (Grille ou Tableau) -->
-                <div id="numeros-container"></div>
+                <!-- Index chronologique épuré groupé par décennie -->
+                <div id="numeros-container" class="space-y-6"></div>
 
                 <!-- Note éditoriale sur la numérotation historique & numéros récents -->
                 <div class="pt-4 border-t border-academic-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-academic-muted">
                     <div class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-info text-burgundy-800 mt-0.5"></i>
                         <p>
-                            <strong>Note bibliographique :</strong> Conformément au répertoire officiel de la Société des Dix, la série numérisée s'étend du <em>Numéro 1 (1936)</em> au <em>Numéro 73 (2019)</em> (sans numéro 51 dans la séquence éditoriale). Les parutions ultérieures (<em>Numéros 74, 75, 76, 77</em>) sont également accessibles dans la section <a href="https://societedesdix.com/cahiers.html" class="text-burgundy-800 underline font-medium">Numéros récents</a> et sur Érudit.
+                            <strong>Note bibliographique :</strong> La collection numérisée couvre l'ensemble des parutions depuis le <em>Numéro 1 (1936)</em> jusqu'aux volumes contemporains. Les volumes 1 à 34 (1936–1969) ont été numérisés grâce au soutien de l'Assemblée nationale du Québec.
                         </p>
                     </div>
                     <a href="https://www.erudit.org/fr/revues/cdd" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 text-burgundy-800 font-semibold hover:underline">
-                        <span>Accéder au portail complet Érudit</span>
+                        <span>Portail complet Érudit</span>
                         <i class="fa-solid fa-external-link-alt text-[10px]"></i>
                     </a>
                 </div>
             </section>
 
         </main>
+
     </div>
 
     <!-- MODALE DE DÉTAIL D'UN NUMÉRO -->
@@ -384,220 +409,88 @@ SOCIÉTÉ DES DIX
             return ERUDIT_INDEX_PAR_NUMERO[num] || (found ? `${ERUDIT_BASE_URL}/${found.id}/` : `${ERUDIT_BASE_URL}/`);
         }
 
-        let currentFilter = 'all';
-        let currentViewMode = 'grid';
-
-        // Descriptions des nœuds de la carte conceptuelle
-        const CONCEPT_DETAILS = {
-            membres: {
-                title: "Les Membres de la Société des Dix (Fondée en 1935)",
-                text: "Composée de dix titulaires occupant chacun un fauteuil historique, la Société réunit des historiens, archivistes et chercheurs qui publient annuellement le fruit de leurs recherches inédites sur l'histoire du Québec et de l'Amérique française.",
-                icon: "fa-users",
-                filter: "all",
-                btnLabel: "Explorer toute la production (1936–2019)"
-            },
-            paradis: {
-                title: "Mécénat : M. François Paradis & Assemblée nationale du Québec",
-                text: "Par l'entremise du Programme de rayonnement de l'Assemblée nationale et de la démocratie représentative, M. François Paradis a financé la numérisation et la mise en ligne sur Érudit des numéros 1 à 34 (1936–1969).",
-                icon: "fa-landmark",
-                filter: "anq",
-                btnLabel: "Filtrer les nos 1 à 34 financés"
-            },
-            cahiers: {
-                title: "Les Cahiers des Dix : Du papier imprimé aux archives numériques",
-                text: "Publiés sans interruption depuis 1936, les Cahiers constituent une référence incontournable de l'historiographie québécoise. La numérisation des nos 1 à 34 complète l'offre numérique jusqu'aux volumes contemporains.",
-                icon: "fa-book-bookmark",
-                filter: "all",
-                btnLabel: "Afficher tous les volumes"
-            },
-            erudit: {
-                title: "Plateforme Érudit (erudit.org/fr/revues/cdd)",
-                text: "Consortium interuniversitaire québécois assurant la diffusion numérique ouverte des revues savantes. Tous les numéros des Cahiers des Dix y sont consultables et téléchargeables gratuitement.",
-                icon: "fa-globe",
-                filter: "all",
-                btnLabel: "Parcourir les numéros sur Érudit"
-            },
-            rayonnement: {
-                title: "Rayonnement scientifique et démocratisation du savoir",
-                text: "La mise en ligne intégrale permet aux chercheurs, étudiants, enseignants et citoyens du monde entier d'accéder librement à près d'un siècle de mémoire historique.",
-                icon: "fa-graduation-cap",
-                filter: "recent",
-                btnLabel: "Voir les numéros contemporains"
-            }
-        };
-
-        let activeConceptNodeKey = null;
-
-        function selectConceptNode(nodeKey) {
-            if (activeConceptNodeKey === nodeKey) return;
-            activeConceptNodeKey = nodeKey;
-
-            const info = CONCEPT_DETAILS[nodeKey];
-            if (!info) return;
-
-            document.getElementById('concept-detail-title').innerText = info.title;
-            document.getElementById('concept-detail-text').innerText = info.text;
-            document.getElementById('concept-detail-icon').innerHTML = `<i class="fa-solid ${info.icon}"></i>`;
-            
-            const actionBtn = document.getElementById('concept-detail-action');
-            actionBtn.innerText = info.btnLabel;
-            actionBtn.onclick = () => {
-                applyFilter(info.filter);
-                document.getElementById('catalogue-numeros').scrollIntoView({ behavior: 'smooth' });
-            };
-        }
-
-        function applyFilter(filterKey) {
-            currentFilter = filterKey;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const isTarget = btn.getAttribute('data-filter') === filterKey;
-                if (isTarget) {
-                    btn.className = "filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-burgundy-800 text-white shadow-xs transition-all";
-                } else if (btn.getAttribute('data-filter') === 'anq') {
-                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-400/50 hover:bg-gold-100 transition-all";
-                } else {
-                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all";
-                }
+        function initQuickSelect() {
+            const select = document.getElementById('quick-select-numero');
+            if (!select) return;
+            CAHIERS_NUMEROS.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = getEruditUrlForNumero(item.num);
+                opt.textContent = `Numéro ${item.num} (${item.year})`;
+                select.appendChild(opt);
             });
-            renderNumeros();
         }
 
-        function setViewMode(mode) {
-            currentViewMode = mode;
-            const btnGrid = document.getElementById('btn-view-grid');
-            const btnTable = document.getElementById('btn-view-table');
-
-            if (mode === 'grid') {
-                btnGrid.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-burgundy-800 text-white transition-colors";
-                btnTable.className = "px-3 py-1.5 rounded-md text-xs font-medium text-academic-muted hover:text-burgundy-800 transition-colors";
-            } else {
-                btnTable.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-burgundy-800 text-white transition-colors";
-                btnGrid.className = "px-3 py-1.5 rounded-md text-xs font-medium text-academic-muted hover:text-burgundy-800 transition-colors";
+        function scrollToDecade(decade) {
+            const target = document.getElementById(`decade-${decade}`);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-            renderNumeros();
-        }
-
-        function getFilteredNumeros() {
-            const query = (document.getElementById('search-numero').value || '').trim().toLowerCase();
-
-            return CAHIERS_NUMEROS.filter(item => {
-                // Filtre par onglet
-                if (currentFilter === 'anq' || currentFilter === '1936-1969') {
-                    if (item.num > 34) return false;
-                } else if (currentFilter === '1970-1999') {
-                    if (item.num < 35 || item.num > 53) return false;
-                } else if (currentFilter === 'recent') {
-                    if (item.num < 54) return false;
-                }
-
-                // Filtre par recherche textuelle
-                if (query) {
-                    const label = `numéro ${item.num}, ${item.year} n°${item.num} no ${item.num}`.toLowerCase();
-                    return label.includes(query);
-                }
-
-                return true;
-            });
         }
 
         function renderNumeros() {
             const container = document.getElementById('numeros-container');
-            const counter = document.getElementById('results-counter');
-            const list = getFilteredNumeros();
+            const decadeNav = document.getElementById('decade-nav');
+            const query = (document.getElementById('search-numero').value || '').trim().toLowerCase();
 
-            counter.innerText = `Affichage de ${list.length} numéro${list.length > 1 ? 's' : ''}`;
+            const list = CAHIERS_NUMEROS.filter(item => {
+                if (!query) return true;
+                const label = `numéro ${item.num} ${item.year} n°${item.num} no ${item.num}`.toLowerCase();
+                return label.includes(query);
+            });
 
             if (list.length === 0) {
+                decadeNav.innerHTML = '';
                 container.innerHTML = `
-                    <div class="py-12 text-center border border-dashed border-academic-border rounded-xl bg-[#fcfbf9]">
-                        <i class="fa-solid fa-book-open text-2xl text-academic-muted mb-2"></i>
-                        <p class="font-serif text-xl text-burgundy-800 font-semibold">Aucun numéro ne correspond à votre recherche</p>
-                        <p class="text-xs text-academic-muted mt-1">Essayez de rechercher une année entre 1936 et 2019 ou un numéro de 1 à 73.</p>
-                        <button onclick="document.getElementById('search-numero').value=''; applyFilter('all');" class="mt-4 px-4 py-1.5 bg-burgundy-800 text-white text-xs font-semibold rounded-lg">
-                            Réinitialiser les filtres
+                    <div class="py-10 text-center border border-dashed border-academic-border rounded-xl bg-[#fcfbf9]">
+                        <p class="font-serif text-xl text-burgundy-800 font-semibold">Aucun numéro ne correspond à « ${query} »</p>
+                        <button onclick="document.getElementById('search-numero').value=''; renderNumeros();" class="mt-3 px-4 py-1.5 bg-burgundy-800 text-white text-xs font-semibold rounded-lg">
+                            Afficher tous les numéros
                         </button>
                     </div>
                 `;
                 return;
             }
 
-            if (currentViewMode === 'grid') {
-                container.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5 fade-in">
-                        ${list.map(item => {
-                            const isAnq = item.num <= 34;
-                            const eruditUrl = getEruditUrlForNumero(item.num);
-                            return `
-                                <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-xl border ${isAnq ? 'border-gold-400/50 bg-[#fdfbf6]' : 'border-academic-border bg-white'} hover:border-burgundy-800 p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isAnq ? 'bg-gold-100 text-gold-600' : 'bg-burgundy-50 text-burgundy-800'}">
-                                            ${item.year}
-                                        </span>
-                                        ${isAnq ? '<i class="fa-solid fa-landmark text-[11px] text-gold-600" title="Numérisé grâce au soutien de l\'Assemblée nationale du Québec"></i>' : '<i class="fa-solid fa-book-bookmark text-[11px] text-gray-300 group-hover:text-burgundy-800 transition-colors"></i>'}
-                                    </div>
-                                    <div>
-                                        <div class="font-serif text-xl font-bold text-academic-text group-hover:text-burgundy-800 transition-colors">
-                                            Numéro ${item.num}, ${item.year}
-                                        </div>
-                                        <div class="text-[11px] text-academic-muted mt-1">
-                                            ${isAnq ? 'Fonds Assemblée nationale' : 'Les Cahiers des Dix'}
-                                        </div>
-                                    </div>
-                                    <div class="mt-3 pt-2.5 border-t border-academic-border/70 flex items-center justify-between text-[11px] font-semibold text-burgundy-800 group-hover:underline">
-                                        <span>Consulter</span>
-                                        <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                                    </div>
-                                </a>
-                            `;
-                        }).join('')}
+            // Regroupement par décennie (ex: 2020, 2010, ..., 1930)
+            const groups = {};
+            list.forEach(item => {
+                const decade = Math.floor(item.year / 10) * 10;
+                if (!groups[decade]) groups[decade] = [];
+                groups[decade].push(item);
+            });
+
+            const decades = Object.keys(groups).map(Number).sort((a, b) => b - a);
+
+            decadeNav.innerHTML = decades.map(dec => `
+                <button onclick="scrollToDecade(${dec})" class="px-2.5 py-1 rounded-md text-xs font-semibold text-burgundy-800 hover:bg-burgundy-800 hover:text-white transition-colors">
+                    ${dec === 1930 ? '1936–1939' : `Années ${dec}`}
+                </button>
+            `).join('');
+
+            container.innerHTML = decades.map(dec => {
+                const items = groups[dec];
+                const heading = dec === 1930 ? '1936 – 1939' : `Années ${dec}`;
+                return `
+                    <div id="decade-${dec}" class="scroll-mt-20">
+                        <div class="flex items-baseline justify-between border-b border-academic-border pb-1.5 mb-2.5">
+                            <h3 class="font-serif text-xl font-bold text-burgundy-800">${heading}</h3>
+                            <span class="text-[11px] text-academic-muted">${items.length} volume${items.length > 1 ? 's' : ''}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${items.map(item => {
+                                const eruditUrl = getEruditUrlForNumero(item.num);
+                                return `
+                                    <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" 
+                                       class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-academic-border bg-[#fcfbf9] hover:bg-burgundy-800 hover:border-burgundy-800 text-academic-text hover:text-white text-xs md:text-sm transition-colors group">
+                                        <span class="font-semibold">N<sup>o</sup> ${item.num}</span>
+                                        <span class="text-academic-muted group-hover:text-gold-400">(${item.year})</span>
+                                    </a>
+                                `;
+                            }).join('')}
+                        </div>
                     </div>
                 `;
-            } else {
-                container.innerHTML = `
-                    <div class="overflow-x-auto border border-academic-border rounded-xl fade-in">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-[#fdfcfb] border-b border-academic-border text-xs uppercase tracking-wider text-academic-muted">
-                                    <th class="py-3 px-4 font-semibold">Volume</th>
-                                    <th class="py-3 px-4 font-semibold">Année</th>
-                                    <th class="py-3 px-4 font-semibold">Programme de numérisation</th>
-                                    <th class="py-3 px-4 font-semibold text-right">Accès numérique</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-academic-border">
-                                ${list.map(item => {
-                                    const isAnq = item.num <= 34;
-                                    const eruditUrl = getEruditUrlForNumero(item.num);
-                                    return `
-                                        <tr class="hover:bg-burgundy-50/40 transition-colors">
-                                            <td class="py-3 px-4 font-serif text-lg font-bold text-burgundy-800">
-                                                Numéro ${item.num}, ${item.year}
-                                            </td>
-                                            <td class="py-3 px-4 text-xs font-medium text-academic-text">
-                                                ${item.year}
-                                            </td>
-                                            <td class="py-3 px-4 text-xs">
-                                                ${isAnq 
-                                                    ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-50 text-gold-600 border border-gold-400/40 font-medium"><i class="fa-solid fa-landmark"></i> Assemblée nationale du Québec (n° 1–34)</span>' 
-                                                    : '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-medium">Collection numérique Érudit</span>'}
-                                            </td>
-                                            <td class="py-3 px-4 text-right space-x-2">
-                                                <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
-                                                    <span>Consulter</span>
-                                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-gold-400"></i>
-                                                </a>
-                                                <button onclick="openNumeroModal(${item.num}, ${item.year})" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-academic-text text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
-                                                    <span>Notice</span>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    `;
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-            }
+            }).join('');
         }
 
         function openNumeroModal(num, year) {
@@ -655,9 +548,49 @@ SOCIÉTÉ DES DIX
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            logPageVisit('Numéros numérisés (1936 à aujourd\'hui)');
-            renderNumeros();
+        /* Gestion du menu flottant dans le coin supérieur gauche */
+        function openFloatingMenu() {
+            const panel = document.getElementById('floating-menu-panel');
+            const backdrop = document.getElementById('floating-menu-backdrop');
+            const toggleBtn = document.getElementById('floating-menu-toggle');
+            const icon = document.getElementById('floating-menu-icon');
+
+            panel.classList.remove('hidden');
+            panel.classList.add('fade-in');
+            backdrop.classList.remove('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-xmark');
+        }
+
+        function closeFloatingMenu() {
+            const panel = document.getElementById('floating-menu-panel');
+            const backdrop = document.getElementById('floating-menu-backdrop');
+            const toggleBtn = document.getElementById('floating-menu-toggle');
+            const icon = document.getElementById('floating-menu-icon');
+
+            panel.classList.add('hidden');
+            panel.classList.remove('fade-in');
+            backdrop.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars');
+        }
+
+        function toggleFloatingMenu() {
+            const panel = document.getElementById('floating-menu-panel');
+            if (panel.classList.contains('hidden')) {
+                openFloatingMenu();
+            } else {
+                closeFloatingMenu();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFloatingMenu();
+                closeNumeroModal();
+            }
         });
 
         function toggleSubmenu(id) {
@@ -673,37 +606,18 @@ SOCIÉTÉ DES DIX
             }
         }
 
-        function toggleFloatingMenu() {
-            const panel = document.getElementById('floating-menu-panel');
-            const btn = document.getElementById('floating-menu-toggle');
-            const icon = document.getElementById('floating-menu-icon');
-            const isHidden = panel.classList.contains('hidden');
-
-            if (isHidden) {
-                panel.classList.remove('hidden');
-                btn.setAttribute('aria-expanded', 'true');
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                panel.classList.add('hidden');
-                btn.setAttribute('aria-expanded', 'false');
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
+        document.addEventListener('DOMContentLoaded', () => {
+            const horodateur = document.getElementById('horodateur-annee-societe');
+            if (horodateur) {
+                const anneeCourante = String(new Date().getFullYear());
+                horodateur.textContent = anneeCourante;
+                horodateur.setAttribute('datetime', anneeCourante);
             }
-        }
 
-        document.addEventListener('click', function(event) {
-            const wrapper = document.getElementById('floating-menu-wrapper');
-            const panel = document.getElementById('floating-menu-panel');
-            if (wrapper && panel && !panel.classList.contains('hidden') && !wrapper.contains(event.target)) {
-                toggleFloatingMenu();
-            }
+            logPageVisit("Numéros numérisés (1936 à aujourd'hui)");
+            initQuickSelect();
+            renderNumeros();
         });
-
-        function setPageTitle(pageTitle) {
-            document.getElementById('current-page-title').innerText = pageTitle;
-            logPageVisit(pageTitle);
-        }
     </script>
 </body>
 </html>
