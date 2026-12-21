@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Index généraux - Société des Dix</title>
+    <title>Société des Dix</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -46,91 +46,6 @@
                 }
             }
         }
-
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
-
-        function logPageVisit(pageName) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
-
-            const maintenant = new Date();
-            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
-            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
-
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify({
-                    date: dateStr,
-                    heure: heureStr,
-                    page: pageName
-                })
-            }).catch(err => console.error("Erreur d'enregistrement :", err));
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            logPageVisit('Index généraux');
-        });
-
-        /**
-         * Convertit une URL GitHub (/blob/...) en URL brute (raw.githubusercontent.com)
-         * afin de permettre l'affichage dans une fenêtre modale sans blocage X-Frame-Options.
-         */
-        function toRawGithubUrl(githubBlobUrl) {
-            return githubBlobUrl
-                .replace('https://github.com/', 'https://raw.githubusercontent.com/')
-                .replace('/blob/', '/');
-        }
-
-        function openPdfModal(title, githubUrl, description) {
-            const modal = document.getElementById('pdf-modal');
-            const titleEl = document.getElementById('modal-pdf-title');
-            const subtitleEl = document.getElementById('modal-pdf-subtitle');
-            const downloadEl = document.getElementById('modal-pdf-download');
-            const iframeEl = document.getElementById('modal-pdf-frame');
-            const loaderEl = document.getElementById('pdf-loader');
-
-            const rawPdfUrl = toRawGithubUrl(githubUrl);
-            // Utilisation de Google Docs Viewer pour un affichage PDF universel et fluide en iframe
-            const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(rawPdfUrl);
-
-            titleEl.textContent = title;
-            subtitleEl.textContent = description || 'Recension effectuée par Gilles Gallichan';
-            downloadEl.href = rawPdfUrl;
-
-            loaderEl.classList.remove('hidden');
-            iframeEl.src = viewerUrl;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            logPageVisit('Index généraux - ' + title);
-        }
-
-        function closePdfModal() {
-            const modal = document.getElementById('pdf-modal');
-            const iframeEl = document.getElementById('modal-pdf-frame');
-
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            iframeEl.src = '';
-        }
-
-        // Fermeture de la modale au clic sur l'arrière-plan sombre
-        document.getElementById('pdf-modal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closePdfModal();
-            }
-        });
-
-        // Fermeture de la modale avec la touche Échap
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                if (!document.getElementById('pdf-modal').classList.contains('hidden')) closePdfModal();
-            }
-        });
     </script>
     <style>
         /* Protection explicite de Font Awesome 6 contre tout écrasement CSS externe */
@@ -340,7 +255,7 @@ SOCIÉTÉ DES DIX
     <i class="fa-solid fa-book-open text-gold-500 text-2xl md:text-3xl"></i>
     <span>Cahiers des Dix - Index généraux</span>
 </h4>
-                            <p class="text-sm text-academic-muted mt-2 max-w-3xl leading-relaxed">
+                            <p id="editorial-subtitle" class="text-sm text-academic-muted mt-2 max-w-3xl leading-relaxed">
                                 Répertoires cumulatifs couvrant quatre-vingt-dix années de publication des <em>Cahiers des Dix</em> (1936–2025). 
                             </p>
                         </div>
@@ -369,15 +284,16 @@ SOCIÉTÉ DES DIX
 
                             <!-- NŒUD 1 : Index analytique -->
                             <button type="button"
-                                onclick="openPdfModal('Index analytique / 1936-2025', 'https://github.com/sociocamera/societedesdix/blob/PDF/index-general-2025.pdf', 'Index thématique, onomastique et analytique de l’ensemble des études publiées dans les Cahiers des Dix.')"
-                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800">
+                                id="btn-case-1"
+                                disabled
+                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800 disabled:opacity-70 disabled:cursor-wait">
                                 <div>
                                     <div class="flex items-center justify-between mb-4">
                                         <span class="w-11 h-11 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors flex items-center justify-center text-lg border border-burgundy-100">
                                             <i class="fa-solid fa-sitemap"></i>
                                         </span>
-                                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
-                                            1936–2025
+                                        <span id="badge-case-1" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
+                                            Chargement…
                                         </span>
                                     </div>
                                     <h4 class="font-serif text-2xl font-bold text-burgundy-800 group-hover:text-burgundy-900 leading-snug">
@@ -401,15 +317,16 @@ SOCIÉTÉ DES DIX
 
                             <!-- NŒUD 2 : Répertoire des articles par auteurs -->
                             <button type="button"
-                                onclick="openPdfModal('Répertoire des articles par auteurs / 1936-2025', 'https://github.com/sociocamera/societedesdix/blob/PDF/liste-1936-2025.pdf', 'Bibliographie complète des contributions classées par ordre alphabétique des auteurs (1936–2025).')"
-                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800">
+                                id="btn-case-2"
+                                disabled
+                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800 disabled:opacity-70 disabled:cursor-wait">
                                 <div>
                                     <div class="flex items-center justify-between mb-4">
                                         <span class="w-11 h-11 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors flex items-center justify-center text-lg border border-burgundy-100">
                                             <i class="fa-solid fa-list-ul"></i>
                                         </span>
-                                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
-                                            1936–2025
+                                        <span id="badge-case-2" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
+                                            Chargement…
                                         </span>
                                     </div>
                                     <h4 class="font-serif text-2xl font-bold text-burgundy-800 group-hover:text-burgundy-900 leading-snug">
@@ -433,15 +350,16 @@ SOCIÉTÉ DES DIX
 
                             <!-- NŒUD 3 : Nombre d’articles et de notices nécrologiques par auteurs -->
                             <button type="button"
-                                onclick="openPdfModal('Nombre d’articles et de notices nécrologiques par auteurs / 1936-2025', 'https://github.com/sociocamera/societedesdix/blob/PDF/auteurs-liste-1936-2025.pdf', 'Tableau statistique des contributions et des notices biographiques ou nécrologiques par auteur.')"
-                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800">
+                                id="btn-case-3"
+                                disabled
+                                class="concept-node group text-left bg-[#fdfcfb] hover:bg-white border-2 border-academic-border hover:border-burgundy-800 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-800 disabled:opacity-70 disabled:cursor-wait">
                                 <div>
                                     <div class="flex items-center justify-between mb-4">
                                         <span class="w-11 h-11 rounded-xl bg-burgundy-50 text-burgundy-800 group-hover:bg-burgundy-800 group-hover:text-gold-400 transition-colors flex items-center justify-center text-lg border border-burgundy-100">
                                             <i class="fa-solid fa-chart-column"></i>
                                         </span>
-                                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
-                                            1936–2025
+                                        <span id="badge-case-3" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-600 border border-gold-400/30">
+                                            Chargement…
                                         </span>
                                     </div>
                                     <h4 class="font-serif text-2xl font-bold text-burgundy-800 group-hover:text-burgundy-900 leading-snug">
@@ -527,7 +445,7 @@ SOCIÉTÉ DES DIX
 
             <!-- Pied de la modale -->
             <div class="px-6 py-2.5 bg-[#fdfcfb] border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted shrink-0">
-                <span>Société des Dix • Recension de Gilles Gallichan (1936–2025)</span>
+                <span id="modal-pdf-footer-caption">Société des Dix • Recension de Gilles Gallichan (1936–2025)</span>
                 <button type="button" onclick="closePdfModal()" class="font-semibold text-burgundy-800 hover:underline">
                     Fermer l'aperçu
                 </button>
@@ -594,6 +512,105 @@ SOCIÉTÉ DES DIX
             }
         }
 
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDEFZVnwAN5rvk6_YsDfCa42kxL8i5FO46lMxbg62HGHrbeusR5E62DR6V2Ez6acN_/exec";
+
+        const CASES_CONFIG = {
+            "1": {
+                titre: "Index analytique",
+                description: "Index thématique, onomastique et analytique de l’ensemble des études publiées dans les Cahiers des Dix."
+            },
+            "2": {
+                titre: "Répertoire des articles par auteurs",
+                description: "Bibliographie complète des contributions classées par ordre alphabétique des auteurs."
+            },
+            "3": {
+                titre: "Nombre d’articles et de notices nécrologiques par auteurs",
+                description: "Tableau statistique des contributions et des notices biographiques ou nécrologiques par auteur."
+            }
+        };
+
+        function chargerDonneesIndexJsonp() {
+            return new Promise((resolve, reject) => {
+                const callbackName = '__indexGenerauxCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                const timeoutId = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Délai dépassé (JSONP)'));
+                }, 12000);
+
+                function cleanup() {
+                    clearTimeout(timeoutId);
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+                }
+
+                window[callbackName] = function(payload) {
+                    cleanup();
+                    resolve(payload);
+                };
+
+                script.onerror = function() {
+                    cleanup();
+                    reject(new Error('Échec de chargement du script JSONP'));
+                };
+
+                const sep = GOOGLE_SCRIPT_URL.includes('?') ? '&' : '?';
+                script.src = `${GOOGLE_SCRIPT_URL}${sep}callback=${encodeURIComponent(callbackName)}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        function appliquerDonneesIndex(payload) {
+            if (!payload || payload.status !== "success" || !Array.isArray(payload.data)) {
+                throw new Error((payload && payload.message) || "Réponse invalide du serveur Apps Script.");
+            }
+
+            payload.data.forEach(item => {
+                const num = String(item.caseNum);
+                const config = CASES_CONFIG[num];
+                if (!config) return;
+
+                const badgeEl = document.getElementById(`badge-case-${num}`);
+                if (badgeEl) {
+                    badgeEl.textContent = item.annees;
+                }
+
+                const btnEl = document.getElementById(`btn-case-${num}`);
+                if (btnEl && item.pdfUrl) {
+                    btnEl.disabled = false;
+                    btnEl.onclick = () => {
+                        openPdfModal(
+                            `${config.titre} / ${item.annees}`,
+                            item.pdfUrl,
+                            config.description,
+                            item.annees
+                        );
+                    };
+                }
+            });
+        }
+
+        async function chargerDonneesIndex() {
+            if (!GOOGLE_SCRIPT_URL) return;
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, { redirect: 'follow' });
+                const payload = await response.json();
+                appliquerDonneesIndex(payload);
+            } catch (err) {
+                try {
+                    const payload = await chargerDonneesIndexJsonp();
+                    appliquerDonneesIndex(payload);
+                } catch (jsonpErr) {
+                    console.error("Erreur lors de la lecture de la Google Sheet :", err, jsonpErr);
+                    ["1", "2", "3"].forEach(num => {
+                        const badgeEl = document.getElementById(`badge-case-${num}`);
+                        if (badgeEl) badgeEl.textContent = "Indisponible";
+                    });
+                }
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const horodateur = document.getElementById('horodateur-annee-societe');
             if (horodateur) {
@@ -601,9 +618,10 @@ SOCIÉTÉ DES DIX
                 horodateur.textContent = anneeCourante;
                 horodateur.setAttribute('datetime', anneeCourante);
             }
-        });
 
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+            chargerDonneesIndex();
+            logPageVisit('Index généraux');
+        });
 
         function logPageVisit(pageName) {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
@@ -626,38 +644,56 @@ SOCIÉTÉ DES DIX
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            logPageVisit('Index généraux');
-        });
-
         /**
-         * Convertit une URL GitHub (/blob/...) en URL brute (raw.githubusercontent.com)
-         * afin de permettre l'affichage dans une fenêtre modale sans blocage X-Frame-Options.
+         * Convertit une URL Google Drive (/file/d/...) ou GitHub (/blob/...)
+         * afin de permettre l'affichage dans une fenêtre modale et le téléchargement direct.
          */
-        function toRawGithubUrl(githubBlobUrl) {
-            return githubBlobUrl
-                .replace('https://github.com/', 'https://raw.githubusercontent.com/')
-                .replace('/blob/', '/');
+        function resolvePdfUrls(rawUrl) {
+            const driveMatch = rawUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                const fileId = driveMatch[1];
+                return {
+                    previewUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+                    downloadUrl: `https://drive.google.com/uc?export=download&id=${fileId}`
+                };
+            }
+
+            if (rawUrl.includes('github.com')) {
+                const rawGithub = rawUrl
+                    .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+                    .replace('/blob/', '/');
+                return {
+                    previewUrl: 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(rawGithub),
+                    downloadUrl: rawGithub
+                };
+            }
+
+            return {
+                previewUrl: rawUrl,
+                downloadUrl: rawUrl
+            };
         }
 
-        function openPdfModal(title, githubUrl, description) {
+        function openPdfModal(title, pdfUrl, description, annees) {
             const modal = document.getElementById('pdf-modal');
             const titleEl = document.getElementById('modal-pdf-title');
             const subtitleEl = document.getElementById('modal-pdf-subtitle');
             const downloadEl = document.getElementById('modal-pdf-download');
             const iframeEl = document.getElementById('modal-pdf-frame');
             const loaderEl = document.getElementById('pdf-loader');
+            const footerCaptionEl = document.getElementById('modal-pdf-footer-caption');
 
-            const rawPdfUrl = toRawGithubUrl(githubUrl);
-            // Utilisation de Google Docs Viewer pour un affichage PDF universel et fluide en iframe
-            const viewerUrl = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(rawPdfUrl);
+            const { previewUrl, downloadUrl } = resolvePdfUrls(pdfUrl);
 
             titleEl.textContent = title;
             subtitleEl.textContent = description || 'Recension effectuée par Gilles Gallichan';
-            downloadEl.href = rawPdfUrl;
+            downloadEl.href = downloadUrl;
+            if (footerCaptionEl && annees) {
+                footerCaptionEl.textContent = `Société des Dix • Recension de Gilles Gallichan (${annees})`;
+            }
 
             loaderEl.classList.remove('hidden');
-            iframeEl.src = viewerUrl;
+            iframeEl.src = previewUrl;
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
