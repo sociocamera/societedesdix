@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Société des Dix - Fondée en 1935</title>
+    <title>Membres actuels - Société des Dix</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -82,42 +82,32 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Carte conceptuelle : vignettes circulaires agrandies des membres */
+        /* Grille des membres émérites : alignement photo et nom */
         .fauteuil-node { cursor: pointer; }
         .fauteuil-node:focus { outline: none; }
-        .membre-ring { transition: stroke 0.2s ease, stroke-width 0.2s ease; }
-        .membre-halo { transition: opacity 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease; }
+        .membre-ring { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
         .fauteuil-node:hover .membre-ring,
         .fauteuil-node:focus .membre-ring,
         .fauteuil-node.is-active .membre-ring {
-            stroke: #c59b27; stroke-width: 3.8;
+            border-color: #c59b27;
+            box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.25);
         }
-        .fauteuil-node:hover .membre-halo,
-        .fauteuil-node:focus .membre-halo,
-        .fauteuil-node.is-active .membre-halo {
-            opacity: 1; stroke: #c59b27; stroke-width: 2;
-        }
-        .fauteuil-badge { transition: fill 0.2s ease; }
+        .fauteuil-badge { transition: background-color 0.2s ease, color 0.2s ease; }
         .fauteuil-node:hover .fauteuil-badge,
         .fauteuil-node:focus .fauteuil-badge,
-        .fauteuil-node.is-active .fauteuil-badge { fill: #c59b27; }
-        .fauteuil-node:hover .fauteuil-badge-text,
-        .fauteuil-node:focus .fauteuil-badge-text,
-        .fauteuil-node.is-active .fauteuil-badge-text { fill: #2c2a29; }
-        .membre-label-bg { transition: fill 0.2s ease, stroke 0.2s ease; }
+        .fauteuil-node.is-active .fauteuil-badge {
+            background-color: #c59b27;
+            color: #2c2a29;
+        }
+        .membre-label-bg { transition: background-color 0.2s ease, border-color 0.2s ease; }
         .fauteuil-node:hover .membre-label-bg,
         .fauteuil-node:focus .membre-label-bg,
         .fauteuil-node.is-active .membre-label-bg {
-            fill: #fdf2f4; stroke: #c59b27;
-        }
-        .connector-line {
-            transition: stroke 0.22s ease, stroke-width 0.22s ease, opacity 0.22s ease;
-        }
-        .connector-line.is-active {
-            stroke: #c59b27; stroke-width: 2.8; stroke-dasharray: none; opacity: 1;
+            background-color: #fdf2f4;
+            border-color: #c59b27;
         }
 
-        /* Liste arborescente des anciens occupants du fauteuil */
+        /* Liste arborescente des occupants du fauteuil */
         .fauteuil-tree {
             position: relative;
             list-style: none;
@@ -255,7 +245,6 @@
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
-
             </nav>
 
             <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb] shrink-0">
@@ -291,12 +280,12 @@ SOCIÉTÉ DES DIX
         </header>
 
         <main class="flex-1 p-4 sm:p-6 md:p-8 w-full lg:w-[75%] max-w-none mx-auto" id="main-content">
-<section id="section-composition-2026" class="fade-in bg-white rounded-2xl border border-academic-border p-6 md:p-8 shadow-sm space-y-6">
+            <section id="section-composition-emerites" class="fade-in bg-white rounded-2xl border border-academic-border p-6 md:p-8 shadow-sm space-y-6">
                 <!-- En-tête de la section -->
                 <div class="border-b border-academic-border pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                     <div class="max-w-3xl space-y-1.5">
                         <h2 class="font-serif text-3xl font-bold text-burgundy-800">
-                            La composition actuelle de la Société des Dix</span>
+                            Membres actuels
                         </h2>
                     </div>
                     <div class="text-xs text-academic-muted bg-[#fcfbf9] border border-academic-border rounded-lg px-3.5 py-2 shrink-0">
@@ -305,98 +294,24 @@ SOCIÉTÉ DES DIX
                     </div>
                 </div>
 
-                <!-- Disposition : Carte conceptuelle (gauche) + Case biographique dédiée (droite) -->
+                <!-- Disposition : Grille des membres (gauche) + Case biographique dédiée (droite) -->
                 <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
                     
-                    <!-- CARTE CONCEPTUELLE INTERACTIVE SVG ÉLARGIE (7 colonnes) -->
-                    <div id="carte-conceptuelle-container" class="xl:col-span-8 relative bg-[#fcfbf9] rounded-2xl border border-academic-border p-3 md:p-4">
+                    <!-- GRILLE ALIGNÉE DES MEMBRES ÉMÉRITES (8 colonnes, 4 membres par ligne) -->
+                    <div id="carte-conceptuelle-container" class="xl:col-span-8 relative bg-[#fcfbf9] rounded-2xl border border-academic-border p-4 md:p-6 flex flex-col justify-between gap-5">
                         
-                        <!-- FICHE PERMANENTE DU DOMAINE D'EXPERTISE DANS LE COIN SUPÉRIEUR DROIT (DÉSACTIVÉE) -->
-                        <div id="hover-expertise-badge" aria-live="polite" class="hidden pointer-events-none absolute top-4 right-4 z-10 opacity-100 translate-y-0 transition-all duration-200 bg-white/95 backdrop-blur-sm border border-gold-400 shadow-md rounded-xl px-3.5 py-2 max-w-[260px]">
-                            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-gold-600">
-                                <i class="fa-solid fa-award text-burgundy-800"></i>
-                                <span id="hover-expertise-fauteuil">Fauteuil #1 • Chantal Savoie</span>
-                            </div>
-                            <p id="hover-expertise-text" class="text-xs font-semibold text-burgundy-800 leading-snug mt-0.5">
-                                Lettres & culture des femmes
-                            </p>
-                        </div>
-
-                        <svg id="carte-conceptuelle-dix" viewBox="0 0 1320 1240" class="w-full h-auto select-none" role="img" aria-label="Carte conceptuelle interactive de la Société des Dix">
-                            <defs>
-                                <radialGradient id="centreGlow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#6b1d2f" />
-                                    <stop offset="82%" stop-color="#4a121e" />
-                                    <stop offset="100%" stop-color="#350b14" />
-                                </radialGradient>
-                                <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                    <circle cx="2" cy="2" r="1" fill="#e2dcd2" opacity="0.7" />
-                                </pattern>
-                                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-                                    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2c2a29" flood-opacity="0.1" />
-                                </filter>
-                                <!-- Clips circulaires générés dynamiquement pour chaque vignette -->
-                                <g id="concept-clip-paths"></g>
-                            </defs>
-
-                            <!-- Fond subtil et anneaux orbitaux élargis -->
-                            <rect x="0" y="0" width="1320" height="1240" rx="16" fill="url(#dotGrid)" />
-                            <circle cx="660" cy="610" r="465" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.55" />
-                            <circle cx="660" cy="610" r="195" fill="none" stroke="#e8e5e0" stroke-width="1.5" />
-
-                            <!-- Liaisons générées dynamiquement entre le centre (660, 610) et les 10 membres -->
-                            <g id="concept-connectors"></g>
-
-                            <!-- NŒUD CENTRAL : SOCIÉTÉ DES DIX -->
-                            <g transform="translate(660, 610)" filter="url(#softShadow)">
-                                <circle cx="0" cy="0" r="96" fill="#ffffff" stroke="#d4af37" stroke-width="2" />
-                                <circle cx="0" cy="0" r="87" fill="url(#centreGlow)" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.65" />
-                                <!-- Icône de fauteuil académique -->
-                                <g transform="translate(0, 4)" fill="none" stroke="#d4af37" stroke-linecap="round" stroke-linejoin="round">
-                                    <!-- Couronnement / fronton du dossier -->
-                                    <path d="M -14 -44 Q 0 -53 14 -44" stroke-width="2.4" />
-                                    <circle cx="0" cy="-49" r="2.2" fill="#d4af37" stroke="none" />
-                                    <!-- Dossier capitonné -->
-                                    <path d="M -25 -36 Q 0 -43 25 -36 L 22 6 L -22 6 Z" fill="#d4af37" fill-opacity="0.16" stroke-width="2.6" />
-                                    <path d="M -18 -29 Q 0 -34 18 -29 L 16 0 L -16 0 Z" stroke-width="1.3" stroke-opacity="0.75" />
-                                    <!-- Boutons de capitonnage -->
-                                    <circle cx="-8" cy="-16" r="1.4" fill="#d4af37" stroke="none" />
-                                    <circle cx="8" cy="-16" r="1.4" fill="#d4af37" stroke="none" />
-                                    <circle cx="0" cy="-8" r="1.4" fill="#d4af37" stroke="none" />
-                                    <!-- Accoudoirs galbés -->
-                                    <path d="M -22 -6 C -35 -6 -37 3 -31 11 L -24 11" stroke-width="2.6" />
-                                    <path d="M 22 -6 C 35 -6 37 3 31 11 L 24 11" stroke-width="2.6" />
-                                    <!-- Montants d'accoudoirs -->
-                                    <line x1="-26" y1="11" x2="-26" y2="22" stroke-width="2.4" />
-                                    <line x1="26" y1="11" x2="26" y2="22" stroke-width="2.4" />
-                                    <!-- Assise / coussin -->
-                                    <rect x="-25" y="6" width="50" height="11" rx="4" fill="#d4af37" fill-opacity="0.28" stroke-width="2.4" />
-                                    <!-- Ceinture sculptée -->
-                                    <rect x="-27" y="17" width="54" height="6" rx="2" fill="#d4af37" fill-opacity="0.85" stroke-width="1.8" />
-                                    <!-- Pieds avant et arrière -->
-                                    <path d="M -23 23 L -26 42" stroke-width="2.8" />
-                                    <path d="M 23 23 L 26 42" stroke-width="2.8" />
-                                    <path d="M -14 23 L -15 38" stroke-width="2" stroke-opacity="0.7" />
-                                    <path d="M 14 23 L 15 38" stroke-width="2" stroke-opacity="0.7" />
-                                    <!-- Entretoise -->
-                                    <line x1="-24" y1="33" x2="24" y2="33" stroke-width="1.6" stroke-opacity="0.8" />
-                                </g>
-                            </g>
-
-                            <!-- GROUPE DES 10 VIGNETTES CIRCULAIRES GÉNÉRÉ DYNAMIQUEMENT -->
-                            <g id="concept-fauteuils"></g>
-                        </svg>
+                        <div id="concept-fauteuils" role="list" aria-label="Liste des membres émérites de la Société des Dix" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-7 items-start my-auto"></div>
                     </div>
 
-                    <!-- CASE DÉDIÉE À DROITE : BIOGRAPHIE DE L'OCCUPANT (5 colonnes) -->
+                    <!-- CASE DÉDIÉE À DROITE : BIOGRAPHIE DU MEMBRE ÉMÉRITE (4 colonnes) -->
                     <aside id="biographie-panel" aria-live="polite" class="xl:col-span-4 bg-[#fcfbf9] rounded-2xl border border-academic-border p-6 shadow-sm flex flex-col justify-between min-h-[540px] overflow-hidden">
                         <div id="bio-scroll-container" class="space-y-4 flex-1 min-h-0 pr-1">
                             <div class="flex items-center justify-between gap-2">
                                 <span id="bio-contexte-tag" class="text-[11px] font-medium text-academic-muted bg-white border border-academic-border px-2.5 py-0.5 rounded-full">
-                                    Lettres & culture des femmes
+                                    Chargement…
                                 </span>
                                 <a id="bio-institution-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy-800 hover:text-gold-600 transition-colors shrink-0">
-                                    <span>Institution</span>
+                                    <span>Lien externe</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                                 </a>
                             </div>
@@ -404,14 +319,14 @@ SOCIÉTÉ DES DIX
                             <div class="flex items-center gap-4 pt-1">
                                 <div>
                                     <h3 id="bio-nom" class="font-serif text-2xl font-bold text-burgundy-800 leading-tight">
-                                        Chantal Savoie
+                                        Chargement des membres…
                                     </h3>
                                     <p id="bio-affiliation" class="hidden text-xs text-academic-muted leading-snug mt-0.5"></p>
                                     <div id="bio-discipline" class="text-xs font-medium text-gold-600 mt-0.5">
                                         <div class="flex flex-wrap items-center gap-1.5">
-                                            <span>Membre titulaire •</span>
+                                            <span>Membre émérite •</span>
                                             <span id="bio-fauteuil-toggle" role="button" tabindex="0" onclick="basculerHistoriqueFauteuil()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerHistoriqueFauteuil();}" aria-expanded="false" class="inline-flex items-center gap-1 cursor-pointer select-none hover:text-burgundy-800 transition-colors">
-                                                <span id="bio-fauteuil-label">Fauteuil #1</span>
+                                                <span id="bio-fauteuil-label">Fauteuil # 1</span>
                                                 <i id="bio-fauteuil-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
                                             </span>
                                         </div>
@@ -423,7 +338,7 @@ SOCIÉTÉ DES DIX
                             <div class="w-14 h-0.5 bg-gold-400"></div>
 
                             <div id="bio-texte" class="text-sm text-gray-700 leading-relaxed space-y-3 text-justify">
-                                <!-- Injecté dynamiquement -->
+                                <p class="text-academic-muted italic">Chargement des données depuis Google Sheets…</p>
                             </div>
 
                             <div class="pt-1">
@@ -433,17 +348,15 @@ SOCIÉTÉ DES DIX
                                 </span>
                                 <div id="publications-contenu" class="hidden mt-1.5"></div>
                             </div>
-
-
                         </div>
 
                         <div class="pt-4 mt-4 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
-                            <span id="bio-navigation-hint">Fauteuil actif : #1 sur 10</span>
+                            <span id="bio-navigation-hint">—</span>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="stepFauteuil(-1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Fauteuil précédent">
+                                <button type="button" onclick="stepFauteuil(-1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Membre précédent">
                                     <i class="fa-solid fa-chevron-left"></i>
                                 </button>
-                                <button type="button" onclick="stepFauteuil(1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Fauteuil suivant">
+                                <button type="button" onclick="stepFauteuil(1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Membre suivant">
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </button>
                             </div>
@@ -457,12 +370,14 @@ SOCIÉTÉ DES DIX
 
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        const EMERITES_SHEET_URL = "https://script.google.com/macros/s/AKfycbxx6ckK342HNNctL1ZjxHxzqwFWsVdl6ArAzxkB3QNkebMsLdIp7uKvHC2FhZWF7G8t/exec?statut=%C3%89m%C3%A9rite";
+        const PORTRAIT_DEFAUT = "https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png";
 
         function logPageVisit(pageName) {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
 
             const maintenant = new Date();
-            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const dateStr = maintenant.toLocaleDateString('fr-CA');
             const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
 
             fetch(GOOGLE_SCRIPT_URL, {
@@ -484,21 +399,21 @@ SOCIÉTÉ DES DIX
             document.querySelectorAll('.annee-courante').forEach((el) => {
                 el.textContent = anneeActuelle;
             });
+            const horodateur = document.getElementById('horodateur-annee-societe');
+            if (horodateur) {
+                horodateur.textContent = anneeActuelle;
+                horodateur.setAttribute('datetime', anneeActuelle);
+            }
             document.querySelectorAll('a[href*="2026"]').forEach((link) => {
                 link.href = link.href.replace(/2026/g, encodeURIComponent(anneeActuelle));
             });
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            appliquerHorodateurAnnee();
-            const anneeActuelle = new Date().getFullYear();
-            logPageVisit(`Les membres actuels de la Société des Dix [${anneeActuelle}]`); 
-        });
-
         function toggleSubmenu(id) {
             const submenu = document.getElementById(id);
             const icon = document.getElementById(id + '-icon');
-            
+            if (!submenu || !icon) return;
+
             if (submenu.classList.contains('hidden')) {
                 submenu.classList.remove('hidden');
                 icon.classList.add('rotate-180');
@@ -508,161 +423,48 @@ SOCIÉTÉ DES DIX
             }
         }
 
-        function setPageTitle(pageTitle) {
-            document.getElementById('current-page-title').innerText = pageTitle;
-            logPageVisit(pageTitle);
-        }
-
-        // Données des 10 fauteuils en ordre numérique croissant
-        const fauteuilsDix = [
-            {
-                id: 1,
-                fauteuil: "Fauteuil # 1",
-                nom: "Chantal Savoie",
-                nomCourtLigne1: "Chantal",
-                nomCourtLigne2: "Savoie",
-                contexte: "Depuis 2026",
-                img: "https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz",
-                bio: `* Fauteuil précédemment occupé par Simon Langlois (2007), Pierre Trépanier (1988), Philippe Sylvain (1969), Gérard Malchelosse (1935).\n\nChantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec, dont elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) parus aux Presses de l’Université Laval.\n\nChantal Savoie signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 2,
-                fauteuil: "Fauteuil # 2",
-                nom: "Jean-François Palomino",
-                nomCourtLigne1: "J.-F.",
-                nomCourtLigne2: "Palomino",
-                contexte: "Depuis 2022",
-                img: "https://lh3.googleusercontent.com/d/13tA8zohfl0zAwjM0o4iox5swL8GHoAXK?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Victor Morin (1935), Louis-Philippe Audet (1959), Lucien Campeau (1973), Mireille Barrière (1998), Yvan Lamonde (2000), Andrée Fortin (2015).\n\nProfesseur au Département d’histoire de l’Université du Québec à Montréal, Jean-François Palomino est spécialiste de la cartographie de la Nouvelle-France. Détenteur d’un doctorat en histoire à l’Université de Montréal, il se mérite en 2019 le prix Louise-Dechêne de l’Institut d’histoire de l’Amérique française. Membre de la Commission de toponymie du Québec et du Centre de recherche interuniversitaire sur les humanités numériques, il a occupé les postes de cartothécaire et de coordonnateur à Bibliothèque et Archives nationales du Québec entre 2000 et 2023. Dans ces fonctions, il a contribué à l’enrichissement et à la valorisation des collections patrimoniales, tout en développant des projets de recherche et de diffusion numérique. Avec Raymonde Litalien et Denis Vaugeois, il est co-auteur du livre La mesure d’un continent : atlas historique de l’Amérique du Nord, 1492-1814, récipiendaire du prix Marcel-Couture et du prix Hercule-Catenacci. Il publie en 2026 aux éditions Boréal le livre Cartographier la Nouvelle-France : le savoir géographique au service de l’État (1534-1744).`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 3,
-                fauteuil: "Fauteuil # 3",
-                nom: "Christian Blais",
-                nomCourtLigne1: "Christian",
-                nomCourtLigne2: "Blais",
-                contexte: "Depuis 2019",
-                img: "https://lh3.googleusercontent.com/d/1MmA0CmIUWD4r3Ai5MKpuCO8AKEgWlE8T?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Gilles Gallichan (1993), Luc Lacourcière (1967), Léo-Paul Desrosiers (1941), Ægidius Fauteux (1935).\n\nChristian Blais est originaire de Carleton-sur-Mer, en Gaspésie. Diplômé en histoire à l’Université de Montréal et à l’Université Laval. Depuis 2002, il est historien à la Bibliothèque de l’Assemblée nationale, où il a notamment travaillé au programme de reconstitution des débats parlementaires antérieurs à 1963. Il est membre de la Société des Dix depuis 2019.\n\nSpécialiste de l’histoire politique et parlementaire du XVIIIe siècle, ses recherches sur le Québec couvrent également l’époque de la Nouvelle-France ainsi que l’État libéral moderne depuis le XIXe siècle jusqu’à nos jours.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 4,
-                fauteuil: "Fauteuil # 4",
-                nom: "Denys Delâge",
-                nomCourtLigne1: "Denys",
-                nomCourtLigne2: "Delâge",
-                contexte: "Depuis 2005",
-                img: "https://lh3.googleusercontent.com/d/1Sxofsji6vaZ7881OIvHcwalhendxI76Z?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Roger Le Moine (1988), Raymond Douville (1948), É.-Z. Massicotte (1935).\n\nDenys Delâge est membre de la Société des Dix depuis décembre 2004. Historien et sociologue rattaché au département de sociologie de l’Université Laval, il est reconnu pour la qualité de ses travaux sur l’histoire des Amérindiens et sur les réseaux d’alliance franco et anglo amérindiens dans l’est de l’Amérique du Nord aux XVIIe et XVIIIIe siècles.\n\nIl détient une licence en histoire de l’Université de Montréal (1965), une maîtrise en sociologie de la même université (1968) et un doctorat en histoire de l’École des Hautes Études en Sciences Sociales de l’Université de Paris I (1981), réalisé sous la direction d’Emmanuel Le Roy Ladurie.\n\nSon ouvrage, Le Pays renversé, Amérindiens et Européens en Amérique du Nord-Est 1600-1664 (Éditions du Boréal, 1985 et 1991), également paru en anglais chez UBC Press, lui a mérité de prix Lionel-Groulx du meilleur livre d’histoire (1986) et le prix John-Porter du meilleur livre canadien en sciences sociales. Mentionnons également un ouvrage dont il est coauteur avec Jean-Pierre Sawaya : Les traités des Sept-Feux avec les Britanniques : droits et pièges d’un héritage colonial au Québec (Septentrion, 2001). Il a publié de nombreux articles dans diverses revues dont Recherches Amérindiennes au Québec. On y trouve notamment une histoire du commerce dans le village huron de Wendake (Lorette) et deux articles sur la Grande Paix de 1701. Ses recherches en cours portent sur les dynamiques foncière, scolaire et judiciaire dans les rapports entre Européens et Amérindiens.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 5,
-                fauteuil: "Fauteuil # 5",
-                nom: "Jacques Des Rochers",
-                nomCourtLigne1: "Jacques",
-                nomCourtLigne2: "Des Rochers",
-                contexte: "Depuis 2025",
-                img: "https://lh3.googleusercontent.com/d/1GqUX0fplaeQyNj8sCFzx7TA4_eoozGOO?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Laurier Lacroix (2005), Claude Galarneau (1978), Jean-Charles Bonenfant (1963), Jean Bruchési (1943), Francis-J. Audet (1935).\n\nJacques Des Rochers est conservateur principal de l’art québécois et canadien au Musée des beaux-arts de Montréal depuis 2023, après avoir été conservateur de l’art québécois et canadien avant 1945, depuis 2002. Il a développé le concept d’exposition des collections dont il est responsable au nouveau pavillon Claire et Marc Bourgie, inauguré en 2011, et dirigé à cette occasion la première publication d’envergure dédiée à ce corpus. Il a été commissaire de plusieurs expositions, notamment L’Héritage artistique des Sulpiciens de Montréal (2007). Plus récemment, il a été co-commissaire de l’exposition et co-directeur de la publication Une modernité des années vingt. Montréal. Le Groupe de Beaver Hall (2015), de même que Riopelle. À la rencontre des territoires nordiques et des cultures autochtones (2020). Ses projets ont été plusieurs fois primés.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 6,
-                fauteuil: "Fauteuil # 6",
-                nom: "Lucie Robert",
-                nomCourtLigne1: "Lucie",
-                nomCourtLigne2: "Robert",
-                contexte: "Depuis 2018",
-                img: "https://lh3.googleusercontent.com/d/18bCDdim7E0mlJRjMezb6X4qB1Ny7RC5K?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Olivier Maurault (1935), Armand Yon (1966), Pierre Savard (1979), Bernard Andrès (1999).\n\n« La langue est la métaphore de l’histoire ». Lucie Robert, vous le savez, est ma collègue au Département d’Études littéraires de l’UQAM. Elle y fut même ma directrice durant quelques années. Un département où nous avons elle et moi enseigné les Lettres et la dramaturgie québécoises, mais aussi la sociocritique. C’est dire que nos intérêts académiques ont toujours convergé et qu’ils se recoupent encore. C’est pourquoi je me réjouis aujourd’hui de lui passer le relais à la Société des Dix, en vous adressant ces quelques mots de présentation.\n\nLucie a été formée à l’Université Laval où ses études doctorales ont porté sur le Manuel d’histoire littéraire de Camille Roy et sur l’institution littéraire au Québec. Elle a reçu deux fois le Prix Raymond-Klibansky, d’abord pour la publication de sa thèse, puis, en collaboration, pour sa participation au premier tome de La Vie littéraire au Québec. Ce tome, placé sous la direction de Maurice Lemire, portait sur ma période de prédilection : 1764-1805. Il est paru en 1991, à l’époque où je lançais moi-même le chantier de l’Archéologie du littéraire au Québec.\n\nFidèle artisane du vaste projet La Vie littéraire au Québec, initié par l’Université Laval, Lucie a co-dirigé avec Denis Saint-Jacques le tome V (sur le tournant du XXe s). Avant même La Vie littéraire au Québec, Lucie collaborait déjà au projet antérieur du Dictionnaire des œuvres littéraires du Québec (tomes 2 à 5, 8, 9).\n\nDans La Vie littéraire Lucie est responsable des sections sur les Biographies, l’histoire (comme genre littéraire), la vie théâtrale et les textes dramatiques. J’ajoute que, spécialiste de la dramaturgie québécoise, Lucie tient avec application, depuis plus de 30 ans, la chronique « Dramaturgie », dans Voix et images. Vous l’avez peut-être aussi entendu ses chroniques de dramaturgie à Radio-Canada.\n\nCe qu’on sait moins, car c’est secret (j’ai mes renseignements!), c’est que Lucie a fourni dans l’ombre (sans signature) la majeure partie des chapitres sur l’Éloquence religieuse, les Satires, les Pamphlets et la Polémique au XIXe siècle. Actuellement, elle s’occupe des radioromans, des causeries radiophoniques et de la Littérature jeunesse. Bientôt viendra, en plus de ces sujets, la littérature télévisuelle avec le prochain tome de La vie littéraire: 1948-1962.\n\nSpécialiste du XIXe siècle québécois, mais aussi de la première moitié du XXe, Lucie s’intéresse à l’histoire littéraire des femmes, mais, plus largement, aux Lettres et à la scène québécoises (en théâtre, elle « couvre » aussi toute la production contemporaine). Elle a dirigé d’importants projets subventionnés, dont le fameux CRILCQ (Centre interuniversitaire de recherche sur la littérature et la culture québécoises). Durant ces 10 dernières années, elle a aussi animé deux projets CRSH, l’un sur l’Histoire de la vie artistique au Québec de la fin du XIXe siècle à la Deuxième guerre mondiale, et l’autre sur la vie artistique au Québec (1895-1948).`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 7,
-                fauteuil: "Fauteuil # 7",
-                nom: "Jocelyne Mathieu",
-                nomCourtLigne1: "Jocelyne",
-                nomCourtLigne2: "Mathieu",
-                contexte: "Depuis 1999",
-                img: "https://lh3.googleusercontent.com/d/1_kWiRb8HH2k24RpRPjjKXeuMqdqo3PkU?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Jean Simard (1991), Benoît Lacroix (1982), Robert-Lionel Séguin (1963), Antoine Roy (1953), Pierre Georges Roy (1935).\n\nJocelyne Mathieu est détentrice d’un doctorat en ethnologie de l’École des hautes études en sciences sociales de Paris et professeure titulaire en ethnologie du Québec et des francophones en Amérique du Nord au Département des sciences historiques à la Faculté des lettres et des sciences humaines de l’Université Laval à Québec. Comme professeure-chercheure, elle s’intéresse à la culture matérielle et aux coutumes, notamment en ce qui touche le costume et le textile, la vie domestique et quotidienne, les manières d’habiter, les arts populaires. Elle porte une attention toute spéciale à la vie des femmes, dans leurs témoignages oraux et écrits, entre autres dans la littérature personnelle. Directrice de plusieurs recherches de maitrise et de doctorat, l’Université Laval lui a décerné en 2014 un prix d’excellence en enseignement, volet «Encadrement aux cycles supérieurs», pour la qualité de sa supervision et la reconnaissance des étudiants diplômés. Elle a aussi été appelée à occuper plusieurs fonctions universitaires, notamment comme vice-doyenne aux études à la Faculté des lettres (1995-1997), adjointe au vice-rectorat aux études (1997-1999) et présidente de la Commission des études de l’Université Laval (1999-2007). Elle est membre de la Société des Dix depuis 2000.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 8,
-                fauteuil: "Fauteuil # 8",
-                nom: "Louise Pothier",
-                nomCourtLigne1: "Louise",
-                nomCourtLigne2: "Pothier",
-                contexte: "Depuis 2020",
-                img: "https://lh3.googleusercontent.com/d/1jfps6jVty-H078bpk-JuVID-z4qJIVqp?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Fernand Harvey (1997), Guy-Marie Oury (1983), Séraphin Marion (1962), Albert Tessier (1935).\n\nConservatrice et archéologue en chef à Pointe-à-Callière, cité d’archéologie et d’histoire de Montréal, Louise Pothier oeuvre en interprétation du patrimoine depuis plus de 25 ans. Cofondatrice et directrice de la revue québécoise d’archéologie Mémoires vives (1992-1996), elle a également publié plusieurs textes dans des revues d’archéologie et d’histoire et des ouvrages collectifs.\n\nAprès une dizaine d’années comme chargée de projets en exposition à Pointe-à-Callière, elle est maintenant responsable du volet archéologie et conservation dans le cadre du projet d’expansion du Musée, notamment pour la mise en valeur du Fort de Ville-Marie et pour les travaux de recherches archéologiques menés sur le site du marché Sainte-Anne/Parlement de la province du Canada. Elle dirige la collection « Archéologie du Québec », produite par Pointe-à-Callière en partenariat avec le ministère de la Culture et des Communications, éditée par les Éditions de l’Homme. En 2019, elle a reçu le prix des Dix décerné par la Société des Dix pour souligner son engagement dans la recherche et sa contribution à l’histoire de Montréal et du Québec. La Société historique de Montréal a également remis sa médaille 2019 à Louise Pothier et son équipe d’archéologues à Pointe-à-Callière pour leur contribution à l’histoire de Montréal.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 9,
-                fauteuil: "Fauteuil # 9",
-                nom: "Louis-Georges Harvey",
-                nomCourtLigne1: "L.-G.",
-                nomCourtLigne2: "Harvey",
-                contexte: "Depuis 2011",
-                img: "https://lh3.googleusercontent.com/d/1Kr7mis6M0ZDgAm1csJ6Yqv1ROyW2deDC?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marcel Moussette (1997), André Vachon (1970), Jacques Rousseau (1951), Aristide-Beaugrand-Champagne (1935).\n\nLouis-Georges Harvey est professeur titulaire au Département d’histoire de l’Université Bishop. Il y enseigne notamment l’histoire du Québec et des États-Unis, ainsi que l’histoire des Amériques dans une perspective comparative. Spécialiste de l’histoire politique et de l’histoire culturelle, il a publié de nombreux articles sur la diffusion de l’imprimé en Amérique au XVIIIe et XIXe siècle et sur le discours politique au Québec et aux États-Unis avant 1840.\n\nSon ouvrage Le Printemps de l’Amérique française, Américanité, anticolonialisme et républicanisme dans le discours politique québécois, 1805-1837 (Boréal, 2005) a contesté les interprétations dominantes du mouvement patriote. Il travaille actuellement sur le discours politique des Anglophones du Bas-Canada.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            },
-            {
-                id: 10,
-                fauteuil: "Fauteuil # 10",
-                nom: "Dominique Deslandres",
-                nomCourtLigne1: "Dominique",
-                nomCourtLigne2: "Deslandres",
-                contexte: "Depuis 2017",
-                img: "https://lh3.googleusercontent.com/d/1rpl3xNu6xh85o6h4B_WOVOBXSZG-uIQL?auto=format&fit=crop&q=80&w=500",
-                bio: `* Fauteuil précédemment occupé par Marie-Thérèse Lefebvre (2002), Michel Lessard (1994), André Sévigny (1988), Sylvio LeBlond (1969), Léon Trépanier (1954), Maréchal Nantel (1940), Montarville Boucher de la Bruère (1935).\n\nLa Société des Dix a accueilli en novembre 2017 Dominique Deslandres en remplacement de Marie-Thérèse Lefebvre, devenue membre émérite.\n\nProfesseure titulaire au Département d’histoire de l’Université de Montréal, elle consacre ses travaux à l’histoire comparée des mentalités socioreligieuses d’Europe et d’Amérique à l’époque moderne. Ses recherches portent aussi sur l’histoire comparée de la construction identitaire aux 16e-18e siècles en Europe et en Amérique.\n\nParmi plusieurs publications de Dominique Deslandres, signalons son ouvrage Croire et faire croire. Les missions françaises au 17e siècle (Paris, Fayard, 2003) qui démontre les liens profonds unissant la perception de l’altérité et les représentations de l’identité moderne dans le contexte de la première mondialisation que constitue l’impérialisme missionnaire alors même que la France subissait une véritable colonisation interne. Elle rédige en ce moment une biographie de Marie Guyart de l’Incarnation, fondatrice du tout premier établissement d’enseignement féminin en Amérique, tout en poursuivant ses travaux sur les rôles des sexes, de la religion et de la politique dans l’histoire de l’expansion française moderne.`,
-                affiliation: "",
-                institution: "",
-                publications: `Disponible sous peu...`
-            }
-        ];
-
-        function calculerPositionsFauteuils(count, cx, cy, rx, ry) {
-            const positions = [];
-            for (let i = 0; i < count; i++) {
-                const angle = (-Math.PI / 2) + (i * (2 * Math.PI / count));
-                positions.push({
-                    x: Math.round(cx + rx * Math.cos(angle)),
-                    y: Math.round(cy + ry * Math.sin(angle))
-                });
-            }
-            return positions;
-        }
-
-        let activeFauteuilId = 1;
+        // Tableau peuplé dynamiquement depuis la feuille DB-Émérites
+        let fauteuilsDix = [];
+        let activeIndex = 0;
         let isBioExpanded = false;
         let isPublicationsExpanded = false;
         let isFauteuilHistoryExpanded = false;
+
+        function extraireDriveFileId(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return null;
+            const matchDriveFile = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (matchDriveFile) return matchDriveFile[1];
+            const matchDriveOpen = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (raw.includes('drive.google.com') && matchDriveOpen) return matchDriveOpen[1];
+            const matchLh3 = raw.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+            if (matchLh3) return matchLh3[1];
+            return null;
+        }
+
+        function construireCandidatsPhoto(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return [PORTRAIT_DEFAUT];
+            const fileId = extraireDriveFileId(raw);
+            if (fileId) {
+                return [
+                    `https://lh3.googleusercontent.com/d/${fileId}=s500`,
+                    `https://drive.google.com/thumbnail?id=${fileId}&sz=w500`,
+                    `https://drive.google.com/uc?export=view&id=${fileId}`,
+                    PORTRAIT_DEFAUT
+                ];
+            }
+            return [raw, PORTRAIT_DEFAUT];
+        }
+
+        function decouperNomDeuxLignes(nomComplet) {
+            const parts = String(nomComplet || '').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return { ligne1: '', ligne2: '' };
+            if (parts.length === 1) return { ligne1: parts[0], ligne2: '' };
+            const ligne2 = parts[parts.length - 1];
+            const ligne1 = parts.slice(0, -1).join(' ');
+            return { ligne1, ligne2 };
+        }
 
         function synchroniserHauteurBiographie() {
             const leftCard = document.getElementById('carte-conceptuelle-container');
@@ -681,12 +483,8 @@ SOCIÉTÉ DES DIX
             }
         }
 
-        function compterMots(texte) {
-            return texte.trim().split(/\s+/).filter(Boolean).length;
-        }
-
-        function extraireFauteuilPrecedent(bioTexte) {
-            const paragraphes = bioTexte
+        function extraireFauteuilPrecedent(bioTexte, historiqueTexte) {
+            const paragraphes = (bioTexte || '')
                 .split('\n\n')
                 .map(p => p.trim())
                 .filter(Boolean);
@@ -705,7 +503,12 @@ SOCIÉTÉ DES DIX
                 return { occupants, corpsBio };
             }
 
-            return { occupants: [], corpsBio: bioTexte };
+            const occupants = String(historiqueTexte || '')
+                .split(/\r?\n|,/)
+                .map(item => item.trim())
+                .filter(Boolean);
+
+            return { occupants, corpsBio: bioTexte || '' };
         }
 
         function basculerHistoriqueFauteuil() {
@@ -714,7 +517,7 @@ SOCIÉTÉ DES DIX
         }
 
         function tronquerParagraphesMots(bioTexte, limiteMots) {
-            const paragraphes = bioTexte
+            const paragraphes = (bioTexte || '')
                 .split('\n\n')
                 .map(p => p.trim())
                 .filter(Boolean);
@@ -755,7 +558,7 @@ SOCIÉTÉ DES DIX
         }
 
         function rendreTexteBiographie() {
-            const membre = fauteuilsDix.find(m => m.id === activeFauteuilId);
+            const membre = fauteuilsDix[activeIndex];
             if (!membre) return;
 
             const bioContainer = document.getElementById('bio-texte');
@@ -763,17 +566,15 @@ SOCIÉTÉ DES DIX
             const fauteuilToggle = document.getElementById('bio-fauteuil-toggle');
             const fauteuilIcon = document.getElementById('bio-fauteuil-icon');
             const fauteuilHistoryContainer = document.getElementById('bio-fauteuil-history-container');
-            const { occupants, corpsBio } = extraireFauteuilPrecedent(membre.bio);
+
+            const { occupants, corpsBio } = extraireFauteuilPrecedent(membre.bio, membre.historique);
+            const corpsBioTrim = corpsBio.trim();
 
             if (fauteuilToggle) {
                 fauteuilToggle.setAttribute('aria-expanded', isFauteuilHistoryExpanded ? 'true' : 'false');
             }
             if (fauteuilIcon) {
-                if (isFauteuilHistoryExpanded) {
-                    fauteuilIcon.classList.add('rotate-180');
-                } else {
-                    fauteuilIcon.classList.remove('rotate-180');
-                }
+                fauteuilIcon.classList.toggle('rotate-180', isFauteuilHistoryExpanded);
             }
             if (fauteuilHistoryContainer) {
                 if (occupants.length > 0) {
@@ -788,12 +589,20 @@ SOCIÉTÉ DES DIX
                 }
             }
 
-            const tousParagraphes = corpsBio
+            if (!corpsBioTrim) {
+                if (bioContainer) {
+                    bioContainer.innerHTML = '<p class="text-academic-muted italic">Biographie en cours de mise à jour.</p>';
+                }
+                synchroniserHauteurBiographie();
+                return;
+            }
+
+            const tousParagraphes = corpsBioTrim
                 .split('\n\n')
                 .map(p => p.trim())
                 .filter(Boolean);
 
-            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(corpsBio, 100);
+            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(corpsBioTrim, 100);
             let htmlBio = '';
 
             if (!estTronque) {
@@ -818,18 +627,20 @@ SOCIÉTÉ DES DIX
                 }).join('');
             }
 
-            bioContainer.innerHTML = htmlBio;
-
-            if (scrollContainer) {
-                if (isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded) {
-                    scrollContainer.classList.add('overflow-y-auto');
-                } else {
-                    scrollContainer.classList.remove('overflow-y-auto');
-                    scrollContainer.scrollTop = 0;
-                }
+            if (bioContainer) {
+                bioContainer.innerHTML = htmlBio;
             }
 
             synchroniserHauteurBiographie();
+
+            if (scrollContainer) {
+                const deborde = scrollContainer.scrollHeight > scrollContainer.clientHeight + 2;
+                const autoriserScroll = isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded || deborde;
+                scrollContainer.classList.toggle('overflow-y-auto', autoriserScroll);
+                if (!autoriserScroll) {
+                    scrollContainer.scrollTop = 0;
+                }
+            }
         }
 
         function mettreAJourFichePermenante(membre) {
@@ -843,133 +654,90 @@ SOCIÉTÉ DES DIX
         }
 
         function construireCarteConceptuelle() {
-            const clipPathsGroup = document.getElementById('concept-clip-paths');
-            const connectorsGroup = document.getElementById('concept-connectors');
-            const fauteuilsGroup = document.getElementById('concept-fauteuils');
-            if (!clipPathsGroup || !connectorsGroup || !fauteuilsGroup) return;
+            const fauteuilsContainer = document.getElementById('concept-fauteuils');
+            if (!fauteuilsContainer) return;
 
-            const cx = 660;
-            const cy = 610;
-            // Radial élargi (rx=480, ry=460) et vignettes très agrandies (rayon=102)
-            const positions = calculerPositionsFauteuils(fauteuilsDix.length, cx, cy, 480, 460);
-            const avatarRadius = 102;
-            const avatarCenterY = -24;
+            fauteuilsContainer.innerHTML = '';
 
-            clipPathsGroup.innerHTML = '';
-            connectorsGroup.innerHTML = '';
-            fauteuilsGroup.innerHTML = '';
+            if (fauteuilsDix.length === 0) return;
 
             fauteuilsDix.forEach((membre, idx) => {
-                const pos = positions[idx];
-                const clipId = `clip-membre-${membre.id}`;
+                const fauteuilLabelBadge = membre.numeroFauteuil ? `#${membre.numeroFauteuil}` : `#${idx + 1}`;
+                const candidatsImg = construireCandidatsPhoto(membre.imgRaw);
 
-                // Clip circulaire centré sur la vignette agrandie du membre
-                const clipPath = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
-                clipPath.setAttribute('id', clipId);
-                const clipCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                clipCircle.setAttribute('cx', '0');
-                clipCircle.setAttribute('cy', String(avatarCenterY));
-                clipCircle.setAttribute('r', String(avatarRadius));
-                clipPath.appendChild(clipCircle);
-                clipPathsGroup.appendChild(clipPath);
+                const item = document.createElement('div');
+                item.id = `fauteuil-node-${idx}`;
+                item.className = 'fauteuil-node flex flex-col items-center text-center group';
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('role', 'button');
+                item.setAttribute('aria-label', `${membre.fauteuil} : ${membre.nom} (${membre.contexte})`);
 
-                // Liaison vers la vignette circulaire
-                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('id', `connector-${membre.id}`);
-                line.setAttribute('x1', cx);
-                line.setAttribute('y1', cy);
-                line.setAttribute('x2', pos.x);
-                line.setAttribute('y2', pos.y);
-                line.setAttribute('stroke', '#cbbba0');
-                line.setAttribute('stroke-width', '1.8');
-                line.setAttribute('stroke-dasharray', '5 5');
-                line.setAttribute('opacity', '0.75');
-                line.setAttribute('class', 'connector-line');
-                connectorsGroup.appendChild(line);
-
-                // Groupe du membre positionné autour du centre
-                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                g.setAttribute('id', `fauteuil-node-${membre.id}`);
-                g.setAttribute('class', 'fauteuil-node');
-                g.setAttribute('tabindex', '0');
-                g.setAttribute('role', 'button');
-                g.setAttribute('aria-label', `${membre.fauteuil} : ${membre.nom} (${membre.contexte})`);
-                g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
-                g.setAttribute('filter', 'url(#softShadow)');
-
-                g.innerHTML = `
-                    <!-- Halo doré au survol / sélection -->
-                    <circle class="membre-halo" cx="0" cy="${avatarCenterY}" r="${avatarRadius + 6}" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.6" opacity="0.95" />
-
-                    <!-- Fond de secours + image circulaire du membre -->
-                    <circle cx="0" cy="${avatarCenterY}" r="${avatarRadius}" fill="#f3efe8" />
-                    <image href="${membre.img}" x="${-avatarRadius}" y="${avatarCenterY - avatarRadius}" width="${avatarRadius * 2}" height="${avatarRadius * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})" />
-
-                    <!-- Bordure circulaire -->
-                    <circle class="membre-ring" cx="0" cy="${avatarCenterY}" r="${avatarRadius}" fill="none" stroke="#6b1d2f" stroke-width="2.6" />
-
-                    <!-- Pastille numérotée du fauteuil -->
-                    <g transform="translate(70, ${avatarCenterY - 72})">
-                        <circle class="fauteuil-badge" cx="0" cy="0" r="18" fill="#8b2035" stroke="#ffffff" stroke-width="2" />
-                        <text class="fauteuil-badge-text" x="0" y="5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">
-                            #${membre.id}
-                        </text>
-                    </g>
-
-                    <!-- Étiquette du nom agrandie sous la vignette -->
-                    <rect class="membre-label-bg" x="-92" y="${avatarCenterY + avatarRadius + 6}" width="184" height="52" rx="12" fill="#ffffff" stroke="#e8e5e0" stroke-width="1.5" />
-                    <text x="0" y="${avatarCenterY + avatarRadius + 27}" text-anchor="middle" fill="#2c2a29" font-family="'Cormorant Garamond', Georgia, serif" font-size="20" font-weight="700">
-                        ${membre.nomCourtLigne1}
-                    </text>
-                    <text x="0" y="${avatarCenterY + avatarRadius + 49}" text-anchor="middle" fill="#6b1d2f" font-family="'Cormorant Garamond', Georgia, serif" font-size="20" font-weight="700">
-                        ${membre.nomCourtLigne2}
-                    </text>
+                item.innerHTML = `
+                    <div class="relative mb-3">
+                        <div class="membre-ring w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white border-[2.5px] border-burgundy-800 shadow-md overflow-hidden">
+                            <img id="membre-img-${idx}" src="${candidatsImg[0]}" alt="${membre.nom}" class="w-full h-full rounded-full object-cover bg-[#f3efe8]" loading="lazy">
+                        </div>
+                        <span class="fauteuil-badge absolute top-0.5 right-0.5 w-8 h-8 rounded-full bg-burgundy-700 text-white border-2 border-white shadow flex items-center justify-center font-sans text-xs font-bold">
+                            ${fauteuilLabelBadge}
+                        </span>
+                    </div>
+                    <div class="membre-label-bg w-full max-w-[196px] bg-white border border-academic-border rounded-xl px-3 py-2 shadow-sm">
+                        <p class="font-serif text-lg font-bold text-academic-text leading-tight">
+                            ${membre.nomCourtLigne1}
+                        </p>
+                        ${membre.nomCourtLigne2 ? `<p class="font-serif text-lg font-bold text-burgundy-800 leading-tight">${membre.nomCourtLigne2}</p>` : ''}
+                    </div>
                 `;
 
-                const activerMembre = () => {
-                    afficherBiographie(membre.id);
-                };
-                g.addEventListener('click', activerMembre);
-                g.addEventListener('keydown', (e) => {
+                const imgEl = item.querySelector(`#membre-img-${idx}`);
+                if (imgEl && candidatsImg.length > 1) {
+                    let tentative = 0;
+                    imgEl.addEventListener('error', () => {
+                        tentative += 1;
+                        if (tentative < candidatsImg.length) {
+                            imgEl.src = candidatsImg[tentative];
+                        }
+                    });
+                }
+
+                const activerMembre = () => afficherBiographie(idx);
+                item.addEventListener('click', activerMembre);
+                item.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         activerMembre();
                     }
                 });
 
-                fauteuilsGroup.appendChild(g);
+                fauteuilsContainer.appendChild(item);
             });
 
-            afficherBiographie(activeFauteuilId);
+            afficherBiographie(activeIndex);
             appliquerHorodateurAnnee();
         }
 
-        function afficherBiographie(id) {
-            const membre = fauteuilsDix.find(m => m.id === id);
+        function afficherBiographie(idx) {
+            const membre = fauteuilsDix[idx];
             if (!membre) return;
 
-            activeFauteuilId = id;
+            activeIndex = idx;
 
             document.querySelectorAll('.fauteuil-node').forEach(el => el.classList.remove('is-active'));
-            document.querySelectorAll('.connector-line').forEach(el => el.classList.remove('is-active'));
 
-            const activeNode = document.getElementById(`fauteuil-node-${id}`);
-            const activeLine = document.getElementById(`connector-${id}`);
+            const activeNode = document.getElementById(`fauteuil-node-${idx}`);
             if (activeNode) activeNode.classList.add('is-active');
-            if (activeLine) activeLine.classList.add('is-active');
 
             mettreAJourFichePermenante(membre);
 
-            const bioBadge = document.getElementById('bio-fauteuil-badge'); if (bioBadge) bioBadge.textContent = membre.fauteuil;
             document.getElementById('bio-contexte-tag').textContent = membre.contexte;
-
             document.getElementById('bio-nom').textContent = membre.nom;
             rendreAffiliationEtInstitution(membre);
+
             const fauteuilLabelEl = document.getElementById('bio-fauteuil-label');
             if (fauteuilLabelEl) {
-                fauteuilLabelEl.textContent = membre.fauteuil || `Fauteuil #${membre.id}`;
+                fauteuilLabelEl.textContent = membre.fauteuil;
             }
-            document.getElementById('bio-navigation-hint').textContent = `Fauteuil actif : #${membre.id} sur 10`;
+            document.getElementById('bio-navigation-hint').textContent = `Membre ${idx + 1} sur ${fauteuilsDix.length}`;
 
             isBioExpanded = false;
             isPublicationsExpanded = false;
@@ -983,26 +751,8 @@ SOCIÉTÉ DES DIX
             rendrePublications();
         }
 
-        function formaterContenuPublications(texte) {
-            if (!texte || !texte.trim()) {
-                return '<p>Disponible sous peu...</p>';
-            }
-            return texte
-                .split(/\n\s*\n/)
-                .map(bloc => bloc.trim())
-                .filter(Boolean)
-                .map(bloc => {
-                    const contenu = bloc.replace(/\n/g, '<br>');
-                    if (/^<(ul|ol|div|p|blockquote|h[1-6])\b/i.test(contenu)) {
-                        return contenu;
-                    }
-                    return `<p>${contenu}</p>`;
-                })
-                .join('');
-        }
-
         function rendrePublications() {
-            const membre = fauteuilsDix.find(m => m.id === activeFauteuilId);
+            const membre = fauteuilsDix[activeIndex];
             if (!membre) return;
 
             const contenuEl = document.getElementById('publications-contenu');
@@ -1032,109 +782,19 @@ SOCIÉTÉ DES DIX
                 contenuEl.classList.remove('hidden');
                 toggleBtn.setAttribute('aria-expanded', 'true');
                 iconEl.classList.add('rotate-180');
-                if (scrollContainer) {
-                    scrollContainer.classList.add('overflow-y-auto');
-                }
             } else {
                 contenuEl.classList.add('hidden');
                 toggleBtn.setAttribute('aria-expanded', 'false');
                 iconEl.classList.remove('rotate-180');
-                if (scrollContainer && !isBioExpanded && !isFauteuilHistoryExpanded) {
-                    scrollContainer.classList.remove('overflow-y-auto');
-                }
             }
 
             synchroniserHauteurBiographie();
-        }
 
-
-        const PUBLICATIONS_SHEET_URL = "https://script.google.com/macros/s/AKfycbz5koQcVoXqiFb4HMz7tNYnFMOFdd9Ps8Fn0lbpXbbk_4SQePaAPj5tizMSC4fLSYSjIg/exec";
-
-        function extraireNumeroFauteuil(valeur) {
-            if (valeur === null || valeur === undefined) return null;
-            const str = String(valeur).trim();
-            const matchFauteuil = str.match(/fauteuil\s*#?\s*(\d{1,2})\b/i);
-            if (matchFauteuil) return parseInt(matchFauteuil[1], 10);
-            const matchExact = str.match(/^#?\s*(\d{1,2})$/);
-            if (matchExact) return parseInt(matchExact[1], 10);
-            const match = str.match(/(\d+)/);
-            return match ? parseInt(match[1], 10) : null;
-        }
-
-        function normaliserNomMembre(nom) {
-            return String(nom || '')
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, ' ')
-                .trim();
-        }
-
-        function trouverMembreParLigne(ligne, index, totalLignes) {
-            if (Array.isArray(ligne)) {
-                const candidatsFauteuil = [ligne[3], ligne[0], ligne[1], ligne[2]];
-                for (const cand of candidatsFauteuil) {
-                    const num = extraireNumeroFauteuil(cand);
-                    if (num !== null && num >= 1 && num <= 10) {
-                        const m = fauteuilsDix.find(item => item.id === num);
-                        if (m) return m;
-                    }
-                }
-                for (const cell of ligne) {
-                    const nomCell = normaliserNomMembre(cell);
-                    if (nomCell.length >= 5) {
-                        const m = fauteuilsDix.find(item => normaliserNomMembre(item.nom) === nomCell);
-                        if (m) return m;
-                    }
-                }
-                if (totalLignes === fauteuilsDix.length) {
-                    return fauteuilsDix[index] || null;
-                }
-                return null;
+            if (scrollContainer) {
+                const deborde = scrollContainer.scrollHeight > scrollContainer.clientHeight + 2;
+                const autoriserScroll = isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded || deborde;
+                scrollContainer.classList.toggle('overflow-y-auto', autoriserScroll);
             }
-
-            if (ligne && typeof ligne === 'object') {
-                const clesFauteuil = ['fauteuil', 'Fauteuil', 'FAUTEUIL', 'chair', 'Chair', 'id', 'ID', 'numero', 'Numero', 'colD', 'D'];
-                for (const k of clesFauteuil) {
-                    if (ligne[k] !== undefined && ligne[k] !== null && String(ligne[k]).trim() !== '') {
-                        const num = extraireNumeroFauteuil(ligne[k]);
-                        if (num !== null && num >= 1 && num <= 10) {
-                            const m = fauteuilsDix.find(item => item.id === num);
-                            if (m) return m;
-                        }
-                    }
-                }
-                for (const [k, v] of Object.entries(ligne)) {
-                    if (/fauteuil|chair|numero/i.test(k)) {
-                        const num = extraireNumeroFauteuil(v);
-                        if (num !== null && num >= 1 && num <= 10) {
-                            const m = fauteuilsDix.find(item => item.id === num);
-                            if (m) return m;
-                        }
-                    }
-                }
-                for (const [k, v] of Object.entries(ligne)) {
-                    if (/nom|membre|titulaire|auteur/i.test(k)) {
-                        const nomVal = normaliserNomMembre(v);
-                        if (nomVal.length >= 5) {
-                            const m = fauteuilsDix.find(item => normaliserNomMembre(item.nom) === nomVal);
-                            if (m) return m;
-                        }
-                    }
-                }
-                if (totalLignes === fauteuilsDix.length) {
-                    return fauteuilsDix[index] || null;
-                }
-            }
-            return null;
-        }
-
-        function normaliserPublicationsValeur(val) {
-            if (Array.isArray(val)) {
-                return val.map(v => String(v || '').trim()).filter(Boolean).join('\n\n');
-            }
-            if (val === null || val === undefined) return '';
-            return String(val).replace(/\r\n/g, '\n').trim();
         }
 
         function rendreAffiliationEtInstitution(membre) {
@@ -1167,152 +827,173 @@ SOCIÉTÉ DES DIX
             synchroniserHauteurBiographie();
         }
 
-        function appliquerPublicationsDepuisPayload(payload) {
-            if (!payload) return false;
-            const lignes = Array.isArray(payload)
-                ? payload
-                : (Array.isArray(payload.data) ? payload.data
-                : (Array.isArray(payload.rows) ? payload.rows
-                : (Array.isArray(payload.membres) ? payload.membres : [])));
-
-            let misAJour = false;
-
-            if (lignes.length > 0) {
-                lignes.forEach((ligne, index) => {
-                    let pubTexte = '';
-                    let affTexte = '';
-                    let instUrl = '';
-                    const membre = trouverMembreParLigne(ligne, index, lignes.length);
-
-                    if (Array.isArray(ligne)) {
-                        // Colonne H (index 7) = affiliation
-                        if (ligne[7] !== undefined && ligne[7] !== null) {
-                            affTexte = String(ligne[7]).trim();
-                        }
-                        // Colonne I (index 8) = institution (lien)
-                        if (ligne[8] !== undefined && ligne[8] !== null) {
-                            instUrl = String(ligne[8]).trim();
-                        }
-                        // Colonne J (index 9) = publications
-                        const rawVal = ligne[9] !== undefined ? ligne[9] : (ligne.length > 9 ? ligne[ligne.length - 1] : '');
-                        pubTexte = normaliserPublicationsValeur(rawVal);
-                    } else if (ligne && typeof ligne === 'object') {
-                        let rawAff =
-                            ligne.affiliation ?? ligne.Affiliation ?? ligne.AFFILIATION ??
-                            ligne.colH ?? ligne.H ?? ligne.colonneH ?? ligne.colonne_h ?? '';
-                        if (!rawAff) {
-                            const cleAff = Object.keys(ligne).find(k => /affiliation/i.test(k));
-                            if (cleAff) rawAff = ligne[cleAff];
-                        }
-                        affTexte = String(rawAff || '').trim();
-
-                        let rawInst =
-                            ligne.institution ?? ligne.Institution ?? ligne.INSTITUTION ??
-                            ligne.colI ?? ligne.I ?? ligne.colonneI ?? ligne.colonne_i ??
-                            ligne.lien ?? ligne.Lien ?? ligne.url ?? ligne.URL ?? '';
-                        if (!rawInst) {
-                            const cleInst = Object.keys(ligne).find(k => /institution|lien|url/i.test(k));
-                            if (cleInst) rawInst = ligne[cleInst];
-                        }
-                        instUrl = String(rawInst || '').trim();
-
-                        let rawPub =
-                            ligne.publications ?? ligne.Publications ?? ligne.PUBLICATIONS ?? ligne.publication ??
-                            ligne.colJ ?? ligne.J ?? ligne.colonneJ ?? ligne.colonne_j ??
-                            ligne.bibliographie ?? ligne.Bibliographie ?? '';
-                        if (!rawPub) {
-                            const clePub = Object.keys(ligne).find(k => /publication|bibliographie/i.test(k));
-                            if (clePub) rawPub = ligne[clePub];
-                        }
-                        pubTexte = normaliserPublicationsValeur(rawPub);
-                    }
-
-                    if (membre) {
-                        if (affTexte && !/^affiliations?$/i.test(affTexte)) {
-                            membre.affiliation = affTexte;
-                            misAJour = true;
-                        }
-                        if (instUrl && !/^institutions?$/i.test(instUrl)) {
-                            membre.institution = instUrl;
-                            misAJour = true;
-                        }
-                        if (pubTexte && !/^publications?$/i.test(pubTexte)) {
-                            membre.publications = pubTexte;
-                            misAJour = true;
-                        }
-                    }
-                });
-            } else if (typeof payload === 'object') {
-                Object.entries(payload).forEach(([cle, val]) => {
-                    const numFauteuil = extraireNumeroFauteuil(cle);
-                    const pubTexte = normaliserPublicationsValeur(val);
-                    if (numFauteuil !== null && pubTexte) {
-                        const membre = fauteuilsDix.find(m => m.id === numFauteuil);
-                        if (membre) {
-                            membre.publications = pubTexte;
-                            misAJour = true;
-                        }
-                    }
-                });
-            }
-
-            if (misAJour) {
-                const membreActif = fauteuilsDix.find(m => m.id === activeFauteuilId);
-                if (membreActif) {
-                    rendreAffiliationEtInstitution(membreActif);
-                }
-                rendrePublications();
-            }
-            return misAJour;
+        function normaliserCle(cle) {
+            return String(cle || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '');
         }
 
-        async function chargerPublicationsDepuisSheet() {
-            if (!PUBLICATIONS_SHEET_URL) return;
-            try {
-                const sep = PUBLICATIONS_SHEET_URL.includes('?') ? '&' : '?';
-                const url = `${PUBLICATIONS_SHEET_URL}${sep}cols=H,I,J&_t=${Date.now()}`;
-                const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
-                if (!resp.ok) return;
-                const contentType = resp.headers.get('content-type') || '';
-                if (contentType.includes('application/json')) {
-                    const data = await resp.json();
-                    appliquerPublicationsDepuisPayload(data);
+        function lireChamp(obj, clesCandidates) {
+            if (!obj || typeof obj !== 'object') return '';
+            for (const cle of clesCandidates) {
+                if (obj[cle] !== undefined && obj[cle] !== null && String(obj[cle]).trim() !== '') {
+                    return String(obj[cle]).replace(/\r\n/g, '\n').trim();
+                }
+            }
+            const entrees = Object.entries(obj);
+            for (const cle of clesCandidates) {
+                const cibleNorm = normaliserCle(cle);
+                const trouv = entrees.find(([k, v]) => normaliserCle(k) === cibleNorm && v !== null && v !== undefined && String(v).trim() !== '');
+                if (trouv) return String(trouv[1]).replace(/\r\n/g, '\n').trim();
+            }
+            return '';
+        }
+
+        function estLigneEntete(ligne) {
+            if (Array.isArray(ligne)) {
+                return /^(nom|membre)$/i.test(String(ligne[0] || '').trim());
+            }
+            if (ligne && typeof ligne === 'object') {
+                const nom = lireChamp(ligne, ['Nom', 'nom']);
+                return /^nom$/i.test(nom);
+            }
+            return false;
+        }
+
+        function convertirLigneEnMembre(ligne, idx) {
+            let nom = '', photo = '', fauteuilRaw = '', entree = '', sortie = '',
+                historique = '', affiliation = '', lienExterne = '', publications = '',
+                biographie = '', contexteApi = '', ligne1Api = '', ligne2Api = '';
+
+            if (Array.isArray(ligne)) {
+                nom          = String(ligne[0] || '').trim();
+                photo        = String(ligne[2] || '').trim();
+                fauteuilRaw  = String(ligne[3] || '').trim();
+                entree       = String(ligne[4] || '').trim();
+                sortie       = String(ligne[5] || '').trim();
+                historique   = String(ligne[6] || '').replace(/\r\n/g, '\n').trim();
+                affiliation  = String(ligne[7] || '').trim();
+                lienExterne  = String(ligne[8] || '').trim();
+                publications = String(ligne[9] || '').replace(/\r\n/g, '\n').trim();
+                biographie   = String(ligne[10] || '').replace(/\r\n/g, '\n').trim();
+            } else if (ligne && typeof ligne === 'object') {
+                nom          = lireChamp(ligne, ['nom', 'Nom', 'Membre', 'colA', 'A']);
+                photo        = lireChamp(ligne, ['img', 'Photo', 'Image', 'Portrait', 'colC', 'C']);
+                fauteuilRaw  = lireChamp(ligne, ['fauteuil', 'Fauteuil', 'id', 'colD', 'D']);
+                entree       = lireChamp(ligne, ['entree', 'Fauteuil Entrée', 'Fauteuil Entree', 'Entrée', 'colE', 'E']);
+                sortie       = lireChamp(ligne, ['sortie', 'Fauteuil Sortie', 'Sortie', 'colF', 'F']);
+                historique   = lireChamp(ligne, ['historiqueBrut', 'Fauteuil historique', 'Historique', 'colG', 'G']);
+                affiliation  = lireChamp(ligne, ['affiliation', 'Affiliation', 'Affiliations', 'colH', 'H']);
+                lienExterne  = lireChamp(ligne, ['lienExterne', 'Lien externe', 'Institution', 'Lien', 'URL', 'colI', 'I']);
+                publications = lireChamp(ligne, ['publications', 'Publications', 'Publication', 'Bibliographie', 'colJ', 'J']);
+                biographie   = lireChamp(ligne, ['bio', 'Biographie', 'Biographies', 'Texte', 'colK', 'K']);
+                contexteApi  = lireChamp(ligne, ['contexte']);
+                ligne1Api    = lireChamp(ligne, ['nomCourtLigne1']);
+                ligne2Api    = lireChamp(ligne, ['nomCourtLigne2']);
+            }
+
+            if (!nom) return null;
+
+            const matchNum = fauteuilRaw.match(/(\d+)/);
+            const numeroFauteuil = matchNum ? parseInt(matchNum[1], 10) : null;
+            const fauteuilLabel = numeroFauteuil ? `Fauteuil # ${numeroFauteuil}` : (fauteuilRaw || `Membre # ${idx + 1}`);
+
+            if (!entree && contexteApi) {
+                const matchDepuis = contexteApi.match(/^Depuis\s+(.+)$/i);
+                if (matchDepuis) {
+                    entree = matchDepuis[1].trim();
                 } else {
-                    const texte = await resp.text();
-                    try {
-                        const data = JSON.parse(texte);
-                        appliquerPublicationsDepuisPayload(data);
-                    } catch (_) {
-                        // Réponse non JSON ignorée silencieusement
+                    const matchPlage = contexteApi.match(/^(?:De\s+)?(\S+)\s*[–—-]\s*(\S+)$/i);
+                    if (matchPlage) {
+                        entree = matchPlage[1].trim();
+                        if (!sortie) sortie = matchPlage[2].trim();
                     }
+                }
+            }
+
+            let contexte = 'Membre émérite';
+            if (entree && sortie) {
+                contexte = `Depuis ${entree}`;
+            } else if (entree) {
+                contexte = `Depuis ${entree}`;
+            } else if (sortie) {
+                contexte = `À ${sortie}`;
+            } else if (contexteApi) {
+                contexte = contexteApi;
+            }
+
+            const decoupe = decouperNomDeuxLignes(nom);
+            const ligne1 = ligne1Api || decoupe.ligne1;
+            const ligne2 = ligne2Api || decoupe.ligne2;
+
+            return {
+                id: idx + 1,
+                numeroFauteuil,
+                fauteuil: fauteuilLabel,
+                nom,
+                nomCourtLigne1: ligne1,
+                nomCourtLigne2: ligne2,
+                contexte,
+                imgRaw: photo,
+                historique,
+                bio: biographie,
+                affiliation,
+                institution: lienExterne,
+                publications: publications || 'Disponible sous peu...'
+            };
+        }
+
+        function appliquerDonneesDepuisPayload(payload) {
+            if (!payload) return false;
+            const lignesBrutes = Array.isArray(payload)
+                ? payload
+                : (Array.isArray(payload.membres) ? payload.membres
+                : (Array.isArray(payload.data) ? payload.data
+                : (Array.isArray(payload.rows) ? payload.rows : [])));
+
+            const membres = lignesBrutes
+                .filter(l => !estLigneEntete(l))
+                .map((l, idx) => convertirLigneEnMembre(l, idx))
+                .filter(Boolean);
+
+            if (membres.length === 0) return false;
+
+            fauteuilsDix = membres;
+            activeIndex = 0;
+            construireCarteConceptuelle();
+            return true;
+        }
+
+        async function chargerMembresDepuisSheet() {
+            if (!EMERITES_SHEET_URL) return;
+            try {
+                const sep = EMERITES_SHEET_URL.includes('?') ? '&' : '?';
+                const url = `${EMERITES_SHEET_URL}${sep}_t=${Date.now()}`;
+                const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const texte = await resp.text();
+                const data = JSON.parse(texte);
+                const ok = appliquerDonneesDepuisPayload(data);
+                if (!ok) {
+                    document.getElementById('bio-nom').textContent = 'Aucun membre émérite trouvé';
+                    document.getElementById('bio-texte').innerHTML = '<p class="text-academic-muted italic">Aucun enregistrement avec le statut « Émérite » n’a été trouvé dans la feuille Google Sheet.</p>';
                 }
             } catch (err) {
-                console.warn('Chargement colonne J (Publications) impossible :', err);
+                console.error('Erreur de chargement depuis Google Sheets :', err);
+                document.getElementById('bio-nom').textContent = 'Erreur de chargement';
+                document.getElementById('bio-texte').innerHTML = '<p class="text-academic-muted italic">Impossible de récupérer les données de la feuille Google Sheet.</p>';
             }
         }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            chargerPublicationsDepuisSheet();
-        });
 
         function stepFauteuil(delta) {
             const total = fauteuilsDix.length;
-            const nextId = ((activeFauteuilId - 1 + delta + total) % total) + 1;
-            afficherBiographie(nextId);
+            if (total === 0) return;
+            const nextIdx = (activeIndex + delta + total) % total;
+            afficherBiographie(nextIdx);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            construireCarteConceptuelle();
-            synchroniserHauteurBiographie();
-            window.addEventListener('resize', synchroniserHauteurBiographie);
-            if (typeof ResizeObserver !== 'undefined') {
-                const leftCard = document.getElementById('carte-conceptuelle-container');
-                if (leftCard) {
-                    new ResizeObserver(synchroniserHauteurBiographie).observe(leftCard);
-                }
-            }
-        });
-    
         /* Gestion du menu flottant */
         function openFloatingMenu() {
             const panel = document.getElementById('floating-menu-panel');
@@ -1346,25 +1027,22 @@ SOCIÉTÉ DES DIX
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeFloatingMenu();
         });
-        function toggleSubmenu(id) {
-            const submenu = document.getElementById(id);
-            const icon = document.getElementById(id + '-icon');
-            if (submenu.classList.contains('hidden')) {
-                submenu.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                submenu.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
-        }
 
-    
+        /* Initialisation unifiée au chargement du DOM */
         document.addEventListener('DOMContentLoaded', () => {
-            const horodateur = document.getElementById('horodateur-annee-societe');
-            if (horodateur) {
-                const anneeCourante = String(new Date().getFullYear());
-                horodateur.textContent = anneeCourante;
-                horodateur.setAttribute('datetime', anneeCourante);
+            appliquerHorodateurAnnee();
+            synchroniserHauteurBiographie();
+            chargerMembresDepuisSheet();
+
+            const anneeActuelle = new Date().getFullYear();
+            logPageVisit(`Les membres émérites de la Société des Dix [${anneeActuelle}]`);
+
+            window.addEventListener('resize', synchroniserHauteurBiographie);
+            if (typeof ResizeObserver !== 'undefined') {
+                const leftCard = document.getElementById('carte-conceptuelle-container');
+                if (leftCard) {
+                    new ResizeObserver(synchroniserHauteurBiographie).observe(leftCard);
+                }
             }
         });
     </script>
