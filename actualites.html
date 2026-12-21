@@ -243,211 +243,39 @@ SOCIÉTÉ DES DIX
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-
-
-                    <!-- Carte 1 -->
-                    <article id="savoie" onclick="toggleArticle('savoie')" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer">
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 bg-burgundy-800 text-white text-[11px] font-semibold rounded mb-2">Nomination</span>
-                            <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                Nomination de Chantal Savoie au Fauteuil #1
+                <!-- Section avec deux cases (40% à gauche, 60% à droite) -->
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <!-- Case de gauche -->
+                    <div class="w-full md:w-[40%] bg-white rounded-xl border border-academic-border academic-shadow p-5">
+                        <div class="flex items-center justify-between border-b border-academic-border pb-2.5 mb-4">
+                            <h4 class="font-serif text-lg font-bold text-burgundy-800 flex items-center gap-2">
+                                <i class="fa-solid fa-list-ul text-gold-500 text-xs"></i>
+                                Fil des actualités
                             </h4>
-                            <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                La Société a le plaisir d’annoncer l’élection de la professeure et historienne Chantal Savoie pour occuper le prestigieux premier fauteuil de la Société.
-                            </p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                            <span>15 octobre 2026</span>
-                            <span id="savoie-toggle-label" class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Afficher le communiqué &rarr;</span>
+                        <ul id="actualites-liste" class="space-y-3">
+                            <li class="text-xs text-academic-muted italic flex items-center gap-2 py-2">
+                                <i class="fa-solid fa-circle-notch fa-spin text-burgundy-800"></i>
+                                Chargement des actualités...
+                            </li>
+                        </ul>
+                        <div id="actualites-voir-plus-container" class="hidden mt-4 pt-3 border-t border-academic-border">
+                            <button id="actualites-voir-plus-btn" type="button" onclick="toggleShowAllActualites()"
+                                class="w-full py-2 px-3 text-xs font-semibold text-burgundy-800 bg-burgundy-50/70 hover:bg-burgundy-100 border border-burgundy-700/20 rounded-lg transition-colors flex items-center justify-center gap-2">
+                                <span id="actualites-voir-plus-label">Afficher d'autres actualités</span>
+                                <i id="actualites-voir-plus-icon" class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
                         </div>
+                    </div>
 
-                        <!-- Contenu déployé directement sous "Lire plus" -->
-                        <div id="savoie-details" onclick="event.stopPropagation()" class="hidden mt-4 pt-4 border-t border-academic-border space-y-4 fade-in cursor-default">
-                            <div class="w-full rounded-xl overflow-hidden border border-academic-border bg-gray-50">
-                                <img src="https://lh3.googleusercontent.com/d/1mpkg6xleQyDmuXWK91c7kO10o3dNQSRz" alt="Fauteuil #1 - Chantal Savoie" class="w-full h-auto block">
-                                <div class="bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1.5">
-                                    Fauteuil #1 - Chantal Savoie
-                                </div>
-                            </div>
-                            <div class="space-y-3 text-sm text-gray-700 leading-relaxed text-justify">
-                                <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                                    <i class="fa-solid fa-award"></i> Nomination Officielle
-                                </div>
-                                <p>
-                                    Les Dix sont heureux d’annoncer la nomination de Chantal Savoie au Fauteuil #1 en remplacement de Simon Langlois. Chantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec.
-                                </p>
-                                <p>
-                                    Elle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) de La vie littéraire au Québec parus aux Presses de l’Université Laval. Elle signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                                <span>Société des Dix &copy; 2026</span>
-                                <button onclick="toggleArticle('savoie')" class="px-3.5 py-1.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                                    Réduire
-                                </button>
-                            </div>
+                    <!-- Case de droite -->
+                    <div id="actualite-detail-container" class="scroll-mt-24 w-full md:w-[60%] bg-white rounded-xl border border-academic-border academic-shadow p-6 md:p-8 min-h-[320px] overflow-y-auto">
+                        <div class="h-full flex flex-col items-center justify-center text-center text-academic-muted py-12">
+                            <i class="fa-regular fa-newspaper text-3xl text-gold-500/70 mb-3"></i>
+                            <p class="font-serif text-lg text-gray-700">Sélectionnez une actualité dans la liste</p>
+                            <p class="text-xs mt-1">Cliquez sur un élément à gauche pour afficher son contenu complet.</p>
                         </div>
-                    </article>
-
-                    <!-- Carte 2 -->
-                    <article id="langlois" onclick="toggleArticle('langlois')" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer">
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 bg-amber-700 text-white text-[11px] font-semibold rounded mb-2">Archives & Don</span>
-                            <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                Don exceptionnel des archives Wendat par Simon Langlois
-                            </h4>
-                            <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                Un lot inestimable de documents inédits traitant des relations territoriales au XVIIIe siècle rejoint les collections d'étude des Dix.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                            <span>28 septembre 2026</span>
-                            <span id="langlois-toggle-label" class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Afficher le communiqué &rarr;</span>
-                        </div>
-
-                        <!-- Contenu déployé directement sous "Lire plus" -->
-                        <div id="langlois-details" onclick="event.stopPropagation()" class="hidden mt-4 pt-4 border-t border-academic-border space-y-4 fade-in cursor-default">
-                            <div class="w-full rounded-xl overflow-hidden border border-academic-border bg-gray-50">
-                                <img src="https://lh3.googleusercontent.com/d/1pk9CzLPVGu28cs3fgY0B8b8HSf1EiC3l" alt="Don exceptionnel des archives Wendat par Simon Langlois" class="w-full h-auto block">
-                                <div class="bg-amber-700 text-white text-[11px] font-semibold px-3 py-1.5">
-                                    Archives & Don patrimonial
-                                </div>
-                            </div>
-                            <div class="space-y-3 text-sm text-gray-700 leading-relaxed text-justify">
-                                <p>
-                                    Simon Langlois a été honoré par le Grand chef de la nation Wendat Pierre Picard lors d’une cérémonie de remise d’une rame traditionnelle Onquata – produite par le savoir-faire des artisans de Wendake – tenue le 28 septembre 2026, à la veille de la Journée nationale de réconciliation. « La rame sert à remonter et à descendre avec force les rapides de la vie » a déclaré le Grand chef de la nation Wendat en remerciant le professeur Langlois pour son généreux don d’une collection de cartes anciennes et de livres rares du XVIIIe siècle se rapportant aux réalités autochtones et à la nation des Hurons, pour reprendre le vocable de l’époque. « Cette donation va enrichir les archives de la nation Wendat » a déclaré Raphaël Boney, archiviste, diplômé du département de sociologie de l’Université Laval.
-                                </p>
-                                <p>
-                                    Simon Langlois a effectué un important don de cartes anciennes du 18e siècle illustrant la toponomie autochtone du territoire de l’Amérique septentrionale à l’époque de la Nouvelle-France. Les cartes ont été établies à l’époque par les géographes-hydrographes Rigobert Bonne, Jacques-Nicolas Bellin, Guillaume Delisle et Robert Vaugondy, entre autres. Plusieurs de ces cartes avaient servi à illustrer de nombreux ouvrages dont : <i>L’Histoire de la Nouvelle-France</i> de François-Xavier Charlevoix (1744), <i>L’Histoire philosophique et politique des établissements et du commerce dans les deux Indes</i> (1781) de l’abbé Guillaume-T.- F. Prévost ou encore le <i>Dictionnaire universel, historique et critique des mœurs, lois & usages des coutumes, pratiques religieuses (…) des peuples des quatre parties du monde</i> (1702).
-                                </p>
-                                <p>
-                                    Bon nombre des ouvrages anciens et livres rares faisant partie de la donation comportent des mentions et des références aux Hurons, à leur langue, leurs mœurs et coutumes. On y retrouve notamment de nombreuses références à la langue parlée par les Hurons. La liste comprend notamment une édition originale du célèbre livre <i>Mémoire de l’Amérique septentrionale</i> du baron De Lahontan, les tomes de <i>L’Abrégé de l’histoire générale</i> de De la Harpe (1780) portant sur la Nouvelle-France, <i>L’histoire générale, civile, naturelle, politique et religieuse de tous les peuples du monde</i> (1750) de Claude-François Lambert, un livre de Voltaire (1770) qui contient l’article « Huron », etc.
-                                </p>
-                                <p>
-                                    Ces documents seront conservés aux Archives de la nation Wendat à Wendake et ils seront disponibles pour consultation sur place. Ils constituent des sources précieuses pour l’histoire de cette nation et témoignent de leur présence et de leurs activités dans les années qui ont précédé l’arrivée des Européens et à l’époque de la Nouvelle-France.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                                <span>Société des Dix &copy; 2026</span>
-                                <button onclick="toggleArticle('langlois')" class="px-3.5 py-1.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                                    Réduire
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Carte 3 -->
-                    <article id="harvey" onclick="toggleArticle('harvey')" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer">
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 bg-blue-700 text-white text-[11px] font-semibold rounded mb-2">Distinction académique</span>
-                            <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                Hommage à la contribution scientifique de Fernand Harvey
-                            </h4>
-                            <p class="text-xs text-academic-muted mt-2 leading-relaxed">
-                                Retour sur la séance solennelle soulignant le cinquantenaire de recherche du chercheur émérite en sociologie culturelle du Québec.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                            <span>10 septembre 2026</span>
-                            <span id="harvey-toggle-label" class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Afficher le communiqué &rarr;</span>
-                        </div>
-
-                        <!-- Contenu déployé directement sous "Lire plus" -->
-                        <div id="harvey-details" onclick="event.stopPropagation()" class="hidden mt-4 pt-4 border-t border-academic-border space-y-4 fade-in cursor-default">
-                            <div class="w-full rounded-xl overflow-hidden border border-academic-border bg-gray-50">
-                                <img src="https://lh3.googleusercontent.com/d/1e_wbEEB3vxqVniMLEseoNaTUt7cRrV54" alt="Fernand Harvey" class="w-full h-auto block">
-                                <div class="bg-blue-700 text-white text-[11px] font-semibold px-3 py-1.5">
-                                    Fernand Harvey
-                                </div>
-                            </div>
-                            <div class="space-y-3 text-sm text-gray-700 leading-relaxed text-justify">
-                                <div class="inline-flex items-center gap-2 text-gold-600 text-xs uppercase font-semibold tracking-wider bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-                                    <i class="fa-solid fa-award"></i> Distinction académique
-                                </div>
-                                <p>
-                                    Notre collègue Fernand Harvey a récemment contribué à la biographie d’Athanase David dans le cadre du Dictionnaire biographique du Canada. 
-                                    <a href="https://www.biographi.ca/fr/bio/david_athanase_18F.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-gold-600 inline-flex items-center gap-1 font-semibold ml-1 underline transition-colors">
-                                        <span>Accéder au texte</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                    </a>
-                                </p>
-                                <p>
-                                    La journaliste Karine Gagnon retrace également le parcours académique et professionnel de Fernand dans cet article éloquent, tout en soulignant l’apport de Fernand Dumont à sa propre pratique sociologique. 
-                                    <a href="https://www.journaldequebec.com/2026/09/29/une-rencontre-determinante-avec-lun-des-peres-de-la-loi-101" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-gold-600 inline-flex items-center gap-1 font-semibold ml-1 underline transition-colors">
-                                        <span>Accéder au texte</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                    </a>
-                                </p>
-                                <p class="text-xs text-gray-500 italic pt-1">
-                                    &copy; Photo : Stevens LeBlanc
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                                <span>Société des Dix &copy; 2026</span>
-                                <button onclick="toggleArticle('harvey')" class="px-3.5 py-1.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                                    Réduire
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Carte 0 (Parution) -->
-                    <article id="palomino" onclick="toggleArticle('palomino')" class="bg-white rounded-xl border border-academic-border academic-shadow hover:border-gold-400/50 transition-all flex flex-col justify-between p-5 group cursor-pointer">
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 bg-burgundy-800 text-white text-[11px] font-semibold rounded mb-2">Parution</span>
-                            <h4 class="font-serif text-xl font-bold text-gray-900 group-hover:text-burgundy-800 transition-colors leading-snug">
-                                Cartographier la Nouvelle-France
-                            </h4>
-<p class="text-xs text-academic-muted mt-2 leading-relaxed">
-    Cet ouvrage de Jean-François Palomino (fauteuil # 2) est le fruit d’une enquête magistrale qui dévoile les dessous de l’opération cartographique en Nouvelle-France.
-    <a href="https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 ml-1 font-semibold text-burgundy-800 hover:text-gold-600 underline transition-colors">
-        <i class="fa-solid fa-book-open text-gold-500"></i>
-        <span>Acheter ce livre</span>
-        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-    </a>
-</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                            <span>27 avril 2026</span>
-                            <span id="palomino-toggle-label" class="text-burgundy-800 font-semibold group-hover:translate-x-1 transition-transform">Afficher le communiqué &rarr;</span>
-                        </div>
-
-                        <!-- Contenu déployé -->
-                        <div id="palomino-details" onclick="event.stopPropagation()" class="hidden mt-4 pt-4 border-t border-academic-border space-y-4 fade-in cursor-default">
-                            <div class="w-full rounded-xl overflow-hidden border border-academic-border bg-gray-50">
-                                <a href="https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html" target="_blank" rel="noopener noreferrer" class="block">
-                                    <img src="https://www.editionsboreal.qc.ca/DATA/PRODUITIMAGE/2621~v~cartographier-la-nouvelle-france.jpg" alt="Cartographier la Nouvelle-France - Jean-François Palomino" class="w-full h-auto block">
-                                </a>
-                                <div class="bg-burgundy-800 text-white text-[11px] font-semibold px-3 py-1.5 flex items-center justify-between">
-                                    <span>Éditions du Boréal — Fauteuil # 2</span>
-                                    <a href="https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold-400">
-                                        Acheter ce livre
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="space-y-3 text-sm text-gray-700 leading-relaxed text-justify">
-                                <p>
-                                    Cet ouvrage est le fruit d’une enquête magistrale qui dévoile les dessous de l’opération cartographique en Nouvelle-France. Pour en percer les secrets, il aura fallu parcourir archives et bibliothèques des deux côtés de l’Atlantique, confronter mémoires de géographes, rapports d’ingénieurs, récits de voyageurs, correspondances administratives et notes diplomatiques. On y découvre une diversité de motivations politiques, économiques, scientifiques et techniques qui ont guidé la confection des cartes et l’usage qu’en faisaient les rois, les ministres et les autorités coloniales.
-                                </p>
-                                <p>
-                                    De chapitre en chapitre, le lecteur suit la prise de possession de l’Amérique du Nord, de la vallée du Saint-Laurent aux Grands Lacs et du Mississippi à Terre-Neuve. Fonctionnaires, géographes, ingénieurs, hydrographes et explorateurs y apparaissent comme les artisans d’un immense chantier de connaissance et de contrôle du territoire. Des ateliers du cartographe à la cour de Versailles, des postes de traite aux bureaux des administrateurs coloniaux, se tisse un réseau d’interactions qui éclaire la fabrication de ces documents stratégiques et symboliques.
-                                </p>
-                                <p>
-                                    En offrant une plongée inédite dans les coulisses de la cartographie française en Amérique du Nord, l’essai de Jean-François Palomino s’impose comme une lecture essentielle pour quiconque souhaite comprendre, interpréter et contextualiser les cartes de la Nouvelle-France.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-academic-border flex items-center justify-between text-xs text-academic-muted">
-                                <span>Société des Dix &copy; 2026</span>
-                                <button onclick="toggleArticle('palomino')" class="px-3.5 py-1.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg transition-colors font-medium">
-                                    Réduire
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-
-
+                    </div>
                 </div>
             </section>
         </main>
@@ -457,6 +285,8 @@ SOCIÉTÉ DES DIX
     <!-- SCRIPTS JAVASCRIPT -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        const ACTUALITES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzaz6-w1kC21G9tcaoNDQepoTMmaoAvx1BHbg9YFcls85VKDh8rIZi06AuFNjovxkoMBw/exec";
+        const MAX_VISIBLE_ACTUALITES = 6;
 
         function logPageVisit(pageName) {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
@@ -479,38 +309,338 @@ SOCIÉTÉ DES DIX
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
-        const articleTitles = {
-            palomino: 'Article : Cartographier la Nouvelle-France',
-            savoie: 'Article : Nomination de Chantal Savoie',
-            langlois: 'Article : Archives Wendat - Simon Langlois',
-            harvey: 'Article : Hommage à Fernand Harvey'
-        };
+        const fallbackActualites = [
+            {
+                "Case": 1,
+                "Date": "15-10-2026",
+                "Titre": "Nomination de Chantal Savoie au Fauteuil #1",
+                "Résumé": "La Société a le plaisir d’annoncer l’élection de la professeure et historienne Chantal Savoie pour occuper le prestigieux premier fauteuil de la Société.",
+                "Image": "https://drive.google.com/file/d/1D3ttIbHqnSlwLRZg6Vb7zgvTfbizXJhM/view?usp=drive_link",
+                "Vidéo": "",
+                "Texte": "Les Dix sont heureux d’annoncer la nomination de Chantal Savoie au Fauteuil #1 en remplacement de Simon Langlois. Chantal Savoie est professeure au Département d’études littéraires de l’UQAM, membre du Centre de recherche interuniversitaire sur la littérature et la culture au Québec (CRILCQ) et titulaire de la Chaire de recherche en histoire culturelle de pratiques non dominantes (CRC). Spécialiste de l’histoire littéraire et culturelle des femmes et de la culture de grande consommation, elle fait partie depuis vingt-cinq ans du collectif La vie littéraire au Québec.\n\nElle cosigne les tomes V, VI, VII (sous presse) et VIII (en préparation) de La vie littéraire au Québec parus aux Presses de l’Université Laval. Elle signe en outre la monographie Les femmes de lettres canadiennes-françaises au tournant du XXe siècle (2014), en plus d’avoir coordonné la publication de nombreux numéros de revues savantes et ouvrages collectifs. Elle dirige depuis 2023 la collection « La petite culture » aux Presses de l’Université de Montréal. Tout au long de son parcours, Chantal Savoie s’est impliquée dans la recherche collective et dans la création et la gestion d’infrastructures de recherche majeures.",
+                "Lien externe": "",
+                "Type lien externe": ""
+            },
+            {
+                "Case": 2,
+                "Date": "28-09-2026",
+                "Titre": "Don exceptionnel des archives Wendat par Simon Langlois",
+                "Résumé": "Un lot inestimable de documents inédits traitant des relations territoriales au XVIIIe siècle rejoint les collections d'étude des Dix.",
+                "Image": "https://drive.google.com/file/d/1qrZqhYG9WbT32p_9iac5x8bM06lUz9wF/view?usp=drive_link",
+                "Vidéo": "",
+                "Texte": "Simon Langlois a été honoré par le Grand chef de la nation Wendat Pierre Picard lors d’une cérémonie de remise d’une rame traditionnelle Onquata – produite par le savoir-faire des artisans de Wendake – tenue le 28 septembre 2026, à la veille de la Journée nationale de réconciliation.",
+                "Lien externe": "",
+                "Type lien externe": ""
+            },
+            {
+                "Case": 3,
+                "Date": "10-10-2026",
+                "Titre": "Hommage à la contribution scientifique de Fernand Harvey",
+                "Résumé": "Retour sur la séance solennelle soulignant le cinquantenaire de recherche du chercheur émérite en sociologie culturelle du Québec.",
+                "Image": "https://drive.google.com/file/d/1-1kqznqOEu1T7g8kLu_gNOxlzbA8G4hF/view?usp=drive_link",
+                "Vidéo": "",
+                "Texte": "Notre collègue Fernand Harvey a récemment contribué à la biographie d’Athanase David dans le cadre du Dictionnaire biographique du Canada.\n\nLa journaliste Karine Gagnon retrace le parcours académique et professionnel de Fernand dans cet article éloquent, tout en soulignant l’apport de Fernand Dumont à sa propre pratique sociologique.",
+                "Lien externe": "https://www.journaldequebec.com/2026/09/29/une-rencontre-determinante-avec-lun-des-peres-de-la-loi-101",
+                "Type lien externe": "Consulter"
+            },
+            {
+                "Case": 4,
+                "Date": "27-04-2026",
+                "Titre": "Cartographier la Nouvelle-France",
+                "Résumé": "",
+                "Image": "https://drive.google.com/file/d/1NLGCuH9s6AGJMZKEn8GmE1iV9FOdQh8i/view?usp=drive_link",
+                "Vidéo": "",
+                "Texte": "Cet ouvrage est le fruit d’une enquête magistrale qui dévoile les dessous de l’opération cartographique en Nouvelle-France.",
+                "Lien externe": "https://www.editionsboreal.qc.ca/fr/livres/collection-generale/9782764628287-cartographier-la-nouvelle-france.html",
+                "Type lien externe": "Acheter"
+            },
+            {
+                "Case": 5,
+                "Date": "01-01-2026",
+                "Titre": "Test",
+                "Résumé": "",
+                "Image": "https://drive.google.com/file/d/1NLGCuH9s6AGJMZKEn8GmE1iV9FOdQh8i/view?usp=drive_link",
+                "Vidéo": "",
+                "Texte": "",
+                "Lien externe": "",
+                "Type lien externe": ""
+            }
+        ];
 
-        function toggleArticle(id) {
-            const details = document.getElementById(id + '-details');
-            const label = document.getElementById(id + '-toggle-label');
+        let actualitesData = [];
+        let selectedIndex = -1;
+        let showAllActualites = false;
 
-            if (details.classList.contains('hidden')) {
-                details.classList.remove('hidden');
-                label.innerHTML = 'Réduire &uarr;';
-                logPageVisit(articleTitles[id]);
-            } else {
-                details.classList.add('hidden');
-                label.innerHTML = 'Afficher le communiqué &rarr;';
+        function resolveImageUrl(rawUrl) {
+            if (!rawUrl) return "";
+            const url = String(rawUrl).trim();
+            const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+            if (driveMatch && driveMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+            }
+            const openMatch = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+            if (openMatch && openMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${openMatch[1]}`;
+            }
+            return url;
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeItem(row) {
+            return {
+                caseId: row.Case ?? row.case ?? "",
+                date: row.Date ?? row.date ?? "",
+                titre: row.Titre ?? row.titre ?? "",
+                resume: row["Résumé"] ?? row.Resume ?? row.resume ?? "",
+                image: row.Image ?? row.image ?? "",
+                video: row["Vidéo"] ?? row.Video ?? row.video ?? "",
+                texte: row.Texte ?? row.texte ?? "",
+                lienExterne: row["Lien externe"] ?? row.Lien_externe ?? row.lienExterne ?? "",
+                typeLienExterne: row["Type lien externe"] ?? row.Type_lien_externe ?? row.typeLienExterne ?? ""
+            };
+        }
+
+        function toggleShowAllActualites() {
+            showAllActualites = !showAllActualites;
+            renderActualitesList();
+        }
+
+        function renderActualitesList() {
+            const listEl = document.getElementById("actualites-liste");
+            const voirPlusContainer = document.getElementById("actualites-voir-plus-container");
+            const voirPlusLabel = document.getElementById("actualites-voir-plus-label");
+            const voirPlusIcon = document.getElementById("actualites-voir-plus-icon");
+            if (!listEl) return;
+
+            if (!actualitesData.length) {
+                listEl.innerHTML = `<li class="text-xs text-academic-muted italic py-2">Aucune actualité disponible.</li>`;
+                if (voirPlusContainer) voirPlusContainer.classList.add("hidden");
+                return;
+            }
+
+            const hasMore = actualitesData.length > MAX_VISIBLE_ACTUALITES;
+            const visibleItems = (hasMore && !showAllActualites)
+                ? actualitesData.slice(0, MAX_VISIBLE_ACTUALITES)
+                : actualitesData;
+
+            listEl.innerHTML = visibleItems.map((item, idx) => {
+                const isSelected = idx === selectedIndex;
+                const activeClasses = isSelected
+                    ? "bg-burgundy-50/80 border-burgundy-700 ring-1 ring-burgundy-700/20"
+                    : "bg-[#fdfcfb] border-academic-border hover:border-gold-400 hover:bg-white";
+                const bulletClasses = isSelected
+                    ? "bg-burgundy-800 ring-4 ring-burgundy-100 scale-110"
+                    : "bg-gold-500 group-hover:bg-burgundy-800";
+
+                return `
+                    <li onclick="selectActualite(${idx}, true)" role="button" tabindex="0"
+                        onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault(); selectActualite(${idx}, true);}"
+                        class="group relative pl-6 pr-3.5 py-3 rounded-xl border transition-all cursor-pointer ${activeClasses}">
+                        <span class="absolute left-2.5 top-4 w-2 h-2 rounded-full transition-all ${bulletClasses}"></span>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <time class="text-[11px] font-mono text-gold-600 font-semibold tracking-wide">${escapeHtml(item.date)}</time>
+                            <i class="fa-solid fa-chevron-right text-[10px] ${isSelected ? 'text-burgundy-800 translate-x-0.5' : 'text-gray-400 group-hover:text-burgundy-800 group-hover:translate-x-0.5'} transition-all"></i>
+                        </div>
+                        <h5 class="font-serif text-base font-bold leading-snug ${isSelected ? 'text-burgundy-800' : 'text-gray-900 group-hover:text-burgundy-800'} transition-colors">
+                            ${escapeHtml(item.titre)}
+                        </h5>
+                        ${item.resume ? `<p class="text-xs text-academic-muted mt-1.5 leading-relaxed line-clamp-3">${escapeHtml(item.resume)}</p>` : ""}
+                    </li>
+                `;
+            }).join("");
+
+            if (voirPlusContainer && voirPlusLabel && voirPlusIcon) {
+                if (hasMore) {
+                    voirPlusContainer.classList.remove("hidden");
+                    voirPlusLabel.textContent = showAllActualites
+                        ? "Afficher moins d'actualités"
+                        : "Afficher d'autres actualités";
+                    voirPlusIcon.classList.toggle("rotate-180", showAllActualites);
+                } else {
+                    voirPlusContainer.classList.add("hidden");
+                }
             }
         }
 
-        function handleHashNavigation() {
-            const hash = window.location.hash ? window.location.hash.substring(1).toLowerCase() : '';
-            if (hash && articleTitles[hash]) {
-                const details = document.getElementById(hash + '-details');
-                const articleEl = document.getElementById(hash);
-                if (details && details.classList.contains('hidden')) {
-                    toggleArticle(hash);
+        function scrollDetailBoxToTop() {
+            const detailContainer = document.getElementById("actualite-detail-container");
+            const mainContent = document.getElementById("main-content");
+            if (!detailContainer) return;
+
+            detailContainer.scrollTop = 0;
+
+            const header = document.querySelector("header");
+            const headerHeight = header ? header.offsetHeight : 64;
+
+            if (mainContent && mainContent.scrollHeight > mainContent.clientHeight) {
+                const containerRect = detailContainer.getBoundingClientRect();
+                const mainRect = mainContent.getBoundingClientRect();
+                const targetTop = mainContent.scrollTop + (containerRect.top - mainRect.top) - 16;
+                mainContent.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+            } else {
+                const rect = detailContainer.getBoundingClientRect();
+                const targetY = window.scrollY + rect.top - headerHeight - 16;
+                window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+            }
+        }
+
+        function selectActualite(idx, shouldScroll = false) {
+            if (idx < 0 || idx >= actualitesData.length) return;
+            selectedIndex = idx;
+            if (idx >= MAX_VISIBLE_ACTUALITES) {
+                showAllActualites = true;
+            }
+            renderActualitesList();
+
+            const item = actualitesData[idx];
+            const detailContainer = document.getElementById("actualite-detail-container");
+            if (!detailContainer) return;
+
+            const imgSrc = resolveImageUrl(item.image);
+            const paragraphs = String(item.texte || "")
+                .split(/\r?\n\s*\r?\n|\r?\n/)
+                .map(p => p.trim())
+                .filter(Boolean)
+                .map(p => `<p>${escapeHtml(p)}</p>`)
+                .join("");
+
+            const linkTypeLabel = item.typeLienExterne ? escapeHtml(item.typeLienExterne) : "Lien externe";
+            const externalLinkHtml = item.lienExterne
+                ? `
+                <div class="pt-4 border-t border-academic-border flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-academic-muted flex items-center gap-1.5">
+                        <i class="fa-solid fa-link text-gold-500"></i>
+                        ${linkTypeLabel}
+                    </span>
+                    <a href="${escapeHtml(item.lienExterne)}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                        <span>${linkTypeLabel}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gold-400"></i>
+                    </a>
+                </div>
+                `
+                : (item.typeLienExterne
+                    ? `<div class="pt-4 border-t border-academic-border text-xs text-academic-muted"><strong>Type de lien externe :</strong> ${linkTypeLabel}</div>`
+                    : "");
+
+            detailContainer.innerHTML = `
+                <article class="space-y-5 fade-in">
+                    <header class="border-b border-academic-border pb-4">
+                        <div class="flex items-center gap-2 text-xs text-gold-600 font-mono font-semibold mb-1.5">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>${escapeHtml(item.date)}</span>
+                        </div>
+                        <h4 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 leading-tight">
+                            ${escapeHtml(item.titre)}
+                        </h4>
+                    </header>
+
+                    ${imgSrc ? `
+                    <div class="w-full rounded-xl overflow-hidden border border-academic-border bg-gray-50">
+                        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.titre)}" class="w-full h-auto block object-cover">
+                    </div>
+                    ` : ""}
+
+                    <div class="space-y-3.5 text-sm text-gray-700 leading-relaxed text-justify">
+                        ${paragraphs}
+                    </div>
+
+                    ${externalLinkHtml}
+                </article>
+            `;
+
+            if (shouldScroll) {
+                requestAnimationFrame(() => scrollDetailBoxToTop());
+            } else {
+                detailContainer.scrollTop = 0;
+            }
+
+            if (item.titre) {
+                logPageVisit("Article : " + item.titre);
+            }
+        }
+
+        function fetchActualitesJsonp(url, timeoutMs = 15000) {
+            return new Promise((resolve, reject) => {
+                const cbName = "__actualitesCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+                const script = document.createElement("script");
+                let done = false;
+
+                const cleanup = () => {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error("Délai JSONP dépassé"));
+                }, timeoutMs);
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve(data);
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error("Erreur script JSONP"));
+                };
+
+                const sep = url.includes("?") ? "&" : "?";
+                script.src = `${url}${sep}callback=${cbName}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function loadActualites() {
+            let loadedRows = null;
+
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 15000);
+                const response = await fetch(ACTUALITES_SCRIPT_URL, {
+                    method: "GET",
+                    redirect: "follow",
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                if (!response.ok) throw new Error("Erreur HTTP " + response.status);
+                const rawText = await response.text();
+                const payload = JSON.parse(rawText);
+                const rows = Array.isArray(payload) ? payload : (payload.data || payload.records || payload.items || []);
+                if (Array.isArray(rows) && rows.length > 0) {
+                    loadedRows = rows;
                 }
-                if (articleEl) {
-                    articleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (fetchError) {
+                console.warn("Fetch Apps Script échoué, tentative JSONP :", fetchError);
+                try {
+                    const payload = await fetchActualitesJsonp(ACTUALITES_SCRIPT_URL, 15000);
+                    const rows = Array.isArray(payload) ? payload : (payload.data || payload.records || payload.items || []);
+                    if (Array.isArray(rows) && rows.length > 0) {
+                        loadedRows = rows;
+                    }
+                } catch (jsonpError) {
+                    console.warn("JSONP indisponible, utilisation des données de secours :", jsonpError);
                 }
+            }
+
+            actualitesData = (loadedRows || fallbackActualites).map(normalizeItem);
+            showAllActualites = false;
+            renderActualitesList();
+            if (actualitesData.length > 0) {
+                selectActualite(0, false);
             }
         }
 
@@ -579,10 +709,8 @@ SOCIÉTÉ DES DIX
                 horodateur.setAttribute('datetime', anneeCourante);
             }
             logPageVisit('Actualités');
-            handleHashNavigation();
+            loadActualites();
         });
-
-        window.addEventListener('hashchange', handleHashNavigation);
     </script>
 </body>
 </html>
