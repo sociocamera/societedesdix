@@ -126,9 +126,6 @@
 
             <!-- Navigation Principale -->
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
-
-                <!-- Menu Déroulant: Les Cahiers des Dix (Actif) -->
-                <div class="space-y-1">
                 <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
                     <span>Historique</span>
@@ -184,13 +181,11 @@
                     </div>
                 </div>
 
-                <!-- Événements -->
                 <a href="https://societedesdix.com/actualites.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 text-center text-gray-500"></i>
                     <span>Actualités</span>
                 </a>
 
-                <!-- Vidéos -->
                 <a href="https://societedesdix.com/videos-des-dix.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
@@ -210,15 +205,16 @@
     <!-- ZONE DE CONTENU PRINCIPALE PLEINE LARGEUR -->
     <div class="flex-1 flex flex-col min-h-screen w-full">
         
-        <!-- BARRE FIXE EN HAUT (Top Bar / Header) avec dégagement élargi à gauche pour le bouton flottant -->
+        <!-- BARRE FIXE EN HAUT -->
         <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-32 sm:pl-40 md:pl-44 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-3 min-w-0">
-              <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
-SOCIÉTÉ DES DIX
-                </span></a>
+                <a href="https://societedesdix.com/">
+                    <span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
+                        SOCIÉTÉ DES DIX
+                    </span>
+                </a>
             </div>
 
-            <!-- Actions du Header adaptées mobile, tablette et ordinateur -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
                     <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
@@ -241,123 +237,36 @@ SOCIÉTÉ DES DIX
                 <div class="flex flex-wrap items-center gap-3">
                     <h2 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
                         <i class="fa-solid fa-book text-gold-500 text-lg"></i>
-                        Cahiers des Dix - Commander les derniers numéro
+                        Cahiers des Dix - Commander les derniers numéros
                     </h2>
-<p>
-                    <a href="https://laliberte.leslibraires.ca/auteurs/societe-des-dix-590859?sort=date_published" target="_blank" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
-                        <i class="fa-solid fa-box-archive text-gold-600"></i>
-                        <span>Éditions La Liberté</span>
-                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://laliberte.leslibraires.ca/auteurs/societe-des-dix-590859?sort=date_published" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-box-archive text-gold-600"></i>
+                            <span>Éditions La Liberté</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
+                        </a>
 
-                    <a href="https://www.pulaval.com/livres/cahiers-des-dix-numero-80" target="_blank" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
-                        <i class="fa-solid fa-box-archive text-gold-600"></i>
-                        <span>Presses de l'Université Laval</span>
-                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
-                    </a>
+                        <a href="https://www.pulaval.com/livres/cahiers-des-dix-numero-80" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-box-archive text-gold-600"></i>
+                            <span>Presses de l'Université Laval</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
+                        </a>
 
-
-
-                    <a href="https://societedesdix.com/numeros-numerises.html" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
-                        <i class="fa-solid fa-box-archive text-gold-600"></i>
-                        <span>Consulter les cahiers en ligne (1936 à aujourd'hui)</span>
-                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
-                    </a>
-</p>
+                        <a href="https://societedesdix.com/numeros-numerises.html" class="px-4 py-2 text-xs font-medium text-academic-muted hover:text-burgundy-800 bg-white hover:bg-burgundy-50/50 border border-academic-border hover:border-burgundy-200 rounded-full transition-colors inline-flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-box-archive text-gold-600"></i>
+                            <span>Consulter les cahiers en ligne (1936 à aujourd'hui)</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] opacity-70"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!-- Grille : 2 cases par ligne sur écran moyen/grand, 4 cases au total -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                <!-- Case 1 : Cahier N° 79 -->
-                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
-                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
-                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-79.jpg" alt="Couverture Cahier N° 79" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
-                    </div>
-                    <div class="flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-3">
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 79</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed">
-                               Entre l'hommage à Yvan Lamonde et l'analyse de figures contrastées — Marie Pournin de La Faye, Adolphe Victor Roy, Pascal-Joseph Verbist, Gérald Fortin et Denis Vaugeois —, ce recueil savant interroge la mémoire, l'art, l'État, la cartographie et les tensions politiques, du Bas-Canada aux enjeux autochtones. 
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                            <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
-                                <span>Commander</span>
-                            </a>
-                            <span class="text-gray-400">2026</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Case 2 : Cahier N° 78 -->
-                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
-                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
-                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-78.jpg" alt="Couverture Cahier N° 78" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
-                    </div>
-                    <div class="flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-3">
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 78</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed">
-                                Du traitement des stations de chemin de croix de Notre-Dame de Montréal, aux compromis législatifs de 1835-1836, des activités de la troupe Maugard à Québec en 1871, et de la cartographie atlantique de Cartier à Champlain, ce numéro aborde aussi la question de la recherche assistée par l'IA dans les archives. 
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                            <a href="https://www.leslibraires.ca/livres/les-cahiers-des-dix-vol-2025-societe-des-dix-9782890849785.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
-                                <span>Commander</span>
-                            </a>
-                            <span class="text-gray-400">2025</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Case 3 : Cahier N° 77 -->
-                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
-                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
-                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-77.png" alt="Couverture Cahier N° 77" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
-                    </div>
-                    <div class="flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-3">
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 77</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed">
-Des cartes impériales du Mississippi aux patrouilles du Labrador bas-canadien, de la paix de 1701 aux fractures sociales de l’immigration, des plumes pionnières aux archives transcrites qui interrogent les identités, les institutions et les récits. Une traversée incisive et nuancée, où la rigueur du passé éclaire nos vertiges contemporains.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                            <a href="https://laliberte.leslibraires.ca/livres/les-cahiers-des-dix-vol-2023-societe-des-dix-9782890849778.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
-                                <span>Commander</span>
-                            </a>
-                            <span class="text-gray-400">2024</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Case 4 : Cahier N° 76 -->
-                <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
-                    <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
-                        <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/cahier-76.jpg" alt="Couverture Cahier N° 76" class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
-                    </div>
-                    <div class="flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-3">
-                            <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° 76</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed">
-                                Des entrailles de pierre de la Petite Rivière à l’irrévérence des Cyniques, ce sont les angles morts du passé qui sont ici abordés : asservissement des enfants en Nouvelle-France, portraits parlementaires, théâtres d’amateurs, sociologie littéraire de Falardeau et Papineau. Une érudition vivante, incisive et jamais figée.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                            <a href="https://laliberte.leslibraires.ca/livres/les-cahiers-des-dix-vol-2022-societe-des-dix-9782890849761.html" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
-                                <span>Commander</span>
-                            </a>
-                            <span class="text-gray-400">2023</span>
-                        </div>
-                    </div>
-                </article>
-
+            <!-- Grille dynamique alimentée par Google Sheets -->
+            <div id="cahiers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-live="polite">
+                <div class="col-span-full bg-white rounded-2xl border border-academic-border p-10 text-center text-academic-muted academic-shadow">
+                    <i class="fa-solid fa-spinner fa-spin text-gold-500 text-2xl mb-3"></i>
+                    <p class="text-sm font-medium">Chargement des cahiers en cours…</p>
+                </div>
             </div>
 
         </main>
@@ -366,6 +275,9 @@ Des cartes impériales du Mississippi aux patrouilles du Labrador bas-canadien, 
     <!-- SCRIPTS JAVASCRIPT -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        const SHEETS_DATA_URL = "https://script.google.com/macros/s/AKfycbxqCjgf96svsRfvqV1AXPjMui-s4gSjuV7SwdpQ2ghrjwjyEYOmlm6i5SH4xYcgcOAL/exec";
+        const SHEET_ID = "1PAxXxOk4F8TJTAQYj_OaLB4V8rKYmpOJOn0vcVHJ3IA";
+        const COVERS_BASE_URL = "https://raw.githubusercontent.com/sociocamera/societedesdix/images";
 
         function logPageVisit(pageName) {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
@@ -388,8 +300,310 @@ Des cartes impériales du Mississippi aux patrouilles du Labrador bas-canadien, 
             }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(url) {
+            const trimmed = String(url ?? '').trim();
+            if (!trimmed) return '';
+            try {
+                const parsed = new URL(trimmed);
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+            } catch {
+                return '';
+            }
+        }
+
+        function handleCoverError(imgEl, numero) {
+            const step = Number(imgEl.dataset.fallbackStep || '0');
+            if (step === 0) {
+                imgEl.dataset.fallbackStep = '1';
+                imgEl.src = `${COVERS_BASE_URL}/cahier-${encodeURIComponent(numero)}.png`;
+                return;
+            }
+            const wrapper = imgEl.parentElement;
+            if (wrapper) {
+                wrapper.innerHTML = `
+                    <div class="w-full aspect-[3/4] rounded-lg border border-academic-border bg-[#f8f5f0] flex flex-col items-center justify-center p-3 text-center text-burgundy-800">
+                        <i class="fa-solid fa-book-open text-gold-500 text-2xl mb-2"></i>
+                        <span class="font-serif text-sm font-bold">Cahier N° ${escapeHtml(numero)}</span>
+                    </div>
+                `;
+            }
+        }
+
+        function renderCahiers(items) {
+            const grid = document.getElementById('cahiers-grid');
+            if (!grid) return;
+
+            if (!Array.isArray(items) || items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-academic-border p-8 text-center text-academic-muted academic-shadow">
+                        Aucun cahier trouvé dans la feuille Google Sheets.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = items.map((item) => {
+                const numero = String(item.numero ?? '').trim();
+                const annee = String(item.annee ?? '').trim();
+
+                const rawC = String(item.resume ?? '').trim();
+                const rawD = String(item.lienCommander ?? '').trim();
+                const rawE = String(item.lienConsulter ?? '').trim();
+                const rawF = String(item.lienConsulterF ?? '').trim();
+
+                let resume = '';
+                let lienCommander = '';
+                let lienConsulter = '';
+
+                if (/^https?:\/\//i.test(rawC) && !/^https?:\/\//i.test(rawE) && rawE !== '') {
+                    // Structure réelle de la feuille : Col C = image, Col D = Commander, Col E = Résumé, Col F = Consulter
+                    lienCommander = sanitizeUrl(rawD);
+                    resume = rawE;
+                    lienConsulter = sanitizeUrl(rawF);
+                } else if (/^https?:\/\//i.test(rawC) && !/^https?:\/\//i.test(rawD) && rawD !== '') {
+                    resume = rawD;
+                    lienCommander = rawC.includes('drive.google.com') ? sanitizeUrl(rawE) : sanitizeUrl(rawC);
+                    lienConsulter = sanitizeUrl(rawF || (rawC.includes('drive.google.com') ? rawC : rawE));
+                } else {
+                    resume = rawC;
+                    lienCommander = sanitizeUrl(rawD);
+                    lienConsulter = sanitizeUrl(rawF || rawE);
+                }
+
+                const coverUrl = `${COVERS_BASE_URL}/cahier-${encodeURIComponent(numero)}.jpg`;
+
+                const commanderHtml = lienCommander
+                    ? `<a href="${escapeHtml(lienCommander)}" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
+                           <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                           <span>Commander</span>
+                       </a>`
+                    : `<span class="text-burgundy-800 font-semibold inline-flex items-center gap-1.5 opacity-60">
+                           <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                           <span>Commander</span>
+                       </span>`;
+
+                const consulterHtml = lienConsulter
+                    ? `<a href="${escapeHtml(lienConsulter)}" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
+                           <i class="fa-solid fa-book-open-reader text-gold-500"></i>
+                           <span>Consulter</span>
+                       </a>`
+                    : `<span class="text-burgundy-800 font-semibold inline-flex items-center gap-1.5 opacity-60">
+                           <i class="fa-solid fa-book-open-reader text-gold-500"></i>
+                           <span>Consulter</span>
+                       </span>`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
+                        <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+                            <img src="${escapeHtml(coverUrl)}"
+                                 data-fallback-step="0"
+                                 onerror="handleCoverError(this, '${escapeHtml(numero)}')"
+                                 alt="Couverture Cahier N° ${escapeHtml(numero)}"
+                                 class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between space-y-4 min-w-0">
+                            <div class="space-y-3">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° ${escapeHtml(numero)}</h3>
+                                    ${annee ? `<span class="text-xs text-gray-400 font-medium shrink-0">${escapeHtml(annee)}</span>` : ''}
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed break-words">${escapeHtml(resume)}</p>
+                            </div>
+                            <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-3 text-xs">
+                                <div>${commanderHtml}</div>
+                                <div>${consulterHtml}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function fetchViaJsonp(url, timeoutMs = 10000) {
+            return new Promise((resolve, reject) => {
+                const callbackName = '__sheetsJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Délai JSONP dépassé'));
+                }, timeoutMs);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[callbackName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[callbackName] = (payload) => {
+                    cleanup();
+                    resolve(payload);
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('Échec du chargement script JSONP'));
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}callback=${callbackName}&_=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        function fetchViaGviz(sheetId, timeoutMs = 10000) {
+            return new Promise((resolve, reject) => {
+                const handlerName = '__gvizHandler_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Délai GViz dépassé'));
+                }, timeoutMs);
+
+                window.google = window.google || {};
+                window.google.visualization = window.google.visualization || {};
+                window.google.visualization.Query = window.google.visualization.Query || {};
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[handlerName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[handlerName] = (resp) => {
+                    cleanup();
+                    if (!resp || resp.status === 'error' || !resp.table || !Array.isArray(resp.table.rows)) {
+                        reject(new Error('Réponse GViz invalide'));
+                        return;
+                    }
+                    const items = resp.table.rows
+                        .map(r => {
+                            const cells = r.c || [];
+                            const getVal = (idx) => {
+                                const cell = cells[idx];
+                                if (!cell || cell.v === null || cell.v === undefined) return '';
+                                return String(cell.v).trim();
+                            };
+                            return {
+                                numero: getVal(0),
+                                annee: getVal(1),
+                                resume: getVal(2),
+                                lienCommander: getVal(3),
+                                lienConsulter: getVal(4),
+                                lienConsulterF: getVal(5)
+                            };
+                        })
+                        .filter(item => item.numero && item.numero.toLowerCase() !== 'numéro' && item.numero.toLowerCase() !== 'numero');
+                    resolve(items);
+                };
+
+                window.google.visualization.Query.setResponse = (resp) => {
+                    if (typeof window[handlerName] === 'function') {
+                        window[handlerName](resp);
+                    }
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('Échec de lecture directe Google Sheets (GViz)'));
+                };
+
+                script.src = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json;responseHandler:${handlerName}&_=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        async function loadCahiersFromSheet() {
+            const grid = document.getElementById('cahiers-grid');
+            let lastError = null;
+
+            // 1. Tentative standard via fetch vers Apps Script (sans cache)
+            try {
+                const sep = SHEETS_DATA_URL.includes('?') ? '&' : '?';
+                const response = await fetch(`${SHEETS_DATA_URL}${sep}_=${Date.now()}`, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const text = await response.text();
+                const payload = JSON.parse(text);
+                if (payload && payload.status === 'success' && Array.isArray(payload.data)) {
+                    let enriched = payload.data;
+                    try {
+                        const gvizItems = await fetchViaGviz(SHEET_ID);
+                        const mapColF = new Map(gvizItems.map(g => [g.numero, g.lienConsulterF]));
+                        enriched = payload.data.map(it => ({
+                            ...it,
+                            lienConsulterF: it.lienConsulterF || mapColF.get(String(it.numero ?? '').trim()) || ''
+                        }));
+                    } catch (e) {}
+                    renderCahiers(enriched);
+                    return;
+                }
+                throw new Error((payload && payload.message) || 'Format JSON inattendu');
+            } catch (err1) {
+                lastError = err1;
+                console.warn('Tentative 1 (fetch Apps Script) échouée :', err1);
+            }
+
+            // 2. Repli via JSONP (contourne les blocages CORS ou redirections 302 en contexte file://)
+            try {
+                const payload = await fetchViaJsonp(SHEETS_DATA_URL);
+                if (payload && payload.status === 'success' && Array.isArray(payload.data)) {
+                    let enriched = payload.data;
+                    try {
+                        const gvizItems = await fetchViaGviz(SHEET_ID);
+                        const mapColF = new Map(gvizItems.map(g => [g.numero, g.lienConsulterF]));
+                        enriched = payload.data.map(it => ({
+                            ...it,
+                            lienConsulterF: it.lienConsulterF || mapColF.get(String(it.numero ?? '').trim()) || ''
+                        }));
+                    } catch (e) {}
+                    renderCahiers(enriched);
+                    return;
+                }
+            } catch (err2) {
+                lastError = err2;
+                console.warn('Tentative 2 (JSONP Apps Script) échouée :', err2);
+            }
+
+            // 3. Repli direct sur la Google Sheet partagée en lecture (GViz)
+            try {
+                const items = await fetchViaGviz(SHEET_ID);
+                if (Array.isArray(items) && items.length > 0) {
+                    renderCahiers(items);
+                    return;
+                }
+            } catch (err3) {
+                lastError = err3;
+                console.error('Tentative 3 (lecture directe Google Sheet) échouée :', err3);
+            }
+
+            if (grid) {
+                const detail = lastError ? escapeHtml(lastError.message) : 'Erreur réseau inconnue';
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-burgundy-200 p-8 text-center academic-shadow space-y-2">
+                        <p class="font-serif text-xl font-bold text-burgundy-800">Impossible de charger les cahiers</p>
+                        <p class="text-sm text-gray-600">Vérifiez que l'application Web Google Apps Script est déployée avec l'accès « Tout le monde ».</p>
+                        <p class="text-xs text-gray-400 font-mono">${detail}</p>
+                    </div>
+                `;
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             logPageVisit('Derniers numéros');
+            loadCahiersFromSheet();
         });
 
         /* Gestion du menu flottant dans le coin supérieur gauche */
