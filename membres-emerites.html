@@ -3,21 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Membres émérites et associés</title>
+    <title>Membres émérites - Société des Dix</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png">
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google : Cormorant Garamond & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6.4.0 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        burgundy: { 50: '#fdf2f4', 100: '#fbe5e9', 700: '#8b2035', 800: '#6b1d2f', 900: '#4a121e' },
-                        gold: { 400: '#d4af37', 500: '#c59b27', 600: '#aa820a' },
-                        academic: { bg: '#fcfbf9', card: '#ffffff', text: '#2c2a29', muted: '#656260', border: '#e8e5e0' }
+                        burgundy: {
+                            50: '#fdf2f4',
+                            100: '#fbe5e9',
+                            700: '#8b2035',
+                            800: '#6b1d2f',
+                            900: '#4a121e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#aa820a',
+                        },
+                        academic: {
+                            bg: '#fcfbf9',
+                            card: '#ffffff',
+                            text: '#2c2a29',
+                            muted: '#656260',
+                            border: '#e8e5e0'
+                        }
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -28,40 +48,66 @@
         }
     </script>
     <style>
-        i.fa-solid, i.fas { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; font-style: normal; font-variant: normal; text-rendering: auto; -webkit-font-smoothing: antialiased; }
-        i.fa-regular, i.far { font-family: "Font Awesome 6 Free" !important; font-weight: 400 !important; font-style: normal; font-variant: normal; text-rendering: auto; -webkit-font-smoothing: antialiased; }
-        i.fa-brands, i.fab { font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important; font-style: normal; font-variant: normal; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+        /* Protection explicite de Font Awesome 6 */
+        i.fa-solid, i.fas {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 900 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+        i.fa-regular, i.far {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+        i.fa-brands, i.fab {
+            font-family: "Font Awesome 6 Brands" !important;
+            font-weight: 400 !important;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+        }
 
         .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
+            animation: fadeIn 0.3s ease-in-out forwards;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .academic-shadow {
-            box-shadow: 0 4px 20px -2px rgba(107, 29, 47, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+        /* Grille des membres émérites : alignement photo et nom */
+        .fauteuil-node { cursor: pointer; }
+        .fauteuil-node:focus { outline: none; }
+        .membre-ring { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .fauteuil-node:hover .membre-ring,
+        .fauteuil-node:focus .membre-ring,
+        .fauteuil-node.is-active .membre-ring {
+            border-color: #c59b27;
+            box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.25);
+        }
+        .fauteuil-badge { transition: background-color 0.2s ease, color 0.2s ease; }
+        .fauteuil-node:hover .fauteuil-badge,
+        .fauteuil-node:focus .fauteuil-badge,
+        .fauteuil-node.is-active .fauteuil-badge {
+            background-color: #c59b27;
+            color: #2c2a29;
+        }
+        .membre-label-bg { transition: background-color 0.2s ease, border-color 0.2s ease; }
+        .fauteuil-node:hover .membre-label-bg,
+        .fauteuil-node:focus .membre-label-bg,
+        .fauteuil-node.is-active .membre-label-bg {
+            background-color: #fdf2f4;
+            border-color: #c59b27;
         }
 
-        /* Styles spécifiques à la carte conceptuelle */
-        .concept-node {
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-        }
-        .concept-node:hover, .concept-node.active-node {
-            transform: translate(-50%, -50%) scale(1.12);
-            z-index: 30;
-        }
-        .concept-node.active-node .node-ring {
-            border-color: #d4af37;
-            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 10px 25px -5px rgba(107, 29, 47, 0.35);
-        }
-        .concept-line {
-            transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
-        }
-    
-
-        /* Liste arborescente pour les publications */
+        /* Liste arborescente des occupants du fauteuil */
         .fauteuil-tree {
             position: relative;
             list-style: none;
@@ -109,8 +155,10 @@
 </head>
 <body class="min-h-full font-sans text-academic-text bg-academic-bg flex flex-col antialiased">
 
+    <!-- ARRIÈRE-PLAN ASSOMBRI LORSQUE LE MENU FLOTTANT EST OUVERT -->
     <div id="floating-menu-backdrop" onclick="closeFloatingMenu()" class="fixed inset-0 bg-black/25 backdrop-blur-[1px] z-30 hidden transition-opacity"></div>
 
+    <!-- MENU FLOTTANT DÉPLOYABLE DANS LE COIN SUPÉRIEUR GAUCHE -->
     <div id="floating-menu-wrapper" class="fixed top-2.5 left-3 sm:left-4 z-40">
         <button id="floating-menu-toggle" onclick="toggleFloatingMenu()" aria-expanded="false" aria-controls="floating-menu-panel" aria-label="Ouvrir le menu de navigation" class="h-11 px-3.5 bg-white/95 hover:bg-burgundy-50 backdrop-blur-md border border-academic-border hover:border-burgundy-300 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-burgundy-800">
             <img src="https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png" alt="" class="w-6 h-6 rounded-full object-cover shrink-0">
@@ -129,8 +177,6 @@
                     <div class="w-10 h-0.5 bg-gold-400 mt-1.5 opacity-60"></div>
                 </div>
             </div>
-
-
 
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
                 <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
@@ -199,8 +245,6 @@
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
-
-
             </nav>
 
             <div class="p-3.5 border-t border-academic-border bg-[#fdfcfb] shrink-0">
@@ -212,14 +256,14 @@
         </aside>
     </div>
 
+    <!-- ZONE DE CONTENU PRINCIPALE PLEINE LARGEUR -->
     <div class="flex-1 flex flex-col min-h-screen w-full">
+        
         <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-32 sm:pl-40 md:pl-44 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-3 min-w-0">
               <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
 SOCIÉTÉ DES DIX
                 </span></a>
-
-
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
@@ -235,92 +279,58 @@ SOCIÉTÉ DES DIX
             </div>
         </header>
 
-        <main class="flex-1 p-4 sm:p-5 md:p-6 bg-[#fcfbf9]" id="main-content">
-<div class="h-full max-w-[1440px] mx-auto flex flex-col gap-4 fade-in">
-                
-                <!-- En-tête introductif compact -->
-                <div class="bg-white rounded-xl border border-academic-border px-6 py-4 academic-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-4 shrink-0">
-                    <div>
-                        <h2 class="font-serif text-2xl font-bold text-burgundy-800 mt-1 flex items-center gap-2.5">
-                            <i class="fa-solid fa-award text-gold-600"></i>
-                            <span>Membres émérites et associés</span>
+        <main class="flex-1 p-4 sm:p-6 md:p-8 w-full lg:w-[75%] max-w-none mx-auto" id="main-content">
+            <section id="section-composition-emerites" class="fade-in bg-white rounded-2xl border border-academic-border p-6 md:p-8 shadow-sm space-y-6">
+                <!-- En-tête de la section -->
+                <div class="border-b border-academic-border pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div class="max-w-3xl space-y-1.5">
+                        <h2 class="font-serif text-3xl font-bold text-burgundy-800">
+                            Membres émérites de la Société des Dix
                         </h2>
+                    </div>
+                    <div class="text-xs text-academic-muted bg-[#fcfbf9] border border-academic-border rounded-lg px-3.5 py-2 shrink-0">
+                        <i class="fa-solid fa-mouse-pointer text-burgundy-800 mr-1.5"></i>
+                        Cliquer sur la photo d'un membre pour afficher sa biographie
                     </div>
                 </div>
 
-                <!-- CORPS PRINCIPAL : CARTE CONCEPTUELLE (GAUCHE) + CASE BIOGRAPHIE (DROITE) -->
-                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[760px] lg:h-[800px]">
+                <!-- Disposition : Grille des membres (gauche) + Case biographique dédiée (droite) -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
                     
-                    <!-- COLONNE GAUCHE : CARTE CONCEPTUELLE INTERACTIVE (8/12) -->
-                    <div class="lg:col-span-8 bg-white rounded-2xl border border-academic-border academic-shadow relative overflow-hidden flex flex-col justify-between select-none min-h-[760px]" id="concept-map-container">
+                    <!-- GRILLE ALIGNÉE DES MEMBRES ÉMÉRITES (8 colonnes, 4 membres par ligne) -->
+                    <div id="carte-conceptuelle-container" class="xl:col-span-8 relative bg-[#fcfbf9] rounded-2xl border border-academic-border p-4 md:p-6 flex flex-col justify-between gap-5">
                         
-                        <!-- Arrière-plan décoratif parchemin & grille infographique -->
-                        <div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#6b1d2f 0.5px, #fcfbf9 0.5px); background-size: 28px 28px; background-position: 0 0, 14px 14px;"></div>
-                        
-                        <!-- Anneaux concentriques infographiques -->
-                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 650" preserveAspectRatio="xMidYMid meet">
-                            <defs>
-                                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#6b1d2f" stop-opacity="0.12"/>
-                                    <stop offset="100%" stop-color="#fcfbf9" stop-opacity="0"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="400" cy="325" r="270" fill="url(#centerGlow)" />
-                            <circle cx="400" cy="325" r="145" fill="none" stroke="#e8e5e0" stroke-width="1.5" stroke-dasharray="5 5" />
-                            <circle cx="400" cy="325" r="245" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 6" />
-                            
-                            <!-- Groupe pour les lignes de connexion dynamiques -->
-                            <g id="concept-lines"></g>
-                        </svg>
-
-
-
-                        <!-- NŒUD CENTRAL : SOCIÉTÉ DES DIX -->
-                        <div style="left: 50%; top: 50%;" class="absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center pointer-events-none">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-burgundy-800 to-burgundy-950 text-gold-400 border-4 border-gold-400/70 shadow-xl flex flex-col items-center justify-center text-center p-2">
-                                <span class="font-serif text-2xl font-bold leading-none">X</span>
-                                <span class="text-[9px] uppercase tracking-widest text-white/90 font-semibold mt-1 leading-tight">Membres<br>Émérites</span>
-                            </div>
-                        </div>
-
-                        <!-- CONTENEUR DES 12 NŒUDS MEMBRES ÉMÉRITES (Injectés via JS) -->
-                        <div id="concept-nodes-layer" class="absolute inset-0 z-20"></div>
-
-                        <!-- Légende infographique en bas de carte -->
-                        <div class="relative z-10 px-4 py-2.5 bg-white/90 backdrop-blur-sm border-t border-academic-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-academic-muted">
-                        </div>
+                        <div id="concept-fauteuils" role="list" aria-label="Liste des membres émérites de la Société des Dix" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-7 items-start my-auto"></div>
                     </div>
 
-                    <!-- COLONNE DROITE : CASE BIOGRAPHIE DYNAMIQUE (4/12) -->
-                    <aside id="biographie-panel" aria-live="polite" class="lg:col-span-4 bg-[#fcfbf9] rounded-2xl border border-academic-border p-6 shadow-sm flex flex-col justify-between min-h-[760px] overflow-hidden">
+                    <!-- CASE DÉDIÉE À DROITE : BIOGRAPHIE DU MEMBRE ÉMÉRITE (4 colonnes) -->
+                    <aside id="biographie-panel" aria-live="polite" class="xl:col-span-4 bg-[#fcfbf9] rounded-2xl border border-academic-border p-6 shadow-sm flex flex-col justify-between min-h-[540px] overflow-hidden">
                         <div id="bio-scroll-container" class="space-y-4 flex-1 min-h-0 pr-1">
                             <div class="flex items-center justify-between gap-2">
                                 <span id="bio-contexte-tag" class="text-[11px] font-medium text-academic-muted bg-white border border-academic-border px-2.5 py-0.5 rounded-full">
-                                    De 2007 à 2026
+                                    Chargement…
                                 </span>
+                                <a id="bio-institution-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy-800 hover:text-gold-600 transition-colors shrink-0">
+                                    <span>Lien externe</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                                </a>
                             </div>
 
                             <div class="flex items-center gap-4 pt-1">
                                 <div>
                                     <h3 id="bio-nom" class="font-serif text-2xl font-bold text-burgundy-800 leading-tight">
-                                        Simon Langlois
+                                        Chargement des membres…
                                     </h3>
+                                    <p id="bio-affiliation" class="hidden text-xs text-academic-muted leading-snug mt-0.5"></p>
                                     <div id="bio-discipline" class="text-xs font-medium text-gold-600 mt-0.5">
                                         <div class="flex flex-wrap items-center gap-1.5">
-                                            <span id="bio-statut-label">Membre émérite</span>
-                                            <span>•</span>
+                                            <span>Membre émérite •</span>
                                             <span id="bio-fauteuil-toggle" role="button" tabindex="0" onclick="basculerHistoriqueFauteuil()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerHistoriqueFauteuil();}" aria-expanded="false" class="inline-flex items-center gap-1 cursor-pointer select-none hover:text-burgundy-800 transition-colors">
                                                 <span id="bio-fauteuil-label">Fauteuil # 1</span>
                                                 <i id="bio-fauteuil-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
                                             </span>
-                                            <span class="text-gray-700">•</span>
-                                            <span id="publications-toggle" role="button" tabindex="0" onclick="basculerAffichagePublications()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerAffichagePublications();}" aria-expanded="false" aria-controls="publications-contenu" class="inline-flex items-center gap-1 cursor-pointer select-none text-gray-700 hover:text-burgundy-800 transition-colors">
-                                                <span>Publications</span>
-                                                <i id="publications-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
-                                            </span>
                                         </div>
                                         <div id="bio-fauteuil-history-container"></div>
-                                        <div id="publications-contenu" class="hidden"></div>
                                     </div>
                                 </div>
                             </div>
@@ -328,333 +338,140 @@ SOCIÉTÉ DES DIX
                             <div class="w-14 h-0.5 bg-gold-400"></div>
 
                             <div id="bio-texte" class="text-sm text-gray-700 leading-relaxed space-y-3 text-justify">
-                                <!-- Injecté dynamiquement -->
+                                <p class="text-academic-muted italic">Chargement des données depuis Google Sheets…</p>
+                            </div>
+
+                            <div class="pt-1">
+                                <span id="publications-toggle" role="button" tabindex="0" onclick="basculerAffichagePublications()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();basculerAffichagePublications();}" aria-expanded="false" aria-controls="publications-contenu" class="inline-flex items-center gap-1.5 cursor-pointer select-none text-sm font-medium text-gray-700 hover:text-burgundy-800 transition-colors">
+                                    <span>Publications</span>
+                                    <i id="publications-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                                </span>
+                                <div id="publications-contenu" class="hidden mt-1.5"></div>
                             </div>
                         </div>
 
+                        <div class="pt-4 mt-4 border-t border-academic-border flex items-center justify-between text-[11px] text-academic-muted">
+                            <span id="bio-navigation-hint">—</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="stepFauteuil(-1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Membre précédent">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button type="button" onclick="stepFauteuil(1)" class="px-2.5 py-1 rounded border border-academic-border bg-white hover:bg-burgundy-50 hover:text-burgundy-800 transition-colors" title="Membre suivant">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
                     </aside>
 
                 </div>
-            </div>
+            </section>
         </main>
     </div>
 
-
-    <!-- SCRIPTS JAVASCRIPT -->
     <script>
-        // Horodateur de l'année actuelle
-        const CURRENT_YEAR = new Date().getFullYear();
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        const EMERITES_SHEET_URL = "https://script.google.com/macros/s/AKfycbyFIWZng4M-A7vlHztnCMqL9wmcNaK7bxt3FVZ7mcitFWtx_OmaVGMdKL00SDGgOpn9/exec?statut=%C3%89m%C3%A9rite";
+        const PORTRAIT_DEFAUT = "https://raw.githubusercontent.com/sociocamera/societedesdix/images/Logo_Dix_Icone.png";
 
-        function applyCurrentYearTimestamp() {
-            document.querySelectorAll('.current-year').forEach(el => {
-                el.textContent = CURRENT_YEAR;
-            });
+        function logPageVisit(pageName) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
 
-            const linkFauteuils = document.getElementById('link-fauteuils-annee');
-            if (linkFauteuils) {
-                const titreParam = encodeURIComponent(`La Société des Dix en ${CURRENT_YEAR}`);
-                linkFauteuils.href = `https://societedesdix.com/dix-fauteuils.html?titre=${titreParam}`;
-            }
+            const maintenant = new Date();
+            const dateStr = maintenant.toLocaleDateString('fr-CA');
+            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify({
+                    date: dateStr,
+                    heure: heureStr,
+                    page: pageName
+                })
+            }).catch(err => console.error("Erreur d'enregistrement :", err));
         }
 
-        // Base de données enrichie des 12 membres émérites
-        const emeritesMembers = [
-            {
-                id: "simon-langlois",
-                fauteuil: "Fauteuil # 1",
-                fauteuilHistory: ["Chantal Savoie (2026)", "Simon Langlois (2007)", "Pierre Trépanier (1988)", "Philippe Sylvain (1969)", "Gérard Malchelosse (1935)"],
-                name: "Simon Langlois",
-                status: "Membre émérite",
-                domain: "sociologie",
-                domainLabel: "Société & Politique",
-                domainIcon: "fa-solid fa-users-viewfinder",
-                infographicIcon: "fa-solid fa-chart-line",
-                contextLabel: "Sociologie • Tendances sociales",
-                contextObjects: "Mutations sociales, comparaisons internationales",
-                img: "https://lh3.googleusercontent.com/d/1_K6Jr0IQ27ugIsbHyqKNPxajcWI6qi9J",
-                x: 24, y: 22,
-                bio: "Simon Langlois est sociologue et professeur émérite du Département de sociologie de l’Université Laval. Il détient un doctorat de l’université René-Descartes (Sorbonne Paris V) et une maitrise et un baccalauréat en sociologie de l’Université Laval. Il est membre de l’Académie des sciences sociales de la Société royale du Canada qu’il a présidée pendant deux ans. Il a été coordonnateur d’un grand projet international sur les tendances comparées « Comparative Charting of Social Change », dont les ouvrages ont été publiés par McGill-Queen’s University Press. Simon Langlois est membre du Comité de rédaction des revues scientifiques Social indicators Research, Recherches sociographiques et La revue Tocqueville/The Tocqueville Review. Il a été auparavant membre du comité de rédaction de plusieurs revues savantes dont L’Année sociologique, Sociologie et sociétés, Québec Studies. Il est président du Conseil scientifique du CREDOC (Paris) depuis 2007. Il est membre émérite de Société des Dix où il a occupé le fauteuil numéro 1 pendant vingt ans. Il a été membre du Conseil d’administration de l’Office québécois de la langue française et président du Comité de suivi de la situation linguistique, 2003-2008. Il a aussi été président de l’Académie des sciences sociales de la Société Royale du Canada, 2013-2015, Président de l’Association canadienne des sociologues et anthropologues de langue française (ACSALF) 1999-2000 ; coordonnateur, Groupe international pour l'analyse comparée du changement social entre 1988 et 2013."
-            },
-            {
-                id: "fernand-harvey",
-                fauteuil: "Fauteuil # 8",
-                fauteuilHistory: ["Louise Pothier (2020)", "Fernand Harvey (1997)", "Guy-Marie Oury (1983)", "Séraphin Marion (1962)", "Albert Tessier (1935)"],
-                name: "Fernand Harvey",
-                status: "Membre émérite",
-                domain: "sociologie",
-                domainLabel: "Société & Politique",
-                domainIcon: "fa-solid fa-users-viewfinder",
-                infographicIcon: "fa-solid fa-gears",
-                contextLabel: "Histoire culturelle • Monde ouvrier",
-                contextObjects: "Culture québécoise, histoire du travail, pensée de Fernand Dumont",
-                img: "https://lh3.googleusercontent.com/d/1Yqamg4BY5TuxmY3Iw4r2sh-RrQCEgh3g",
-                x: 14, y: 42,
-                bio: "Fernand Harvey est un sociologue et un historien québécois. Lorsqu'il est au Collège Sainte-Croix, à Montréal, Fernand Harvey choisit d'étudier l'histoire. Sa rencontre avec le sociologue Fernand Dumont l'amène toutefois à réorienter sa carrière vers la sociologie. Harvey est titulaire d'une licence en histoire de l'Université de Montréal (1968) et d'une maîtrise en sociologie de l'Université Laval (1972). Après un stage d'études dans cette discipline à l'École pratique des hautes études à Paris (1972-1973), il retourne à l'Université Laval où il obtiendra, en 1977, un doctorat en sociologie. Il commence sa carrière professorale à l’Université du Québec à Rimouski, où il enseigne de 1973 à 1980, avant de joindre à Québec l'équipe du nouvel Institut québécois de recherche sur la culture (IQRC), fondé en 1979 et présidé par Fernand Dumont. L’IQRC est intégré en 1994 à l’Institut national de la recherche scientifique, un membre du réseau de l'Université du Québec, sous le nom d’INRS-Culture et Société, puis, en 2000, INRS-Urbanisation, Culture et Société après sa fusion avec l'INRS-Urbanisation. En 1998, Fernand Harvey est nommé professeur titulaire de la Chaire Fernand-Dumont sur la culture de l’INRS-Urbanisation, Culture et Société. Ses premiers travaux, dans les années 1970, portent sur l'histoire ouvrière québécoise. Dans la décennie suivante, il oriente ses recherches vers l'histoire et la sociologie des régions québécoises, de même que la sociologie de la culture au Québec. Ses champs d’intérêt, d’enseignement et de recherche actuels portent sur le « rôle des institutions culturelles publiques en matière de transmission de la culture », les « acteurs culturels dans la production et la diffusion culturelles en milieu urbain » et les « enjeux de la diversité culturelle dans un contexte de mondialisation ». Fernand Harvey a été membre et secrétaire de la Société des Dix (fauteuil no 8) de de 1997 à 2020, ainsi que membre de la Société royale du Canada depuis 1999."
-            },
-            {
-                id: "gilles-gallichan",
-                fauteuil: "Fauteuil # 3",
-                fauteuilHistory: ["Christian Blais (2019)", "Gilles Gallichan (1993)", "Luc Lacourcière (1967)", "Léo-Paul Desrosiers (1941)", "Ægidius Fauteux (1935)"],
-                name: "Gilles Gallichan",
-                status: "Membre émérite",
-                domain: "sociologie",
-                domainLabel: "Société & Politique",
-                domainIcon: "fa-solid fa-users-viewfinder",
-                infographicIcon: "fa-solid fa-landmark-dome",
-                contextLabel: "Histoire parlementaire • Culture populaire",
-                contextObjects: "Institutions politiques, histoire du livre, parlementarisme québécois",
-                img: "https://lh3.googleusercontent.com/d/1l48G-cacl0Of6txRSG5CAQ9o_J6aSsZe",
-                x: 15, y: 63,
-                bio: "Gilles Gallichan est un historien et bibliothécaire québécois, spécialisé dans le domaine de l'imprimé parlementaire canadien. Il a principalement travaillé à la Bibliothèque de l'Assemblée nationale et est l'auteur de nombreux livres et articles portant sur l'histoire politique du Québec ainsi que sur l’'histoire du livre et des bibliothèques. Il a aussi travaillé pendant plus de 25 ans au programme de reconstitution des débats parlementaires. Il travaille tout d'abord comme commis de bureau à la Bibliothèque de l'Assemblée nationale (BAN) de 1970 à 1973, alors qu'il fait en même temps sa licence en histoire à l'Université Laval. En 1975, il est diplômé d'une maîtrise en bibliothéconomie à l'Université de Montréal. En 1990 il obtient un doctorat en histoire du livre de l'Université Laval. Sa thèse, Livre et politique au Bas-Canada 1791-1849, est publiée en 1991 aux Éditions du Septentrion. Il travaille comme bibliothécaire de référence à la BAN au début de sa carrière, mais sa principale contribution aura été la reconstitution des débats parlementaires, travail auquel il consacra plus de 25 ans de carrière. Ce travail demeure, encore aujourd’hui un outil important de recherche en sciences humaines et sociales au Québec et au Canada. Il est officiellement retraité depuis 2010, mais il continue de faire de la recherche ainsi que de publier des articles et des monographies."
-            },
-            {
-                id: "pierre-trepanier",
-                fauteuil: "Fauteuil # 1",
-                fauteuilHistory: ["Chantal Savoie (2026)", "Simon Langlois (2007)", "Pierre Trépanier (1988)", "Philippe Sylvain (1969)", "Gérard Malchelosse (1935)"],
-                name: "Pierre Trépanier",
-                status: "Membre émérite",
-                domain: "sociologie",
-                domainLabel: "Société & Politique",
-                domainIcon: "fa-solid fa-users-viewfinder",
-                infographicIcon: "fa-solid fa-scale-balanced",
-                contextLabel: "Histoire politique & religieuse",
-                contextObjects: "Catholicisme social, nationalisme, courants intellectuels des XIXe et XXe siècles",
-                img: "https://lh3.googleusercontent.com/d/1LBL1XmZsFBVy-_NzMck20_z_p35FJuyh",
-                x: 27, y: 80,
-                bio: "Pierre Trépanier est un historien et un professeur québécois. Il est un spécialiste sur la pensée politique et philosophique de Lionel Groulx. Il s'intéresse à l'histoire intellectuelle du Québec et à l'histoire de la droite et de l'extrême droite dans la province. Il enseignait à l'Université de Montréal. Ses expertises concernant le Canada et le Québec (XIXe siècle, XXe siècle, histoire des idées, mouvements sociaux et intellectuels), ses recherches portent sur l'histoire intellectuelle du Québec, l'histoire du traditionalisme et des droites au Québec, l'édition critique de la correspondance de Lionel Groulx en collaboration avec Giselle Huot et Juliette Lalonde-Rémillard."
-            },
-            {
-                id: "laurier-lacroix",
-                fauteuil: "Fauteuil # 5",
-                fauteuilHistory: ["Jacques Des Rochers (2025)", "Laurier Lacroix (2005)", "Claude Galarneau (1978)", "Jean-Charles Bonenfant (1963)", "Jean Bruchési (1943)", "Francis-J. Audet (1935)"],
-                name: "Laurier Lacroix",
-                status: "Membre émérite",
-                domain: "arts",
-                domainLabel: "Arts, Musique & Patrimoine",
-                domainIcon: "fa-solid fa-palette",
-                infographicIcon: "fa-solid fa-paintbrush",
-                contextLabel: "Histoire de l'art • Muséologie",
-                contextObjects: "Peinture québécoise, œuvre de Marc-Aurèle de Foy Suzor-Coté, collections muséales",
-                img: "https://lh3.googleusercontent.com/d/1US1EBbKuoL8LrVgMl2X8jw5hfABNUml1?auto=format&fit=crop&q=80&w=500",
-                x: 42, y: 16,
-                bio: "Laurier Lacroix est un historien de l'art, spécialiste de l'art canadien-français d'avant 1930, ses recherches historiques sur l'œuvre d'Ozias Leduc et de Marc-Aurèle de Foy Suzor-Coté font actuellement autorité. Membre de la société des Dix (2005), élu au fauteuil n° 5, il enseigne à l'UQAM de 1988 jusqu'à sa retraite en 2009, tout en menant des projets de recherche sur l'art pendant le régime français. Il a d'ailleurs publié plusieurs articles dans The Journal of Canadian Art History - Annales d'histoire de l'art canadien (Université Concordia). Il est nommé en mars 2016, conseiller en patrimoine au Conseil du patrimoine culturel du Québec."
-            },
-            {
-                id: "jean-simard",
-                fauteuil: "Fauteuil # 7",
-                fauteuilHistory: ["Jocelyne Mathieu (1999)", "Jean Simard (1991)", "Benoît Lacroix (1982)", "Robert-Lionel Séguin (1963)", "Antoine Roy (1953)", "Pierre Georges Roy (1935)"],
-                name: "Jean Simard",
-                status: "Membre émérite",
-                domain: "arts",
-                domainLabel: "Arts, Musique & Patrimoine",
-                domainIcon: "fa-solid fa-palette",
-                infographicIcon: "fa-solid fa-church",
-                contextLabel: "Ethnologie & Art sacré",
-                contextObjects: "Patrimoine religieux, croix de chemin, mentalités populaires",
-                img: "https://lh3.googleusercontent.com/d/15q6hWXgbzDxuocNYC_rG0sRSyp87FuWh",
-                x: 58, y: 16,
-                bio: "Jean Simard obtient en 1962 un baccalauréat en pédagogie de l’Université Laval, en 1963 un baccalauréat en philosophie de l'Université de Montréal, en 1966 une licence ès lettres en histoire de l'Université Laval, en 1972 un doctorat en sciences historiques de l'Université de Strasbourg (France). l mène une carrière de professeur à l'Université Laval de 1972 à 2000, année de sa retraite. Son enseignement porte sur l'ethnologie du Québec et des francophones en Amérique du Nord. Il se spécialise dans les champs de l'iconographie, de l'art populaire, de la religion populaire et du patrimoine religieux. Il publie une dizaine d'ouvrages et une centaine d’articles, rapports et comptes rendus de recherche, donne plus de cinquante communications scientifiques et des conférences publiques, fournit des prestations à la radio et à la télévision, écrit des scénarios de films documentaires et d'expositions thématiques et dirige pendant plusieurs années les destinées des revues scientifiques Canadian Folklore Canadien (maintenant Ethnologies) et Les Cahiers des Dix. En 1990 il reçoit la médaille Luc-Lacourcière, décernée chaque année par la Faculté des lettres et des sciences humaines de l'Université Laval à l'auteur du meilleur ouvrage sur l'ethnologie des francophones en Amérique du Nord. En 1991 il entre à la Société des Dix dont il est le secrétaire de 1995 à 2000. En 1995 il est reçu à la Société royale du Canada. En 2005 l’Association canadienne d’ethnologie et de folklore lui décerne son prix Marius-Barbeau pour souligner l’excellence de sa carrière d’ethnologue. En 2010 il est fait membre honoraire du Musée de la mémoire vivante de Saint-Jean-Port-Joli. En 2017 il reçoit le Prix du Québec Gérard-Morisset qui couronne une carrière entièrement vouée au patrimoine culturel. Il poursuit actuellement ses activités scientifiques en tant que membre du comité de rédaction de Rabaska, revue de la Société québécoise d’ethnologie."
-            },
-            {
-                id: "marcel-moussette",
-                fauteuil: "Fauteuil # 9",
-                fauteuilHistory: ["Louis-Georges Harvey (2011)", "Marcel Moussette (1997)", "André Vachon (1970)", "Jacques Rousseau (1951)", "Aristide-Beaugrand-Champagne (1935)"],
-                name: "Marcel Moussette",
-                status: "Membre émérite",
-                domain: "arts",
-                domainLabel: "Arts, Musique & Patrimoine",
-                domainIcon: "fa-solid fa-palette",
-                infographicIcon: "fa-solid fa-trowel-bricks",
-                contextLabel: "Archéologie historique • Culture matérielle",
-                contextObjects: "Fouilles archéologiques, habitat ancien, alimentation en Nouvelle-France",
-                img: "https://lh3.googleusercontent.com/d/1UdL_5LiOF3biUWNW_AHeeKUojlHJd3Do",
-                x: 42, y: 84,
-                bio: "Marcel Moussette est professeur associé en archéologie au Département des sciences historiques et membre associé au CELAT de l’Université Laval. Il est spécialisé en ethnologie et en archéologie historique nord-américaine. Ses recherches portent sur la culture matérielle des francophones d’Amérique, les sites d’établissement ruraux anciens de la vallée du Saint-Laurent et l’archéologie urbaine de la période historique. Ses directions de thèses concernent l’archéologie historique nord-américaine, XVIe-XXe siècle, et la culture matérielle dans ses rapports avec l’environnement naturel. Ses recherches menées en collaboration avec Françoise Niellon sur la collection provenant du site de l’habitation de Champlain à Québec ont abouti à une des premières études en profondeur d’un site du début du XVIIe siècle, qui sert encore de modèle pour les archéologues qui s’intéressent à cette période. De 1987 à 1998, il a effectué des recherches sur les sites de la Nouvelle-Ferme et du Rocher de la Chapelle, des établissements agricoles anciens de l’Île-aux-Oies. Ce projet élargit le champ d’action de l’archéologie québécoise en absorbant la question du monde rural au XVIIe siècle. Les premiers résultats (une thèse de doctorat et un mémoire de maîtrise) nous donnent une image renouvelée de cet univers particulier. Il vient de terminer la rédaction d’une monographie qui complètera l’ensemble de ce projet. Ce volume, intitulé «Prendre la mesure des ombres, archéologie du site du Rocher de la Chapelle, Petite île aux Oies», relate les dix campagnes de fouilles effectuées sur ce site et essaie de déterminer les facteurs à la fois physiques et mentaux liés à l’établissement des colons Français à partir de 1645 dans cet environnement humide de l’estuaire moyen du Saint-Laurent. Le site du Palais de l’intendant à Québec, projet commencé en 1982, a donné lieu à 9 campagnes consécutives de fouilles, et à une publication, «Le site du Palais de l’intendant à Québec» (Septentrion, Sillery, 1994, 229 p.). Cette monographie décrit comment un lieu urbain se structure et prend différents sens à travers les diverses occupations dont on a pu relever les traces. Cette recherche du sens à travers les vestiges matériels urbains a eu un impact considérable sur l’archéologie urbaine."
-            },
-            {
-                id: "marie-therese-lefebvre",
-                fauteuil: "Fauteuil # 10",
-                fauteuilHistory: ["Dominique Deslandres (2017)", "Marie-Thérèse Lefebvre (2002)", "Michel Lessard (1994)", "André Sévigny (1988)", "Sylvio LeBlond (1969)", "Léon Trépanier (1954)", "Maréchal Nantel (1940)", "Montarville Boucher de la Bruère (1935)"],
-                name: "Marie-Thérèse Lefebvre",
-                status: "Membre émérite",
-                domain: "arts",
-                domainLabel: "Arts, Musique & Patrimoine",
-                domainIcon: "fa-solid fa-palette",
-                infographicIcon: "fa-solid fa-music",
-                contextLabel: "Musicologie",
-                contextObjects: "Partitions musicales, compositeurs du XXe siècle, vie musicale au Québec",
-                img: "https://lh3.googleusercontent.com/d/1z37iQRXyzES2jOZMBa_XlHq3ur-a67ka",
-                x: 58, y: 84,
-                bio: "Marie-Thérèse Lefebvre, musicologue et professeure (née le 16 mai 1942 à Montréal, Québec). Après avoir obtenu le Lauréat en piano et un Baccalauréat ès arts au Collège Basile-Moreau (1955–1963), elle est documentaliste à la Bibliothèque centrale de l’Université de Montréal (1963–1968), puis au Centre de documentation du département de médecine sociale de la Faculté de médecine de l’Université de Sherbrooke (1968–1970). Par la suite, elle étudie à l’École Vincent-d’Indy (1971–1974) et à l’Université de Montréal (1974–1981). Détentrice d’un doctorat en musicologie de cette université, elle y est professeure de 1981 à 2010, vice-doyenne aux Études supérieures entre 1993 et 1998 et doyenne par intérim en 1997–1998. Elle a enseigné l’histoire de la musique romantique et moderne ainsi que la méthodologie et l’analyse musicale. De 1986 à 1988, elle fut conseillère du ministre d’État à la Culture du gouvernement de la République gabonaise et enseignante à l’Université d’Omar-Bongo. Présidente de l’Association pour l’avancement de la recherche en musique québécoise (l’ARMuQ, aujourd’hui connue sous le nom de la Société québécoise de recherche en musique) de 1983 à 1985, elle a fait de l’histoire musicale au Québec son principal champ d’observation et a dirigé plusieurs groupes de recherche sur la musique canadienne et l’histoire de la vie musicale au Québec de 1860 à nos jours. Elle a également collaboré au transfert d’archives musicales privées vers le Service des archives de l’Université de Montréal qui ont donné naissance aux fonds Serge Garant, Jean Vallerand, Gilles Potvin, Maryvonne Kendergi, Andrienne Roy-Villandré, Cécile Tardif, Auguste Descarries et Gilles Tremblay. Au cours de sa longue et fructueuse carrière, elle a publié plusieurs volumes, participé à de nombreux ouvrages collectifs et signé des articles dans diverses publications scientifiques et de vulgarisation dont les Cahiers de l’ARMuQ et l’Encyclédie de la musique au Canada(EMC). Elle a produit des biographies de musiciens et des éditions critiques des écrits de compositeurs tels que Serge Garant, Gilles Tremblay, Jean Vallerand, Gilles Potvin, Rodolphe Mathieu, Guillaume Couture, Marius Barbeau, André Mathieu, Aristide Filiatrault et Auguste Descarries. Elle s’est aussi intéressée à l’histoire des institutions musicales comme le Conservatoire national de musique, le Delphic Study Club, les Soirées-Mathieu, les Bourses du gouvernement aux compositeurs (1919–1929), le Radio-Collège (1941–1956), l’Orchestre symphonique de Montréal et le concours Lallemand. Ses travaux ont aussi porté sur la participation des femmes à la création musicale et l’« underground » musical des années 1970. Elle a contribué à divers ouvrages consacrés à l’histoire culturelle du Québec dont Le traité de la culture (2002) dirigé par Denise Lemieux et, en collaboration avec Jean-Pierre Pinson, elle a publié en 2009 la Chronologie musicale du Québec, 1534–2004. lle est récipiendaire du prix Opus du Conseil québécois de la musique pour le livre de l’année (1998, 2005, 2010, 2011), du Prix d’excellence en enseignement de l’Université de Montréal (2006), du prix Helmut Kallmann (2009) et du Prix d’excellence de la Fondation SOCAN / MUSCAN pour l’avancement de la recherche en musique canadienne (2015). Elle a été nommée professeure émérite de l’Université de Montréal en 2011. Marie-Thérèse Lefebvre est membre régulier du Centre de recherche interuniversitaire en littérature et culture québécoises (CRILCQ), membre associée à l’Observatoire interdisciplinaire de création et de recherche en musique (OICRM) et membre de la Société des Dix depuis 2002."
-            },
-            {
-                id: "bernard-andres",
-                fauteuil: "Fauteuil # 6",
-                fauteuilHistory: ["Lucie Robert (2018)", "Bernard Andrès (1999)", "Pierre Savard (1979)", "Armand Yon (1966)", "Olivier Maurault (1935)"],
-                name: "Bernard Andrès",
-                status: "Membre émérite",
-                domain: "lettres",
-                domainLabel: "Littérature & Idées",
-                domainIcon: "fa-solid fa-feather-pointed",
-                infographicIcon: "fa-solid fa-scroll",
-                contextLabel: "Archéologie du littéraire • Nouvelle-France",
-                contextObjects: "Récits de voyage, gazettes anciennes, satires et imprimés politiques",
-                img: "https://lh3.googleusercontent.com/d/1SLvQ6CNGI2aLQv_n2FLbXMjDW9WNUvsz",
-                x: 76, y: 22,
-                bio: "Bernard Andrès est un professeur et écrivain québécois, membre de l'Académie des lettres du Québec. Après des études dans sa ville natale, puis, en France, au Lycée J.-B. Corot de Savigny-sur-Orge (1962-1967), il s'inscrit à la Sorbonne en 1967. Il y obtient un Diplôme universitaire d'études littéraires-D.U.E.L. (1969), une licence ès lettres (1970), une maîtrise avec un mémoire sur « L'Humour verbal chez Boris Vian » (1971) et un doctorat avec une thèse intitulée « Dissolution et dislocation du personnage chez Claude Simon » (1973). Établi à Montréal en 1973, il devient professeur de lettres à l'Université du Québec à Montréal (UQAM) à partir de 1975[2]. De 2001 à 2004, il y dirige le Centre d'études et de recherches sur le Brésil (CERB). Il est nommé professeur émérite en 2013. Depuis 2007, il est aussi chercheur associé au Centre de la Méditerranée moderne et contemporaine (CMMC) de l'Université Côte d'azur, à Nice. Les travaux de Bernard Andrès portent sur divers sujets : l'œuvre de Claude Simon, la littérature canadienne de la fin du XVIIIe siècle et du début du XIXe siècle, notamment dans les journaux, les liens littéraires entre le Québec et le Brésil, ainsi que l'humour au Québec. Bernard Andrès est également l'auteur de quelques romans et pièces de théâtre."
-            },
-            {
-                id: "yvan-lamonde",
-                fauteuil: "Fauteuil # 2",
-                fauteuilHistory: ["Jean-François Palomino (2022)", "Andrée Fortin (2015)", "Yvan Lamonde (2000)", "Mireille Barrière (1998)", "Lucien Campeau (1973)", "Louis-Philippe Audet (1959)", "Victor Morin (1935)"],
-                name: "Yvan Lamonde",
-                status: "Membre émérite",
-                domain: "lettres",
-                domainLabel: "Littérature & Idées",
-                domainIcon: "fa-solid fa-feather-pointed",
-                infographicIcon: "fa-solid fa-lightbulb",
-                contextLabel: "Histoire intellectuelle",
-                contextObjects: "Histoire des idées, laïcité, bibliothèques et sociabilité intellectuelle",
-                img: "https://lh3.googleusercontent.com/d/16pygaasnOlNQxHjQlkFc_MAL_Ya8YpHW",
-                x: 86, y: 42,
-                bio: "Yvan Lamonde (1944-2025) est un écrivain et historien québécois. Il est professeur émérite d'histoire et de littérature québécoise à l'Université McGill. Intellectuel, Yvan Lamonde mène des recherches sur la sociographie du Québec, notamment son américanité. Il est de l'avis que l'identité québécoise repose plus sur l'Amérique du Nord et la tradition libérale que sur la culture française et le catholicisme romain. Yvan Lamonde est connu pour ses travaux sur l'histoire socioculturelle et intellectuelle du Québec; en témoignent ses ouvrages, Brève histoire des idées au Québec (2019) et Histoire sociale des idées au Québec (2000). En 2008, il publie une autobiographie intitulée Historien et citoyen: navigations au long cours, en collaboration avec Claude Corbo. Il a été membre de l'Académie des lettres du Québec, de l'Académie des arts, des lettres et des sciences du Canada et de la Société des Dix (depuis 2000)."
-            },
-            {
-                id: "roger-lemoine",
-                fauteuil: "Fauteuil # 4",
-                fauteuilHistory: ["Denys Delâge (2005)", "Roger Le Moine (1988)", "Raymond Douville (1948)", "É.-Z. Massicotte (1935)"],
-                name: "Roger LeMoine",
-                status: "Membre émérite",
-                domain: "lettres",
-                domainLabel: "Littérature & Idées",
-                domainIcon: "fa-solid fa-feather-pointed",
-                infographicIcon: "fa-solid fa-feather",
-                contextLabel: "Philologie & Poésie • Études nelliganiennes",
-                contextObjects: "Manuscrits d'Émile Nelligan, poésie et lettres du XIXe siècle",
-                img: "https://lh3.googleusercontent.com/d/1nyn5zoxhAmBbOGYDsDRU7bl171Canlfb",
-                x: 85, y: 63,
-                bio: "Roger Le Moine (1933-2004), est un professeur émérite de lettres françaises et québécoises à l'Université d'Ottawa. Après une enfance passée à La Malbaie, Roger Le Moine abandonne des études de droit pour se concentrer à la littérature (doctorat en 1970). Professeur à l'Université d'Ottawa, il se spécialise dans la littérature exotique et les relations de voyage de la Renaissance et la franc-maçonnerie en Nouvelle-France, au Bas-Canada et au Québec. Surtout, il participera de plus au mouvement de redécouverte de la littérature québécoise des XVIIIe et XIXe siècles avec la publication d'études et des rééditions de textes. Il est élu membre de la Société des Dix en 1988, puis membre de la Société royale du Canada en 1993. l a dirigé les thèses de nombreux étudiants, dont celle de Daniel Poliquin. Les actes du colloque organisé au moment de sa retraite sont réunis dans l'ouvrage L'aventure des lettres, aux éditions David."
-            },
-            {
-                id: "mireille-barriere",
-                fauteuil: "Fauteuil # 2",
-                fauteuilHistory: ["Jean-François Palomino (2022)", "Andrée Fortin (2015)", "Yvan Lamonde (2000)", "Mireille Barrière (1998)", "Lucien Campeau (1973)", "Louis-Philippe Audet (1959)", "Victor Morin (1935)"],
-                name: "Mireille Barrière",
-                status: "Membre émérite",
-                domain: "lettres",
-                domainLabel: "Littérature & Idées",
-                domainIcon: "fa-solid fa-feather-pointed",
-                infographicIcon: "fa-solid fa-masks-theater",
-                contextLabel: "Histoire culturelle & Scène artistique",
-                contextObjects: "Vie théâtrale, milieux intellectuels et artistiques du Québec",
-                img: "https://lh3.googleusercontent.com/d/1w9rnJ_A2Jtiou4awduYmMSdzeZvacp7M",
-                x: 73, y: 80,
-                bio: "Mireille Barrière est une spécialiste de l'histoire culturelle et littéraire. Chercheure indépendante, elle a consacré sa thèse de doctorat au théâtre lyrique à Montréal entre 1840 et 1914. Elle a remporté le prix Opus 2002 pour son essai sur l'Opéra français de Montréal (1893-1896). Ses recherches ont surtout porté sur les échanges culturels entre Montréal et La Nouvelle-Orléans."
+        function appliquerHorodateurAnnee() {
+            const anneeActuelle = String(new Date().getFullYear());
+            document.querySelectorAll('.annee-courante').forEach((el) => {
+                el.textContent = anneeActuelle;
+            });
+            const horodateur = document.getElementById('horodateur-annee-societe');
+            if (horodateur) {
+                horodateur.textContent = anneeActuelle;
+                horodateur.setAttribute('datetime', anneeActuelle);
             }
-        ];
-
-        const domainColors = {
-            sociologie: {
-                ring: "border-amber-600",
-                badge: "bg-amber-700",
-                stroke: "#b45309",
-                pillBg: "bg-amber-50 text-amber-900 border border-amber-200",
-                mapTopBadge: "bg-amber-50/95 backdrop-blur-sm border border-amber-200/90 text-amber-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300",
-                mapTopIconColor: "text-amber-700"
-            },
-            arts: {
-                ring: "border-emerald-600",
-                badge: "bg-emerald-700",
-                stroke: "#047857",
-                pillBg: "bg-emerald-50 text-emerald-900 border border-emerald-200",
-                mapTopBadge: "bg-emerald-50/95 backdrop-blur-sm border border-emerald-200/90 text-emerald-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300",
-                mapTopIconColor: "text-emerald-700"
-            },
-            lettres: {
-                ring: "border-indigo-600",
-                badge: "bg-indigo-700",
-                stroke: "#4338ca",
-                pillBg: "bg-indigo-50 text-indigo-900 border border-indigo-200",
-                mapTopBadge: "bg-indigo-50/95 backdrop-blur-sm border border-indigo-200/90 text-indigo-900 px-3 py-1 rounded-lg shadow-sm flex items-center gap-1.5 transition-all duration-300",
-                mapTopIconColor: "text-indigo-700"
-            }
-        };
-
-        let activeMemberId = emeritesMembers[0].id;
-        let currentDomainFilter = "all";
-
-        // Initialisation de la carte conceptuelle
-        function renderConceptMap() {
-            const nodesLayer = document.getElementById("concept-nodes-layer");
-            const linesGroup = document.getElementById("concept-lines");
-            nodesLayer.innerHTML = "";
-            linesGroup.innerHTML = "";
-
-            emeritesMembers.forEach((member) => {
-                const isFilteredOut = currentDomainFilter !== "all" && member.domain !== currentDomainFilter;
-                const isActive = member.id === activeMemberId;
-                const colors = domainColors[member.domain];
-
-                // 1. Ligne SVG reliant le centre (400, 325) au nœud
-                const svgX = (member.x / 100) * 800;
-                const svgY = (member.y / 100) * 650;
-
-                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-                line.setAttribute("x1", "400");
-                line.setAttribute("y1", "325");
-                line.setAttribute("x2", svgX);
-                line.setAttribute("y2", svgY);
-                line.setAttribute("id", `line-${member.id}`);
-                line.setAttribute("class", "concept-line");
-                line.setAttribute("stroke", isActive ? colors.stroke : "#cbd5e1");
-                line.setAttribute("stroke-width", isActive ? "3" : "1.5");
-                if (!isActive) {
-                    line.setAttribute("stroke-dasharray", "4 4");
-                }
-                line.setAttribute("opacity", isFilteredOut ? "0.15" : (isActive ? "1" : "0.75"));
-                linesGroup.appendChild(line);
-
-                // 2. Nœud HTML interactif (Personne + Pastille infographique)
-                const nodeEl = document.createElement("div");
-                nodeEl.id = `node-${member.id}`;
-                nodeEl.style.left = `${member.x}%`;
-                nodeEl.style.top = `${member.y}%`;
-                nodeEl.className = `concept-node absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer group ${isActive ? 'active-node' : ''} ${isFilteredOut ? 'opacity-25 pointer-events-none' : 'opacity-100'}`;
-
-                // Déclenchement uniquement au clic de la souris
-                nodeEl.onclick = () => selectMember(member.id);
-
-                nodeEl.innerHTML = `
-                    <div class="relative">
-                        <!-- Portrait du membre -->
-                        <div class="node-ring w-20 h-20 md:w-24 md:h-24 rounded-full bg-gray-900 border-[3px] ${isActive ? 'border-gold-400' : colors.ring} overflow-hidden shadow-md transition-all">
-                            <img src="${member.img}" alt="${member.name}" class="w-full h-full object-cover">
-                        </div>
-                        <!-- Pastille infographique représentant l'objet / contexte -->
-                        <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full ${colors.badge} text-white border-2 border-white shadow flex items-center justify-center text-[10px]" title="${member.contextObjects}">
-                            <i class="${member.infographicIcon}"></i>
-                        </div>
-                    </div>
-                    <!-- Étiquette nom -->
-                    <span class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold whitespace-nowrap shadow-sm border transition-colors ${isActive ? 'bg-burgundy-800 text-white border-gold-400' : 'bg-white/95 text-gray-800 border-academic-border group-hover:border-burgundy-800'}">
-                        ${member.name}
-                    </span>
-                `;
-
-                nodesLayer.appendChild(nodeEl);
+            document.querySelectorAll('a[href*="2026"]').forEach((link) => {
+                link.href = link.href.replace(/2026/g, encodeURIComponent(anneeActuelle));
             });
         }
 
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            if (!submenu || !icon) return;
+
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Tableau peuplé dynamiquement depuis la feuille DB-Émérites
+        let fauteuilsDix = [];
+        let activeIndex = 0;
         let isBioExpanded = false;
         let isPublicationsExpanded = false;
         let isFauteuilHistoryExpanded = false;
 
+        function extraireDriveFileId(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return null;
+            const matchDriveFile = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (matchDriveFile) return matchDriveFile[1];
+            const matchDriveOpen = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (raw.includes('drive.google.com') && matchDriveOpen) return matchDriveOpen[1];
+            const matchLh3 = raw.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+            if (matchLh3) return matchLh3[1];
+            return null;
+        }
+
+        function construireCandidatsPhoto(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return [PORTRAIT_DEFAUT];
+            const fileId = extraireDriveFileId(raw);
+            if (fileId) {
+                return [
+                    `https://lh3.googleusercontent.com/d/${fileId}=s500`,
+                    `https://drive.google.com/thumbnail?id=${fileId}&sz=w500`,
+                    `https://drive.google.com/uc?export=view&id=${fileId}`,
+                    PORTRAIT_DEFAUT
+                ];
+            }
+            return [raw, PORTRAIT_DEFAUT];
+        }
+
+        function decouperNomDeuxLignes(nomComplet) {
+            const parts = String(nomComplet || '').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return { ligne1: '', ligne2: '' };
+            if (parts.length === 1) return { ligne1: parts[0], ligne2: '' };
+            const ligne2 = parts[parts.length - 1];
+            const ligne1 = parts.slice(0, -1).join(' ');
+            return { ligne1, ligne2 };
+        }
+
         function synchroniserHauteurBiographie() {
-            const leftCard = document.getElementById('concept-map-container');
+            const leftCard = document.getElementById('carte-conceptuelle-container');
             const rightPanel = document.getElementById('biographie-panel');
             if (!leftCard || !rightPanel) return;
 
-            if (window.innerWidth >= 1024) {
+            if (window.innerWidth >= 1280) {
                 const leftHeight = leftCard.offsetHeight;
                 if (leftHeight > 0) {
                     rightPanel.style.height = `${leftHeight}px`;
@@ -666,13 +483,41 @@ SOCIÉTÉ DES DIX
             }
         }
 
+        function extraireFauteuilPrecedent(bioTexte, historiqueTexte) {
+            const paragraphes = (bioTexte || '')
+                .split('\n\n')
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            if (paragraphes.length > 0 && /^\*\s*Fauteuil/i.test(paragraphes[0])) {
+                const ligneFauteuil = paragraphes[0];
+                const corpsBio = paragraphes.slice(1).join('\n\n');
+                const sansPrefixe = ligneFauteuil
+                    .replace(/^\*\s*Fauteuil\s+(?:précédemment\s+occupé|occupé\s+précédemment)\s+par\s*/i, '')
+                    .replace(/\.$/, '')
+                    .trim();
+                const occupants = sansPrefixe
+                    .split(',')
+                    .map(item => item.trim())
+                    .filter(Boolean);
+                return { occupants, corpsBio };
+            }
+
+            const occupants = String(historiqueTexte || '')
+                .split(/\r?\n|,/)
+                .map(item => item.trim())
+                .filter(Boolean);
+
+            return { occupants, corpsBio: bioTexte || '' };
+        }
+
         function basculerHistoriqueFauteuil() {
             isFauteuilHistoryExpanded = !isFauteuilHistoryExpanded;
             rendreTexteBiographie();
         }
 
         function tronquerParagraphesMots(bioTexte, limiteMots) {
-            const paragraphes = bioTexte
+            const paragraphes = (bioTexte || '')
                 .split('\n\n')
                 .map(p => p.trim())
                 .filter(Boolean);
@@ -713,7 +558,7 @@ SOCIÉTÉ DES DIX
         }
 
         function rendreTexteBiographie() {
-            const membre = emeritesMembers.find(m => m.id === activeMemberId);
+            const membre = fauteuilsDix[activeIndex];
             if (!membre) return;
 
             const bioContainer = document.getElementById('bio-texte');
@@ -721,18 +566,15 @@ SOCIÉTÉ DES DIX
             const fauteuilToggle = document.getElementById('bio-fauteuil-toggle');
             const fauteuilIcon = document.getElementById('bio-fauteuil-icon');
             const fauteuilHistoryContainer = document.getElementById('bio-fauteuil-history-container');
-            const occupants = membre.fauteuilHistory || [];
-            const corpsBio = membre.bio || '';
+
+            const { occupants, corpsBio } = extraireFauteuilPrecedent(membre.bio, membre.historique);
+            const corpsBioTrim = corpsBio.trim();
 
             if (fauteuilToggle) {
                 fauteuilToggle.setAttribute('aria-expanded', isFauteuilHistoryExpanded ? 'true' : 'false');
             }
             if (fauteuilIcon) {
-                if (isFauteuilHistoryExpanded) {
-                    fauteuilIcon.classList.add('rotate-180');
-                } else {
-                    fauteuilIcon.classList.remove('rotate-180');
-                }
+                fauteuilIcon.classList.toggle('rotate-180', isFauteuilHistoryExpanded);
             }
             if (fauteuilHistoryContainer) {
                 if (occupants.length > 0) {
@@ -747,12 +589,20 @@ SOCIÉTÉ DES DIX
                 }
             }
 
-            const tousParagraphes = corpsBio
+            if (!corpsBioTrim) {
+                if (bioContainer) {
+                    bioContainer.innerHTML = '<p class="text-academic-muted italic">Biographie en cours de mise à jour.</p>';
+                }
+                synchroniserHauteurBiographie();
+                return;
+            }
+
+            const tousParagraphes = corpsBioTrim
                 .split('\n\n')
                 .map(p => p.trim())
                 .filter(Boolean);
 
-            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(corpsBio, 100);
+            const { paragraphes: paragraphesCourts, estTronque } = tronquerParagraphesMots(corpsBioTrim, 100);
             let htmlBio = '';
 
             if (!estTronque) {
@@ -777,20 +627,123 @@ SOCIÉTÉ DES DIX
                 }).join('');
             }
 
-            htmlBio += `<p class="text-[11px] italic text-academic-muted text-left pt-1">Sources : Université ou institution d'attache, encyclopédies spécialisées, Wikipedia</p>`;
-
-            bioContainer.innerHTML = htmlBio;
-
-            if (scrollContainer) {
-                if (isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded) {
-                    scrollContainer.classList.add('overflow-y-auto');
-                } else {
-                    scrollContainer.classList.remove('overflow-y-auto');
-                    scrollContainer.scrollTop = 0;
-                }
+            if (bioContainer) {
+                bioContainer.innerHTML = htmlBio;
             }
 
             synchroniserHauteurBiographie();
+
+            if (scrollContainer) {
+                const deborde = scrollContainer.scrollHeight > scrollContainer.clientHeight + 2;
+                const autoriserScroll = isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded || deborde;
+                scrollContainer.classList.toggle('overflow-y-auto', autoriserScroll);
+                if (!autoriserScroll) {
+                    scrollContainer.scrollTop = 0;
+                }
+            }
+        }
+
+        function mettreAJourFichePermenante(membre) {
+            const badge = document.getElementById('hover-expertise-badge');
+            const fauteuilEl = document.getElementById('hover-expertise-fauteuil');
+            const textEl = document.getElementById('hover-expertise-text');
+            if (!badge || !fauteuilEl || !textEl) return;
+
+            fauteuilEl.textContent = `${membre.fauteuil} • ${membre.nom}`;
+            textEl.textContent = membre.contexte;
+        }
+
+        function construireCarteConceptuelle() {
+            const fauteuilsContainer = document.getElementById('concept-fauteuils');
+            if (!fauteuilsContainer) return;
+
+            fauteuilsContainer.innerHTML = '';
+
+            if (fauteuilsDix.length === 0) return;
+
+            fauteuilsDix.forEach((membre, idx) => {
+                const fauteuilLabelBadge = membre.numeroFauteuil ? `#${membre.numeroFauteuil}` : `#${idx + 1}`;
+                const candidatsImg = construireCandidatsPhoto(membre.imgRaw);
+
+                const item = document.createElement('div');
+                item.id = `fauteuil-node-${idx}`;
+                item.className = 'fauteuil-node flex flex-col items-center text-center group';
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('role', 'button');
+                item.setAttribute('aria-label', `${membre.fauteuil} : ${membre.nom} (${membre.contexte})`);
+
+                item.innerHTML = `
+                    <div class="relative mb-3">
+                        <div class="membre-ring w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white border-[2.5px] border-burgundy-800 shadow-md overflow-hidden">
+                            <img id="membre-img-${idx}" src="${candidatsImg[0]}" alt="${membre.nom}" class="w-full h-full rounded-full object-cover bg-[#f3efe8]" loading="lazy">
+                        </div>
+                        <span class="fauteuil-badge absolute top-0.5 right-0.5 w-8 h-8 rounded-full bg-burgundy-700 text-white border-2 border-white shadow flex items-center justify-center font-sans text-xs font-bold">
+                            ${fauteuilLabelBadge}
+                        </span>
+                    </div>
+                    <div class="membre-label-bg w-full max-w-[196px] bg-white border border-academic-border rounded-xl px-3 py-2 shadow-sm">
+                        <p class="font-serif text-lg font-bold text-academic-text leading-tight">
+                            ${membre.nomCourtLigne1}
+                        </p>
+                        ${membre.nomCourtLigne2 ? `<p class="font-serif text-lg font-bold text-burgundy-800 leading-tight">${membre.nomCourtLigne2}</p>` : ''}
+                    </div>
+                `;
+
+                const imgEl = item.querySelector(`#membre-img-${idx}`);
+                if (imgEl && candidatsImg.length > 1) {
+                    let tentative = 0;
+                    imgEl.addEventListener('error', () => {
+                        tentative += 1;
+                        if (tentative < candidatsImg.length) {
+                            imgEl.src = candidatsImg[tentative];
+                        }
+                    });
+                }
+
+                const activerMembre = () => afficherBiographie(idx);
+                item.addEventListener('click', activerMembre);
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        activerMembre();
+                    }
+                });
+
+                fauteuilsContainer.appendChild(item);
+            });
+
+            afficherBiographie(activeIndex);
+            appliquerHorodateurAnnee();
+        }
+
+        function afficherBiographie(idx) {
+            const membre = fauteuilsDix[idx];
+            if (!membre) return;
+
+            activeIndex = idx;
+
+            document.querySelectorAll('.fauteuil-node').forEach(el => el.classList.remove('is-active'));
+
+            const activeNode = document.getElementById(`fauteuil-node-${idx}`);
+            if (activeNode) activeNode.classList.add('is-active');
+
+            mettreAJourFichePermenante(membre);
+
+            document.getElementById('bio-contexte-tag').textContent = membre.contexte;
+            document.getElementById('bio-nom').textContent = membre.nom;
+            rendreAffiliationEtInstitution(membre);
+
+            const fauteuilLabelEl = document.getElementById('bio-fauteuil-label');
+            if (fauteuilLabelEl) {
+                fauteuilLabelEl.textContent = membre.fauteuil;
+            }
+            document.getElementById('bio-navigation-hint').textContent = `Membre ${idx + 1} sur ${fauteuilsDix.length}`;
+
+            isBioExpanded = false;
+            isPublicationsExpanded = false;
+            isFauteuilHistoryExpanded = false;
+            rendreTexteBiographie();
+            rendrePublications();
         }
 
         function basculerAffichagePublications() {
@@ -799,7 +752,7 @@ SOCIÉTÉ DES DIX
         }
 
         function rendrePublications() {
-            const membre = emeritesMembers.find(m => m.id === activeMemberId);
+            const membre = fauteuilsDix[activeIndex];
             if (!membre) return;
 
             const contenuEl = document.getElementById('publications-contenu');
@@ -812,220 +765,235 @@ SOCIÉTÉ DES DIX
                 .split(/\n\s*\n/)
                 .map(b => b.trim())
                 .filter(Boolean);
-            const itemsHtml = blocs.map(bloc => `<li>${bloc.replace(/\n/g, '<br>')}</li>`).join('');
+            const itemsHtml = blocs.map(bloc => {
+                if (/^\*/.test(bloc)) {
+                    const texteSansAsterisque = bloc.replace(/^\*\s*/, '').replace(/\n/g, '<br>');
+                    return `<li style="font-size: 0.875rem;"><strong>${texteSansAsterisque}</strong></li>`;
+                }
+                if (/^—/.test(bloc)) {
+                    const texteApresTiret = bloc.replace(/^—\s*/, '').replace(/\n/g, '<br>');
+                    return `<li style="font-size: 0.875rem;">— <strong>${texteApresTiret}</strong></li>`;
+                }
+                return `<li style="font-size: 0.875rem;">${bloc.replace(/\n/g, '<br>')}</li>`;
+            }).join('');
             contenuEl.innerHTML = `<ul class="fauteuil-tree font-normal text-left">${itemsHtml}</ul>`;
 
             if (isPublicationsExpanded) {
                 contenuEl.classList.remove('hidden');
                 toggleBtn.setAttribute('aria-expanded', 'true');
                 iconEl.classList.add('rotate-180');
-                if (scrollContainer) {
-                    scrollContainer.classList.add('overflow-y-auto');
-                }
             } else {
                 contenuEl.classList.add('hidden');
                 toggleBtn.setAttribute('aria-expanded', 'false');
                 iconEl.classList.remove('rotate-180');
-                if (scrollContainer && !isBioExpanded && !isFauteuilHistoryExpanded) {
-                    scrollContainer.classList.remove('overflow-y-auto');
+            }
+
+            synchroniserHauteurBiographie();
+
+            if (scrollContainer) {
+                const deborde = scrollContainer.scrollHeight > scrollContainer.clientHeight + 2;
+                const autoriserScroll = isBioExpanded || isPublicationsExpanded || isFauteuilHistoryExpanded || deborde;
+                scrollContainer.classList.toggle('overflow-y-auto', autoriserScroll);
+            }
+        }
+
+        function rendreAffiliationEtInstitution(membre) {
+            if (!membre) return;
+            const affiliationEl = document.getElementById('bio-affiliation');
+            const institutionLinkEl = document.getElementById('bio-institution-link');
+
+            if (affiliationEl) {
+                const aff = (membre.affiliation || '').trim();
+                if (aff) {
+                    affiliationEl.textContent = aff;
+                    affiliationEl.classList.remove('hidden');
+                } else {
+                    affiliationEl.textContent = '';
+                    affiliationEl.classList.add('hidden');
+                }
+            }
+
+            if (institutionLinkEl) {
+                const urlInst = (membre.institution || '').trim();
+                if (urlInst && /^https?:\/\//i.test(urlInst)) {
+                    institutionLinkEl.href = urlInst;
+                    institutionLinkEl.classList.remove('hidden');
+                } else {
+                    institutionLinkEl.removeAttribute('href');
+                    institutionLinkEl.classList.add('hidden');
                 }
             }
 
             synchroniserHauteurBiographie();
         }
 
-        function stepMember(delta) {
-            const visibleMembers = currentDomainFilter === 'all'
-                ? emeritesMembers
-                : emeritesMembers.filter(m => m.domain === currentDomainFilter);
-            if (!visibleMembers.length) return;
-            const currentIdx = visibleMembers.findIndex(m => m.id === activeMemberId);
-            const nextIdx = (currentIdx + delta + visibleMembers.length) % visibleMembers.length;
-            selectMember(visibleMembers[nextIdx].id);
+        function normaliserCle(cle) {
+            return String(cle || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '');
         }
 
-        // Sélection d'un membre au clic et mise à jour de la case de droite + de la catégorie sur la carte
-        function selectMember(memberId) {
-            if (activeMemberId === memberId) return;
-            activeMemberId = memberId;
+        function lireChamp(obj, clesCandidates) {
+            if (!obj || typeof obj !== 'object') return '';
+            for (const cle of clesCandidates) {
+                if (obj[cle] !== undefined && obj[cle] !== null && String(obj[cle]).trim() !== '') {
+                    return String(obj[cle]).replace(/\r\n/g, '\n').trim();
+                }
+            }
+            const entrees = Object.entries(obj);
+            for (const cle of clesCandidates) {
+                const cibleNorm = normaliserCle(cle);
+                const trouv = entrees.find(([k, v]) => normaliserCle(k) === cibleNorm && v !== null && v !== undefined && String(v).trim() !== '');
+                if (trouv) return String(trouv[1]).replace(/\r\n/g, '\n').trim();
+            }
+            return '';
+        }
 
-            const index = emeritesMembers.findIndex(m => m.id === memberId);
-            const member = emeritesMembers[index];
-            if (!member) return;
+        function estLigneEntete(ligne) {
+            if (Array.isArray(ligne)) {
+                return /^(nom|membre)$/i.test(String(ligne[0] || '').trim());
+            }
+            if (ligne && typeof ligne === 'object') {
+                const nom = lireChamp(ligne, ['Nom', 'nom']);
+                return /^nom$/i.test(nom);
+            }
+            return false;
+        }
 
-            const colors = domainColors[member.domain];
+        function convertirLigneEnMembre(ligne, idx) {
+            let nom = '', photo = '', fauteuilRaw = '', entree = '', sortie = '',
+                historique = '', affiliation = '', lienExterne = '', publications = '',
+                biographie = '', contexteApi = '', ligne1Api = '', ligne2Api = '';
 
-            // Mise à jour visuelle des nœuds et des lignes
-            emeritesMembers.forEach(m => {
-                const node = document.getElementById(`node-${m.id}`);
-                const line = document.getElementById(`line-${m.id}`);
-                const mColors = domainColors[m.domain];
-                const isCurrent = m.id === memberId;
+            if (Array.isArray(ligne)) {
+                nom          = String(ligne[0] || '').trim();
+                photo        = String(ligne[2] || '').trim();
+                fauteuilRaw  = String(ligne[3] || '').trim();
+                entree       = String(ligne[4] || '').trim();
+                sortie       = String(ligne[5] || '').trim();
+                historique   = String(ligne[6] || '').replace(/\r\n/g, '\n').trim();
+                affiliation  = String(ligne[7] || '').trim();
+                lienExterne  = String(ligne[8] || '').trim();
+                publications = String(ligne[9] || '').replace(/\r\n/g, '\n').trim();
+                biographie   = String(ligne[10] || '').replace(/\r\n/g, '\n').trim();
+            } else if (ligne && typeof ligne === 'object') {
+                nom          = lireChamp(ligne, ['nom', 'Nom', 'Membre', 'colA', 'A']);
+                photo        = lireChamp(ligne, ['img', 'Photo', 'Image', 'Portrait', 'colC', 'C']);
+                fauteuilRaw  = lireChamp(ligne, ['fauteuil', 'Fauteuil', 'id', 'colD', 'D']);
+                entree       = lireChamp(ligne, ['entree', 'Fauteuil Entrée', 'Fauteuil Entree', 'Entrée', 'colE', 'E']);
+                sortie       = lireChamp(ligne, ['sortie', 'Fauteuil Sortie', 'Sortie', 'colF', 'F']);
+                historique   = lireChamp(ligne, ['historiqueBrut', 'Fauteuil historique', 'Historique', 'colG', 'G']);
+                affiliation  = lireChamp(ligne, ['affiliation', 'Affiliation', 'Affiliations', 'colH', 'H']);
+                lienExterne  = lireChamp(ligne, ['lienExterne', 'Lien externe', 'Institution', 'Lien', 'URL', 'colI', 'I']);
+                publications = lireChamp(ligne, ['publications', 'Publications', 'Publication', 'Bibliographie', 'colJ', 'J']);
+                biographie   = lireChamp(ligne, ['bio', 'Biographie', 'Biographies', 'Texte', 'colK', 'K']);
+                contexteApi  = lireChamp(ligne, ['contexte']);
+                ligne1Api    = lireChamp(ligne, ['nomCourtLigne1']);
+                ligne2Api    = lireChamp(ligne, ['nomCourtLigne2']);
+            }
 
-                if (node) {
-                    const ring = node.querySelector(".node-ring");
-                    const label = node.querySelector("span");
-                    if (isCurrent) {
-                        node.classList.add("active-node");
-                        ring.classList.remove(mColors.ring);
-                        ring.classList.add("border-gold-400");
-                        label.className = "mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold whitespace-nowrap shadow-sm border transition-colors bg-burgundy-800 text-white border-gold-400";
-                    } else {
-                        node.classList.remove("active-node");
-                        ring.classList.remove("border-gold-400");
-                        ring.classList.add(mColors.ring);
-                        label.className = "mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold whitespace-nowrap shadow-sm border transition-colors bg-white/95 text-gray-800 border-academic-border group-hover:border-burgundy-800";
+            if (!nom) return null;
+
+            const matchNum = fauteuilRaw.match(/(\d+)/);
+            const numeroFauteuil = matchNum ? parseInt(matchNum[1], 10) : null;
+            const fauteuilLabel = numeroFauteuil ? `Fauteuil # ${numeroFauteuil}` : (fauteuilRaw || `Membre # ${idx + 1}`);
+
+            if (!entree && contexteApi) {
+                const matchDepuis = contexteApi.match(/^Depuis\s+(.+)$/i);
+                if (matchDepuis) {
+                    entree = matchDepuis[1].trim();
+                } else {
+                    const matchPlage = contexteApi.match(/^(?:De\s+)?(\S+)\s*[–—-]\s*(\S+)$/i);
+                    if (matchPlage) {
+                        entree = matchPlage[1].trim();
+                        if (!sortie) sortie = matchPlage[2].trim();
                     }
                 }
+            }
 
-                if (line) {
-                    line.setAttribute("stroke", isCurrent ? mColors.stroke : "#cbd5e1");
-                    line.setAttribute("stroke-width", isCurrent ? "3" : "1.5");
-                    if (isCurrent) {
-                        line.removeAttribute("stroke-dasharray");
-                        line.setAttribute("opacity", "1");
-                    } else {
-                        line.setAttribute("stroke-dasharray", "4 4");
-                        line.setAttribute("opacity", currentDomainFilter !== "all" && m.domain !== currentDomainFilter ? "0.15" : "0.75");
-                    }
+            let contexte = 'Membre émérite';
+            if (entree && sortie) {
+                contexte = `De ${entree} à ${sortie}`;
+            } else if (entree) {
+                contexte = `De ${entree} à …`;
+            } else if (sortie) {
+                contexte = `À ${sortie}`;
+            } else if (contexteApi) {
+                contexte = contexteApi;
+            }
+
+            const decoupe = decouperNomDeuxLignes(nom);
+            const ligne1 = ligne1Api || decoupe.ligne1;
+            const ligne2 = ligne2Api || decoupe.ligne2;
+
+            return {
+                id: idx + 1,
+                numeroFauteuil,
+                fauteuil: fauteuilLabel,
+                nom,
+                nomCourtLigne1: ligne1,
+                nomCourtLigne2: ligne2,
+                contexte,
+                imgRaw: photo,
+                historique,
+                bio: biographie,
+                affiliation,
+                institution: lienExterne,
+                publications: publications || 'Disponible sous peu...'
+            };
+        }
+
+        function appliquerDonneesDepuisPayload(payload) {
+            if (!payload) return false;
+            const lignesBrutes = Array.isArray(payload)
+                ? payload
+                : (Array.isArray(payload.membres) ? payload.membres
+                : (Array.isArray(payload.data) ? payload.data
+                : (Array.isArray(payload.rows) ? payload.rows : [])));
+
+            const membres = lignesBrutes
+                .filter(l => !estLigneEntete(l))
+                .map((l, idx) => convertirLigneEnMembre(l, idx))
+                .filter(Boolean);
+
+            if (membres.length === 0) return false;
+
+            fauteuilsDix = membres;
+            activeIndex = 0;
+            construireCarteConceptuelle();
+            return true;
+        }
+
+        async function chargerMembresDepuisSheet() {
+            if (!EMERITES_SHEET_URL) return;
+            try {
+                const sep = EMERITES_SHEET_URL.includes('?') ? '&' : '?';
+                const url = `${EMERITES_SHEET_URL}${sep}_t=${Date.now()}`;
+                const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const texte = await resp.text();
+                const data = JSON.parse(texte);
+                const ok = appliquerDonneesDepuisPayload(data);
+                if (!ok) {
+                    document.getElementById('bio-nom').textContent = 'Aucun membre émérite trouvé';
+                    document.getElementById('bio-texte').innerHTML = '<p class="text-academic-muted italic">Aucun enregistrement avec le statut « Émérite » n’a été trouvé dans la feuille Google Sheet.</p>';
                 }
-            });
-
-            // Mise à jour dynamique de la case catégorie en haut à droite de la carte conceptuelle
-            const mapCategoryBadge = document.getElementById("map-active-category-badge");
-            if (mapCategoryBadge) {
-                mapCategoryBadge.className = colors.mapTopBadge;
-                mapCategoryBadge.innerHTML = `<i class="${member.domainIcon} ${colors.mapTopIconColor}"></i><span>Catégorie : ${member.domainLabel}</span>`;
-            }
-
-            // Mise à jour de la case biographique à droite (structure identique à dix-fauteuils-23.html)
-            const contexteTag = document.getElementById("bio-contexte-tag");
-            if (contexteTag) {
-                const normalizeName = (str) => str
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "")
-                    .replace(/\s+/g, "")
-                    .toLowerCase();
-                const targetName = normalizeName(member.name);
-                const history = Array.isArray(member.fauteuilHistory) ? member.fauteuilHistory : [];
-                const histIndex = history.findIndex(entry => {
-                    const entryName = entry.replace(/\s*\(\d{4}\)\s*$/, "");
-                    return normalizeName(entryName) === targetName;
-                });
-                let periodeTexte = member.contextLabel;
-                if (histIndex !== -1) {
-                    const startMatch = history[histIndex].match(/\((\d{4})\)/);
-                    const endMatch = histIndex > 0 ? history[histIndex - 1].match(/\((\d{4})\)/) : null;
-                    if (startMatch && endMatch) {
-                        periodeTexte = `De ${startMatch[1]} à ${endMatch[1]}`;
-                    } else if (startMatch) {
-                        periodeTexte = `De ${startMatch[1]} à aujourd'hui`;
-                    }
-                }
-                contexteTag.textContent = periodeTexte;
-            }
-
-            const bioNom = document.getElementById("bio-nom");
-            if (bioNom) bioNom.textContent = member.name;
-
-            const statutLabel = document.getElementById("bio-statut-label");
-            if (statutLabel) statutLabel.textContent = member.status;
-
-            const fauteuilLabelEl = document.getElementById("bio-fauteuil-label");
-            if (fauteuilLabelEl) fauteuilLabelEl.textContent = member.fauteuil;
-
-            const navHint = document.getElementById("bio-navigation-hint");
-            if (navHint) navHint.textContent = `Membre actif : #${String(index + 1).padStart(2, '0')} sur ${emeritesMembers.length}`;
-
-            isBioExpanded = false;
-            isPublicationsExpanded = false;
-            isFauteuilHistoryExpanded = false;
-            rendreTexteBiographie();
-            rendrePublications();
-        }
-
-        // Filtrage par pôle disciplinaire
-        function filterDomain(domain) {
-            currentDomainFilter = domain;
-
-            // Mise à jour de l'apparence des boutons de filtre
-            document.querySelectorAll(".domain-btn").forEach(btn => {
-                btn.classList.remove("ring-2", "ring-burgundy-800", "font-bold");
-            });
-            const activeBtn = document.getElementById(`btn-filter-${domain}`);
-            if (activeBtn) {
-                activeBtn.classList.add("ring-2", "ring-burgundy-800", "font-bold");
-            }
-
-            // Si le membre actif n'appartient pas au filtre sélectionné, sélectionner le premier du groupe
-            if (domain !== "all") {
-                const currentMember = emeritesMembers.find(m => m.id === activeMemberId);
-                if (currentMember && currentMember.domain !== domain) {
-                    const firstInDomain = emeritesMembers.find(m => m.domain === domain);
-                    if (firstInDomain) activeMemberId = firstInDomain.id;
-                }
-            }
-
-            renderConceptMap();
-            const current = emeritesMembers.find(m => m.id === activeMemberId);
-            if (current) {
-                activeMemberId = null;
-                selectMember(current.id);
+            } catch (err) {
+                console.error('Erreur de chargement depuis Google Sheets :', err);
+                document.getElementById('bio-nom').textContent = 'Erreur de chargement';
+                document.getElementById('bio-texte').innerHTML = '<p class="text-academic-muted italic">Impossible de récupérer les données de la feuille Google Sheet.</p>';
             }
         }
 
-        // Fonctions d'origine de frame03.html
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
-
-        function logPageVisit(pageName) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
-            const maintenant = new Date();
-            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
-            const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
-
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ date: dateStr, heure: heureStr, page: pageName })
-            }).catch(err => console.error("Erreur d'enregistrement :", err));
+        function stepFauteuil(delta) {
+            const total = fauteuilsDix.length;
+            if (total === 0) return;
+            const nextIdx = (activeIndex + delta + total) % total;
+            afficherBiographie(nextIdx);
         }
 
-        function toggleSubmenu(id) {
-            const submenu = document.getElementById(id);
-            const icon = document.getElementById(id + '-icon');
-            if (submenu.classList.contains('hidden')) {
-                submenu.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                submenu.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
-        }
-
-        function setPageTitle(pageTitle) {
-            document.getElementById('current-page-title').innerText = pageTitle;
-            logPageVisit(pageTitle);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            applyCurrentYearTimestamp();
-            logPageVisit('Membres émérites et associés');
-            renderConceptMap();
-            // Sélection initiale (Simon Langlois)
-            const initialId = activeMemberId;
-            activeMemberId = null;
-            selectMember(initialId);
-            synchroniserHauteurBiographie();
-            window.addEventListener('resize', synchroniserHauteurBiographie);
-            if (typeof ResizeObserver !== 'undefined') {
-                const leftCard = document.getElementById('concept-map-container');
-                if (leftCard) {
-                    new ResizeObserver(synchroniserHauteurBiographie).observe(leftCard);
-                }
-            }
-        });
-    
         /* Gestion du menu flottant */
         function openFloatingMenu() {
             const panel = document.getElementById('floating-menu-panel');
@@ -1060,6 +1028,24 @@ SOCIÉTÉ DES DIX
             if (e.key === 'Escape') closeFloatingMenu();
         });
 
+        /* Initialisation unifiée au chargement du DOM */
+        document.addEventListener('DOMContentLoaded', () => {
+            appliquerHorodateurAnnee();
+            synchroniserHauteurBiographie();
+            chargerMembresDepuisSheet();
+
+            const anneeActuelle = new Date().getFullYear();
+            logPageVisit(`Les membres émérites de la Société des Dix [${anneeActuelle}]`);
+
+            window.addEventListener('resize', synchroniserHauteurBiographie);
+            if (typeof ResizeObserver !== 'undefined') {
+                const leftCard = document.getElementById('carte-conceptuelle-container');
+                if (leftCard) {
+                    new ResizeObserver(synchroniserHauteurBiographie).observe(leftCard);
+                }
+            }
+        });
     </script>
+
 </body>
 </html>
