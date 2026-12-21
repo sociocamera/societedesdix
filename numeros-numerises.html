@@ -23,6 +23,7 @@
                             50: '#fdf2f4',
                             100: '#fbe5e9',
                             200: '#f5ccd4',
+                            300: '#eb9aa9',
                             700: '#8b2035',
                             800: '#6b1d2f',
                             900: '#4a121e',
@@ -30,6 +31,7 @@
                         gold: {
                             50: '#fbf8ee',
                             100: '#f5edd3',
+                            300: '#e5cd77',
                             400: '#d4af37',
                             500: '#c59b27',
                             600: '#aa820a',
@@ -82,13 +84,22 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Animation de transition douce */
+        /* Animations fluides */
         .fade-in {
-            animation: fadeIn 0.3s ease-in-out forwards;
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-reveal {
+            animation: dropdownReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform-origin: top center;
+        }
+        @keyframes dropdownReveal {
+            from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         /* Barre de défilement élégante */
@@ -141,7 +152,6 @@
 
             <!-- Navigation Principale -->
             <nav class="p-3 overflow-y-auto flex-1 space-y-1 text-sm">
-                <!-- Liens directs -->
                 <a href="https://societedesdix.com/historique.html" class="block w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-landmark w-5 text-center text-gray-500"></i>
                     <span>Historique</span>
@@ -208,7 +218,6 @@
                     <i class="fa-solid fa-circle-play w-5 text-center text-gray-500"></i>
                     <span>Vidéos</span>
                 </a>
-
             </nav>
 
             <!-- Bas du menu flottant : Bouton Nous rejoindre -->
@@ -224,15 +233,17 @@
     <!-- ZONE DE CONTENU PRINCIPALE PLEINE LARGEUR -->
     <div class="flex-1 flex flex-col min-h-screen w-full">
         
-        <!-- BARRE FIXE EN HAUT (Top Bar / Header) avec dégagement élargi à gauche pour le bouton flottant -->
+        <!-- BARRE FIXE EN HAUT (Top Bar / Header) -->
         <header class="sticky top-0 h-16 bg-white/95 backdrop-blur-sm border-b border-academic-border pl-28 sm:pl-36 md:pl-40 pr-3 sm:pr-6 md:pr-8 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-3 min-w-0">
-              <a href="https://societedesdix.com/"><span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
-SOCIÉTÉ DES DIX
-                </span></a>
+                <a href="https://societedesdix.com/">
+                    <span id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide truncate">
+                        SOCIÉTÉ DES DIX
+                    </span>
+                </a>
             </div>
 
-            <!-- Actions du Header adaptées mobile, tablette et ordinateur -->
+            <!-- Actions du Header -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <a href="https://societedesdix.com/amis-des-dix.html" rel="noopener noreferrer" title="Soutenir la recherche des Dix" class="px-2.5 sm:px-3.5 md:px-4 py-1.5 text-xs font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-full shadow-sm transition-colors inline-flex items-center gap-1.5 sm:gap-2">
                     <i class="fa-solid fa-hand-holding-dollar text-gold-400"></i>
@@ -249,303 +260,526 @@ SOCIÉTÉ DES DIX
         </header>
 
         <!-- ESPACE DE CONTENU DYNAMIQUE -->
-        <main class="flex-1 overflow-y-auto p-6 md:p-8" id="main-content">
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8" id="main-content">
 
-            <!-- EXPLORATEUR INTERACTIF DES NUMÉROS NUMÉRISÉS (1936 À AUJOURD'HUI) -->
-            <section id="catalogue-numeros" class="w-full lg:w-[70%] mx-auto bg-white border border-academic-border rounded-2xl shadow-sm p-6 md:p-8 space-y-6">
+            <!-- EXPLORATEUR INTERACTIF DYNAMIQUE DES NUMÉROS NUMÉRISÉS -->
+            <section id="catalogue-numeros" class="w-full max-w-5xl mx-auto bg-white border border-academic-border rounded-2xl shadow-sm p-5 sm:p-6 md:p-8 space-y-6">
                 
-                <!-- En-tête et accès direct rapide -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-academic-border pb-5">
+                <!-- En-tête éditorial -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-academic-border pb-5">
                     <div class="flex items-start gap-3.5">
-                        <div class="w-11 h-11 rounded-xl bg-burgundy-50 border border-burgundy-200 flex items-center justify-center shrink-0 mt-0.5 text-burgundy-800 shadow-xs">
-                            <i class="fa-solid fa-box-archive text-lg text-burgundy-800"></i>
+                        <div class="w-12 h-12 rounded-xl bg-burgundy-50 border border-burgundy-200 flex items-center justify-center shrink-0 mt-0.5 text-burgundy-800 shadow-xs">
+                            <i class="fa-solid fa-box-archive text-xl text-burgundy-800"></i>
                         </div>
                         <div>
-                            <h2 class="font-serif text-2xl md:text-3xl font-bold text-burgundy-800">
-                                Cahiers des Dix — Lire en ligne
-                            </h2>
-                            <p class="text-xs md:text-sm text-academic-muted mt-1">
-                                Choisissez un numéro ou une année pour ouvrir le volume sur Érudit.
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 leading-tight">
+                                    Cahiers des Dix — Consulter en ligne
+                                </h1>
+                                <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gold-50 text-gold-600 border border-gold-300/60">
+                                    <i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i>
+                                    <span>Synchronisation…</span>
+                                </span>
+                            </div>
+                            <p id="collection-subtitle" class="text-xs sm:text-sm text-academic-muted mt-1">
+                                Exploration interactive par décennies des volumes numérisés sur la plateforme Érudit.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Accès direct par menu déroulant + recherche -->
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <select 
-                            id="quick-select-numero" 
-                            onchange="if(this.value) window.open(this.value, '_blank', 'noopener,noreferrer')" 
-                            aria-label="Accès direct à un numéro"
-                            class="px-3.5 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg text-academic-text font-medium focus:outline-none focus:border-burgundy-800 cursor-pointer"
-                        >
-                            <option value="">Aller directement au numéro…</option>
-                        </select>
+                </div>
 
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input 
-                                type="text" 
-                                id="search-numero" 
-                                oninput="renderNumeros()" 
-                                placeholder="Filtrer par n° ou année…" 
-                                class="pl-9 pr-4 py-2 text-xs md:text-sm bg-[#fcfbf9] border border-academic-border rounded-lg focus:outline-none focus:border-burgundy-800 w-52 transition-colors"
+                <!-- Sélecteur combiné sophistiqué (Décennie -> Volume -> Ouverture directe) -->
+                <div class="bg-gradient-to-br from-[#fcfbf9] to-gold-50/40 border border-academic-border rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-col md:flex-row md:items-end gap-3.5">
+                        <!-- Étape 2 : Choisir un volume dans la décennie -->
+                        <div class="flex-1 min-w-0">
+                            <label for="cascade-volume-select" class="block text-[16px] font-bold uppercase tracking-wider text-burgundy-800 mb-1.5">
+                                <i class="fa-solid fa-book-open text-gold-600 mr-1"></i> Choisir le cahier
+                            </label>
+                            <div class="relative">
+                                <select 
+                                    id="cascade-volume-select" 
+                                    onchange="onCascadeVolumeChange()" 
+                                    class="w-full appearance-none pl-3.5 pr-9 py-2.5 text-xs sm:text-sm bg-white border border-academic-border hover:border-burgundy-300 rounded-xl text-academic-text font-medium focus:outline-none focus:border-burgundy-800 shadow-2xs cursor-pointer transition-colors"
+                                >
+                                    <option value="">Sélectionner un numéro…</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-burgundy-800 text-xs pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- Bouton d'ouverture immédiate -->
+                        <div class="shrink-0">
+                            <a 
+                                id="cascade-open-btn" 
+                                href="#catalogue-numeros" 
+                                onclick="return handleCascadeOpen(event)"
+                                aria-disabled="true"
+                                class="w-full md:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gray-200 text-gray-500 cursor-not-allowed transition-all inline-flex items-center justify-center gap-2 shadow-2xs"
                             >
+                                <span>Lire sur Érudit</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Barre de saut rapide par décennie -->
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-[#fcfbf9] border border-academic-border rounded-xl px-4 py-2.5">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-academic-muted">Saut par décennie :</span>
-                    <div class="flex flex-wrap items-center gap-1.5" id="decade-nav"></div>
-                </div>
-
-                <!-- Index chronologique épuré groupé par décennie -->
-                <div id="numeros-container" class="space-y-6"></div>
-
-                <!-- Note éditoriale sur la numérotation historique & numéros récents -->
-                <div class="pt-4 border-t border-academic-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-academic-muted">
-                    <div class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-info text-burgundy-800 mt-0.5"></i>
-                        <p>
-                            <strong>Note bibliographique :</strong> La collection numérisée couvre l'ensemble des parutions depuis le <em>Numéro 1 (1936)</em> jusqu'aux volumes contemporains. Les volumes 1 à 34 (1936–1969) ont été numérisés grâce au soutien de l'Assemblée nationale du Québec.
-                        </p>
-                    </div>
-                    <a href="https://www.erudit.org/fr/revues/cdd" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 text-burgundy-800 font-semibold hover:underline">
-                        <span>Portail complet Érudit</span>
-                        <i class="fa-solid fa-external-link-alt text-[10px]"></i>
-                    </a>
-                </div>
             </section>
 
         </main>
 
     </div>
 
-    <!-- MODALE DE DÉTAIL D'UN NUMÉRO -->
-    <div id="numero-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
-        <div class="bg-white border border-academic-border rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden fade-in">
-            <div class="bg-burgundy-800 px-6 py-5 text-white flex items-center justify-between">
-                <div>
-                    <span id="modal-badge" class="text-[11px] uppercase tracking-wider bg-gold-400/20 text-gold-400 border border-gold-400/40 px-2.5 py-0.5 rounded-full font-semibold">
-                        Les Cahiers des Dix
-                    </span>
-                    <h3 id="modal-title" class="font-serif text-2xl font-bold mt-1.5">
-                        Numéro 73, 2019
-                    </h3>
-                </div>
-                <button onclick="closeNumeroModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Fermer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-[#fcfbf9] border border-academic-border">
-                        <span class="text-academic-muted block">Année de publication</span>
-                        <span id="modal-year" class="font-serif text-xl font-bold text-burgundy-800">2019</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-[#fcfbf9] border border-academic-border">
-                        <span class="text-academic-muted block">Programme de numérisation</span>
-                        <span id="modal-program" class="font-semibold text-academic-text mt-1 block">Collection Érudit</span>
-                    </div>
-                </div>
-
-                <p id="modal-desc" class="text-sm text-academic-text leading-relaxed">
-                    Ce volume des <em>Cahiers des Dix</em> réunit les études annuelles présentées par les membres titulaires de la Société des Dix.
-                </p>
-
-                <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                    <a id="modal-erudit-link" href="https://www.erudit.org/fr/revues/cdd" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
-                        <i class="fa-solid fa-book-open text-gold-400"></i>
-                        <span>Lire le numéro sur Érudit</span>
-                    </a>
-                    <a href="https://societedesdix.com/index-generaux.html" class="py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-academic-text rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
-                        <i class="fa-solid fa-list-ol text-burgundy-800"></i>
-                        <span>Index généraux</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SCRIPTS JAVASCRIPT -->
+    <!-- SCRIPTS JAVASCRIPT 100% DYNAMIQUES -->
     <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        // URL d'exécution Google Apps Script fournie
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgi5qdL23DbTF5m7bqG_iZrJwPTB_YQeMsv_DCTbUKkSj4nGjyJzg-TV-eLw_oSlA9Uw/exec";
 
-        // Données exactes extraites de https://societedesdix.com/les-cahiers-des-dix/resumes-des-numeros/
-        const CAHIERS_NUMEROS = [
-            { num: 79, year: 2026, id: "2026-n79-cdd010792" }, { num: 78, year: 2025, id: "2025-n78-cdd010027" }, 
-            { num: 77, year: 2023, id: "2023-n77-cdd07977" }, { num: 76, year: 2022, id: "2022-n76-cdd09281" }, { num: 75, year: 2021, id: "2021-n75-cdd06984" }, { num: 74, year: 2020, id: "2020-n74-cdd06065" },
-            { num: 73, year: 2019, id: "2019-n73-cdd05166" }, { num: 72, year: 2018, id: "2018-n72-cdd04333" }, { num: 71, year: 2017, id: "2017-n71-cdd03628" }, { num: 70, year: 2016, id: "2016-n70-cdd02912" },
-            { num: 69, year: 2015, id: "2015-n69-cdd02408" }, { num: 68, year: 2014, id: "2014-n68-cdd01774" }, { num: 67, year: 2013, id: "2013-n67-cdd01324" }, { num: 66, year: 2012, id: "2012-n66-cdd0527" },
-            { num: 65, year: 2011, id: "2011-n65-cdd5006028" }, { num: 64, year: 2010, id: "2010-n64-cdd4016" }, { num: 63, year: 2009, id: "2009-n63-cdd3869" }, { num: 62, year: 2008, id: "2008-n62-cdd3423" },
-            { num: 61, year: 2007, id: "2007-n61-cdd3633" }, { num: 60, year: 2006, id: "2006-n60-cdd4014" }, { num: 59, year: 2005, id: "2005-n59-cdd4013" }, { num: 58, year: 2004, id: "2004-n58-cdd5007879" },
-            { num: 57, year: 2003, id: "2003-n57-cdd5007928" }, { num: 56, year: 2002, id: "2002-n56-cdd5007923" }, { num: 55, year: 2001, id: "2001-n55-cdd5007918" }, { num: 54, year: 2000, id: "2000-n54-cdd0340" },
-            { num: 53, year: 1999, id: "1999-n53-cdd0339" }, { num: 52, year: 1997, id: "1997-n52-cdd0337" }, { num: 51, year: 1996, id: "1996-n51-cdd0336" }, 
-            { num: 50, year: 1995, id: "1995-n50-cdd0334" }, { num: 49, year: 1994, id: "1994-n49-cdd0573" },
-            { num: 48, year: 1993, id: "1993-n48-cdd0572" }, { num: 47, year: 1992, id: "1992-n47-cdd0571" }, { num: 46, year: 1991, id: "1991-n46-cdd0570" }, { num: 45, year: 1990, id: "1990-n45-cdd0569" },
-            { num: 44, year: 1989, id: "1989-n44-cdd0568" }, { num: 43, year: 1983, id: "1983-n43-cdd0567" }, { num: 42, year: 1979, id: "1979-n42-cdd0625" }, { num: 41, year: 1976, id: "1976-n41-cdd0624" },
-            { num: 40, year: 1975, id: "1975-n40-cdd0623" }, { num: 39, year: 1974, id: "1974-n39-cdd01428" }, { num: 38, year: 1973, id: "1973-n38-cdd01427" }, { num: 37, year: 1972, id: "1972-n37-cdd01426" },
-            { num: 36, year: 1971, id: "1971-n36-cdd01425" }, { num: 35, year: 1970, id: "1970-n35-cdd01424" }, { num: 34, year: 1969, id: "1969-n34-cdd06218" }, { num: 33, year: 1968, id: "1968-n33-cdd06219" },
-            { num: 32, year: 1967, id: "1967-n32-cdd06220" }, { num: 31, year: 1966, id: "1966-n31-cdd06221" }, { num: 30, year: 1965, id: "1965-n30-cdd06222" }, { num: 29, year: 1964, id: "1964-n29-cdd06232" },
-            { num: 28, year: 1963, id: "1963-n28-cdd06224" }, { num: 27, year: 1962, id: "1962-n27-cdd06225" }, { num: 26, year: 1961, id: "1961-n26-cdd06262" }, { num: 25, year: 1960, id: "1960-n25-cdd06240" },
-            { num: 24, year: 1959, id: "1959-n24-cdd06241" }, { num: 23, year: 1958, id: "1958-n23-cdd06242" }, { num: 22, year: 1957, id: "1957-n22-cdd06243" }, { num: 21, year: 1956, id: "1956-n21-cdd06244" },
-            { num: 20, year: 1955, id: "1955-n20-cdd06246" }, { num: 19, year: 1954, id: "1954-n19-cdd06248" }, { num: 18, year: 1953, id: "1953-n18-cdd06249" }, { num: 17, year: 1952, id: "1952-n17-cdd06250" },
-            { num: 16, year: 1951, id: "1951-n16-cdd06251" }, { num: 15, year: 1950, id: "1950-n15-cdd06253" }, { num: 14, year: 1949, id: "1949-n14-cdd06254" }, { num: 13, year: 1948, id: "1948-n13-cdd06255" },
-            { num: 12, year: 1947, id: "1947-n12-cdd06256" }, { num: 11, year: 1946, id: "1946-n11-cdd06257" }, { num: 10, year: 1945, id: "1945-n10-cdd06258" }, { num: 9, year: 1944, id: "1944-n9-cdd06259" },
-            { num: 8, year: 1943, id: "1943-n8-cdd06260" },  { num: 7, year: 1942, id: "1942-n7-cdd06261" },  { num: 6, year: 1941, id: "1941-n6-cdd06262" },  { num: 5, year: 1940, id: "1940-n5-cdd06159" },
-            { num: 4, year: 1939, id: "1939-n4-cdd06158" },  { num: 3, year: 1938, id: "1938-n3-cdd06157" },  { num: 2, year: 1937, id: "1937-n2-cdd06156" },  { num: 1, year: 1936, id: "1936-n1-cdd06129" } 
-        ];   
+        // État dynamique global (aucun numéro programmé en dur)
+        let ALL_NUMEROS = [];
+        let GROUPED_DECADES = [];
+        let OPEN_DECADES = new Set();
 
-        const ERUDIT_BASE_URL = "https://www.erudit.org/fr/revues/cdd";
+        /**
+         * Récupération en temps réel des données depuis le Google Sheet via Apps Script
+         */
+        async function fetchCahiersData(forceRefresh = false) {
+            const loadingEl = document.getElementById('loading-state');
+            const errorEl = document.getElementById('error-state');
+            const containerEl = document.getElementById('decades-accordion-container');
+            const badgeEl = document.getElementById('sync-status-badge');
 
-        // Index de chaque numéro inscrit dans CAHIERS_NUMEROS vers https://www.erudit.org/fr/revues/cdd/<id>/
-        const ERUDIT_INDEX_PAR_NUMERO = Object.fromEntries(
-            CAHIERS_NUMEROS.map(item => [item.num, `${ERUDIT_BASE_URL}/${item.id}/`])
-        );
+            if (loadingEl) loadingEl.classList.remove('hidden');
+            if (errorEl) errorEl.classList.add('hidden');
+            if (containerEl) containerEl.classList.add('hidden');
 
-        function getEruditUrlForNumero(num) {
-            const found = CAHIERS_NUMEROS.find(item => item.num === num);
-            return ERUDIT_INDEX_PAR_NUMERO[num] || (found ? `${ERUDIT_BASE_URL}/${found.id}/` : `${ERUDIT_BASE_URL}/`);
-        }
+            if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i><span>Mise à jour…</span>`;
 
-        function initQuickSelect() {
-            const select = document.getElementById('quick-select-numero');
-            if (!select) return;
-            CAHIERS_NUMEROS.forEach(item => {
-                const opt = document.createElement('option');
-                opt.value = getEruditUrlForNumero(item.num);
-                opt.textContent = `Numéro ${item.num} (${item.year})`;
-                select.appendChild(opt);
-            });
-        }
+            try {
+                // Ajout d'un paramètre anti-cache pour garantir des données toujours fraîches à l'ouverture
+                const fetchUrl = `${GOOGLE_SCRIPT_URL}?t=${Date.now()}`;
+                const response = await fetch(fetchUrl, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
 
-        function scrollToDecade(decade) {
-            const target = document.getElementById(`decade-${decade}`);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP ${response.status}`);
+                }
+
+                const payload = await response.json();
+
+                if (payload.status !== "success" || !Array.isArray(payload.numeros)) {
+                    throw new Error(payload.message || "Format de données invalide reçu depuis Google Sheets.");
+                }
+
+                // Normalisation et tri décroissant dynamique
+                ALL_NUMEROS = payload.numeros
+                    .map(item => ({
+                        num: Number(item.num),
+                        year: Number(item.year),
+                        url: String(item.url || "").trim(),
+                        decade: item.decade ? Number(item.decade) : Math.floor(Number(item.year) / 10) * 10
+                    }))
+                    .filter(item => !isNaN(item.num) && !isNaN(item.year) && item.url !== "")
+                    .sort((a, b) => b.num - a.num);
+
+                if (ALL_NUMEROS.length === 0) {
+                    throw new Error("Aucun volume n'a été trouvé dans la feuille de calcul.");
+                }
+
+                // Construction dynamique des groupes par décennie
+                buildDecadeGroups(ALL_NUMEROS);
+
+                // Ouvrir par défaut la décennie la plus récente
+                if (GROUPED_DECADES.length > 0 && OPEN_DECADES.size === 0) {
+                    OPEN_DECADES.add(GROUPED_DECADES[0].decade);
+                }
+
+                // Mise à jour de l'interface
+                const minYear = ALL_NUMEROS[ALL_NUMEROS.length - 1].year;
+                const maxYear = ALL_NUMEROS[0].year;
+                const maxNum = ALL_NUMEROS[0].num;
+
+                document.getElementById('collection-subtitle').textContent =
+                    `${ALL_NUMEROS.length} volumes disponibles en ligne (du n° 1 de ${minYear} au n° ${maxNum} de ${maxYear}) sur la plateforme Érudit.`;
+
+                if (badgeEl) {
+                    badgeEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+                    badgeEl.innerHTML = `<i class="fa-solid fa-check-circle text-[10px]"></i><span>${ALL_NUMEROS.length} volumes synchronisés</span>`;
+                }
+
+                populateCascadeSelectors();
+                renderDecadeDropdowns();
+
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (containerEl) containerEl.classList.remove('hidden');
+
+            } catch (err) {
+                console.error("Erreur lors du chargement des Cahiers des Dix :", err);
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (errorEl) errorEl.classList.remove('hidden');
+                const errMsgEl = document.getElementById('error-message');
+                if (errMsgEl) {
+                    errMsgEl.textContent =
+                        `Détail technique : ${err.message}. Assurez-vous que le déploiement Apps Script est accessible à « Tout le monde ».`;
+                }
+
+                if (badgeEl) {
+                    badgeEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-50 text-red-700 border border-red-200";
+                    badgeEl.innerHTML = `<i class="fa-solid fa-circle-exclamation text-[10px]"></i><span>Hors ligne</span>`;
+                }
             }
         }
 
-        function renderNumeros() {
-            const container = document.getElementById('numeros-container');
-            const decadeNav = document.getElementById('decade-nav');
-            const query = (document.getElementById('search-numero').value || '').trim().toLowerCase();
+        /**
+         * Regroupe dynamiquement les numéros par décennie
+         */
+        function buildDecadeGroups(numerosList) {
+            const map = new Map();
 
-            const list = CAHIERS_NUMEROS.filter(item => {
-                if (!query) return true;
-                const label = `numéro ${item.num} ${item.year} n°${item.num} no ${item.num}`.toLowerCase();
-                return label.includes(query);
+            numerosList.forEach(item => {
+                const dec = Math.floor(item.year / 10) * 10;
+                if (!map.has(dec)) {
+                    map.set(dec, []);
+                }
+                map.get(dec).push(item);
             });
 
-            if (list.length === 0) {
-                decadeNav.innerHTML = '';
+            GROUPED_DECADES = Array.from(map.entries())
+                .sort((a, b) => b[0] - a[0])
+                .map(([decade, items]) => {
+                    const years = items.map(i => i.year);
+                    const nums = items.map(i => i.num);
+                    const minY = Math.min(...years);
+                    const maxY = Math.max(...years);
+                    const minN = Math.min(...nums);
+                    const maxN = Math.max(...nums);
+
+                    return {
+                        decade,
+                        label: formatDecadeTitle(decade, minY, maxY),
+                        periodBadge: minY === maxY ? `${minY}` : `${minY} – ${maxY}`,
+                        numsBadge: minN === maxN ? `N° ${minN}` : `N° ${minN} à ${maxN}`,
+                        items
+                    };
+                });
+        }
+
+        function formatDecadeTitle(decade, minY, maxY) {
+            if (decade === 1930) {
+                return `Origines de la revue (${minY}–${maxY})`;
+            }
+            return `Années ${decade}`;
+        }
+
+        /**
+         * Remplit les deux listes déroulantes en cascade en haut du catalogue
+         */
+        function populateCascadeSelectors() {
+            const decadeSelect = document.getElementById('cascade-decade-select');
+            const volumeSelect = document.getElementById('cascade-volume-select');
+
+            // 1. Remplir les décennies dynamiquement
+            if (decadeSelect) {
+                decadeSelect.innerHTML = `<option value="all">Toutes les décennies (${ALL_NUMEROS.length} volumes)</option>`;
+                GROUPED_DECADES.forEach(group => {
+                    const opt = document.createElement('option');
+                    opt.value = String(group.decade);
+                    opt.textContent = `${group.label} (${group.periodBadge}) — ${group.items.length} vol.`;
+                    decadeSelect.appendChild(opt);
+                });
+            }
+
+            // 2. Remplir tous les volumes par défaut
+            updateCascadeVolumes('all');
+        }
+
+        function updateCascadeVolumes(selectedDecade) {
+            const volumeSelect = document.getElementById('cascade-volume-select');
+            const filtered = selectedDecade === 'all'
+                ? ALL_NUMEROS
+                : ALL_NUMEROS.filter(item => item.decade === Number(selectedDecade));
+
+            volumeSelect.innerHTML = `<option value="">Choisir parmi ${filtered.length} volume${filtered.length > 1 ? 's' : ''}…</option>`;
+            filtered.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.url;
+                opt.textContent = `Cahier des Dix n° ${item.num} (${item.year})`;
+                volumeSelect.appendChild(opt);
+            });
+
+            onCascadeVolumeChange();
+        }
+
+        function onCascadeDecadeChange() {
+            const val = document.getElementById('cascade-decade-select').value;
+            updateCascadeVolumes(val);
+
+            // Si une décennie spécifique est choisie, on l'ouvre et on défile doucement vers elle
+            if (val !== 'all') {
+                const decNum = Number(val);
+                OPEN_DECADES.add(decNum);
+                renderDecadeDropdowns();
+                const el = document.getElementById(`decade-card-${decNum}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+        }
+
+        function onCascadeVolumeChange() {
+            const volumeSelect = document.getElementById('cascade-volume-select');
+            const openBtn = document.getElementById('cascade-open-btn');
+            const url = volumeSelect.value;
+
+            if (url) {
+                openBtn.href = url;
+                openBtn.target = "_blank";
+                openBtn.rel = "noopener noreferrer";
+                openBtn.setAttribute('aria-disabled', 'false');
+                openBtn.className = "w-full md:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white cursor-pointer transition-all inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md";
+            } else {
+                openBtn.href = "#catalogue-numeros";
+                openBtn.removeAttribute('target');
+                openBtn.setAttribute('aria-disabled', 'true');
+                openBtn.className = "w-full md:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gray-200 text-gray-500 cursor-not-allowed transition-all inline-flex items-center justify-center gap-2 shadow-2xs";
+            }
+        }
+
+        function handleCascadeOpen(event) {
+            const url = document.getElementById('cascade-volume-select').value;
+            if (!url) {
+                event.preventDefault();
+                return false;
+            }
+            return true;
+        }
+
+        /**
+         * Rendu des listes déroulantes sophistiquées (accordéons interactifs) par décennies
+         */
+        function renderDecadeDropdowns() {
+            const container = document.getElementById('decades-accordion-container');
+            if (!container) return;
+            const searchInput = document.getElementById('search-numero');
+            const rawQuery = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+            // Filtrage dynamique si une recherche est saisie
+            const filteredNumeros = ALL_NUMEROS.filter(item => {
+                if (!rawQuery) return true;
+                const searchable = `numéro ${item.num} n°${item.num} no ${item.num} cahier ${item.num} ${item.year} années ${item.decade}`.toLowerCase();
+                return searchable.includes(rawQuery);
+            });
+
+            if (filteredNumeros.length === 0) {
                 container.innerHTML = `
-                    <div class="py-10 text-center border border-dashed border-academic-border rounded-xl bg-[#fcfbf9]">
-                        <p class="font-serif text-xl text-burgundy-800 font-semibold">Aucun numéro ne correspond à « ${query} »</p>
-                        <button onclick="document.getElementById('search-numero').value=''; renderNumeros();" class="mt-3 px-4 py-1.5 bg-burgundy-800 text-white text-xs font-semibold rounded-lg">
-                            Afficher tous les numéros
+                    <div class="py-10 px-4 text-center border border-dashed border-academic-border rounded-2xl bg-[#fcfbf9]">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-burgundy-800/40 mb-2"></i>
+                        <p class="font-serif text-xl text-burgundy-800 font-semibold">Aucun volume ne correspond à « ${escapeHtml(rawQuery)} »</p>
+                        <p class="text-xs text-academic-muted mt-1">Essayez un numéro (ex. 75 ou 12) ou une année (ex. 1936 ou 2024).</p>
+                        <button type="button" onclick="clearSearch()" class="mt-4 px-4 py-2 bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-semibold rounded-xl transition-colors">
+                            Afficher toute la collection
                         </button>
                     </div>
                 `;
                 return;
             }
 
-            // Regroupement par décennie (ex: 2020, 2010, ..., 1930)
-            const groups = {};
-            list.forEach(item => {
-                const decade = Math.floor(item.year / 10) * 10;
-                if (!groups[decade]) groups[decade] = [];
-                groups[decade].push(item);
+            // Regrouper les résultats filtrés par décennie
+            const map = new Map();
+            filteredNumeros.forEach(item => {
+                const dec = Math.floor(item.year / 10) * 10;
+                if (!map.has(dec)) map.set(dec, []);
+                map.get(dec).push(item);
             });
 
-            const decades = Object.keys(groups).map(Number).sort((a, b) => b - a);
+            const activeGroups = Array.from(map.entries())
+                .sort((a, b) => b[0] - a[0])
+                .map(([decade, items]) => {
+                    const years = items.map(i => i.year);
+                    const nums = items.map(i => i.num);
+                    const minY = Math.min(...years);
+                    const maxY = Math.max(...years);
+                    const minN = Math.min(...nums);
+                    const maxN = Math.max(...nums);
+                    return {
+                        decade,
+                        label: formatDecadeTitle(decade, minY, maxY),
+                        periodBadge: minY === maxY ? `${minY}` : `${minY} – ${maxY}`,
+                        numsBadge: minN === maxN ? `N° ${minN}` : `N° ${minN} à ${maxN}`,
+                        items
+                    };
+                });
 
-            decadeNav.innerHTML = decades.map(dec => `
-                <button onclick="scrollToDecade(${dec})" class="px-2.5 py-1 rounded-md text-xs font-semibold text-burgundy-800 hover:bg-burgundy-800 hover:text-white transition-colors">
-                    ${dec === 1930 ? '1936–1939' : `Années ${dec}`}
-                </button>
-            `).join('');
+            // Si recherche active, déplier automatiquement les décennies correspondantes
+            const isSearching = rawQuery.length > 0;
 
-            container.innerHTML = decades.map(dec => {
-                const items = groups[dec];
-                const heading = dec === 1930 ? '1936 – 1939' : `Années ${dec}`;
+            container.innerHTML = activeGroups.map(group => {
+                const isOpen = isSearching || OPEN_DECADES.has(group.decade);
+                const isAnqEra = group.decade <= 1960;
+
                 return `
-                    <div id="decade-${dec}" class="scroll-mt-20">
-                        <div class="flex items-baseline justify-between border-b border-academic-border pb-1.5 mb-2.5">
-                            <h3 class="font-serif text-xl font-bold text-burgundy-800">${heading}</h3>
-                            <span class="text-[11px] text-academic-muted">${items.length} volume${items.length > 1 ? 's' : ''}</span>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            ${items.map(item => {
-                                const eruditUrl = getEruditUrlForNumero(item.num);
-                                return `
-                                    <a href="${eruditUrl}" target="_blank" rel="noopener noreferrer" 
-                                       class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-academic-border bg-[#fcfbf9] hover:bg-burgundy-800 hover:border-burgundy-800 text-academic-text hover:text-white text-xs md:text-sm transition-colors group">
-                                        <span class="font-semibold">N<sup>o</sup> ${item.num}</span>
-                                        <span class="text-academic-muted group-hover:text-gold-400">(${item.year})</span>
+                    <div id="decade-card-${group.decade}" class="border ${isOpen ? 'border-burgundy-300 shadow-sm' : 'border-academic-border hover:border-burgundy-200'} rounded-2xl bg-white overflow-hidden transition-all duration-200">
+                        <!-- En-tête cliquable de la liste déroulante de décennie -->
+                        <button 
+                            type="button"
+                            onclick="toggleDecadeDropdown(${group.decade})"
+                            aria-expanded="${isOpen}"
+                            aria-controls="decade-panel-${group.decade}"
+                            class="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 text-left ${isOpen ? 'bg-gradient-to-r from-burgundy-50/80 via-[#fdfcfb] to-gold-50/40 border-b border-academic-border' : 'bg-[#fcfbf9] hover:bg-burgundy-50/30'} transition-colors group"
+                        >
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl ${isOpen ? 'bg-burgundy-800 text-white' : 'bg-white border border-academic-border text-burgundy-800 group-hover:border-burgundy-300'} flex items-center justify-center shrink-0 font-serif font-bold text-base shadow-2xs transition-colors">
+                                    ${group.decade === 1930 ? '1936' : group.decade}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-burgundy-800 leading-none">
+                                            ${group.label}
+                                        </h2>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-100/80 text-gold-600 border border-gold-300/50">
+                                            ${group.numsBadge}
+                                        </span>
+                                        ${isAnqEra ? `
+                                            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-burgundy-50 text-burgundy-700 border border-burgundy-200/70" title="Numérisé avec le soutien de l'Assemblée nationale du Québec">
+                                                <i class="fa-solid fa-landmark text-[9px]"></i> Fonds ANQ
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                    <p class="text-xs text-academic-muted mt-1">
+                                        Période ${group.periodBadge} • <strong>${group.items.length}</strong> volume${group.items.length > 1 ? 's' : ''} numérisé${group.items.length > 1 ? 's' : ''}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="hidden md:inline text-xs font-medium ${isOpen ? 'text-burgundy-800' : 'text-academic-muted group-hover:text-burgundy-800'}">
+                                    ${isOpen ? 'Masquer' : 'Afficher les volumes'}
+                                </span>
+                                <span class="w-8 h-8 rounded-full ${isOpen ? 'bg-burgundy-800 text-white' : 'bg-white border border-academic-border text-burgundy-800 group-hover:border-burgundy-300'} flex items-center justify-center transition-all">
+                                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+                                </span>
+                            </div>
+                        </button>
+
+                        <!-- Contenu déroulant des volumes de la décennie -->
+                        <div id="decade-panel-${group.decade}" class="${isOpen ? 'block dropdown-reveal' : 'hidden'} p-4 sm:p-5 bg-white">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                                ${group.items.map(item => `
+                                    <a 
+                                        href="${escapeHtml(item.url)}" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="group/card flex items-center justify-between p-3 rounded-xl border border-academic-border bg-[#fcfbf9] hover:bg-burgundy-800 hover:border-burgundy-800 transition-all duration-150 shadow-2xs hover:shadow-md"
+                                    >
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <span class="w-8 h-8 rounded-lg bg-white group-hover/card:bg-white/15 border border-academic-border group-hover/card:border-white/20 flex items-center justify-center font-serif font-bold text-sm text-burgundy-800 group-hover/card:text-gold-300 shrink-0 transition-colors">
+                                                ${item.num}
+                                            </span>
+                                            <div class="min-w-0">
+                                                <div class="text-xs sm:text-sm font-semibold text-academic-text group-hover/card:text-white truncate transition-colors">
+                                                    Numéro ${item.num}
+                                                </div>
+                                                <div class="text-[11px] text-academic-muted group-hover/card:text-gold-300 font-medium transition-colors">
+                                                    Année ${item.year}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="text-burgundy-800/60 group-hover/card:text-gold-300 text-xs shrink-0 pl-2 transition-transform group-hover/card:translate-x-0.5">
+                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        </span>
                                     </a>
-                                `;
-                            }).join('')}
+                                `).join('')}
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            updateToggleAllButtonState();
         }
 
-        function openNumeroModal(num, year) {
-            const isAnq = num <= 34;
-            document.getElementById('modal-title').innerText = `Numéro ${num}, ${year}`;
-            document.getElementById('modal-year').innerText = year;
-            document.getElementById('modal-badge').innerText = `Les Cahiers des Dix • N° ${num}`;
-            document.getElementById('modal-program').innerText = isAnq 
-                ? "Soutien de l'Assemblée nationale du Québec (M. François Paradis)" 
-                : "Mise en ligne intégrale sur Érudit";
-            document.getElementById('modal-desc').innerText = isAnq
-                ? `Le Numéro ${num} (${year}) fait partie des 34 premiers volumes historiques des Cahiers des Dix dont la numérisation et la mise en ligne sur Érudit ont été généreusement financées par le président de l'Assemblée nationale du Québec, M. François Paradis.`
-                : `Le Numéro ${num} (${year}) des Cahiers des Dix rassemble les communications et travaux historiques annuels des membres de la Société des Dix, accessibles en texte intégral sur la plateforme Érudit.`;
-
-            const modalEruditLink = document.getElementById('modal-erudit-link');
-            if (modalEruditLink) {
-                modalEruditLink.href = getEruditUrlForNumero(num);
+        function toggleDecadeDropdown(decade) {
+            if (OPEN_DECADES.has(decade)) {
+                OPEN_DECADES.delete(decade);
+            } else {
+                OPEN_DECADES.add(decade);
             }
-
-            const modal = document.getElementById('numero-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            renderDecadeDropdowns();
         }
 
-        function closeNumeroModal() {
-            const modal = document.getElementById('numero-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+        function toggleAllDecades() {
+            const allOpen = GROUPED_DECADES.length > 0 && GROUPED_DECADES.every(g => OPEN_DECADES.has(g.decade));
+            if (allOpen) {
+                OPEN_DECADES.clear();
+            } else {
+                GROUPED_DECADES.forEach(g => OPEN_DECADES.add(g.decade));
+            }
+            renderDecadeDropdowns();
         }
 
-        function closeModalOnBackdrop(event) {
-            if (event.target.id === 'numero-modal') {
-                closeNumeroModal();
+        function updateToggleAllButtonState() {
+            const btnLabel = document.getElementById('toggle-all-label');
+            const btnIcon = document.getElementById('toggle-all-icon');
+            if (!btnLabel || !btnIcon) return;
+
+            const allOpen = GROUPED_DECADES.length > 0 && GROUPED_DECADES.every(g => OPEN_DECADES.has(g.decade));
+            if (allOpen) {
+                btnLabel.textContent = "Tout replier";
+                btnIcon.className = "fa-solid fa-angles-up text-[11px]";
+            } else {
+                btnLabel.textContent = "Tout déplier";
+                btnIcon.className = "fa-solid fa-angles-down text-[11px]";
             }
         }
 
+        function handleSearchInput() {
+            const input = document.getElementById('search-numero');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (input.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderDecadeDropdowns();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-numero');
+            const clearBtn = document.getElementById('clear-search-btn');
+            input.value = '';
+            clearBtn.classList.add('hidden');
+            renderDecadeDropdowns();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /* Journalisation optionnelle des visites */
         function logPageVisit(pageName) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
-
+            if (!GOOGLE_SCRIPT_URL) return;
             const maintenant = new Date();
-            const dateStr = maintenant.toLocaleDateString('fr-CA'); 
+            const dateStr = maintenant.toLocaleDateString('fr-CA');
             const heureStr = maintenant.toLocaleTimeString('fr-CA', { hour12: false });
 
             fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     date: dateStr,
                     heure: heureStr,
                     page: pageName
                 })
-            }).catch(err => console.error("Erreur d'enregistrement :", err));
+            }).catch(() => {});
         }
 
         /* Gestion du menu flottant dans le coin supérieur gauche */
@@ -589,14 +823,12 @@ SOCIÉTÉ DES DIX
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeFloatingMenu();
-                closeNumeroModal();
             }
         });
 
         function toggleSubmenu(id) {
             const submenu = document.getElementById(id);
             const icon = document.getElementById(id + '-icon');
-            
             if (submenu.classList.contains('hidden')) {
                 submenu.classList.remove('hidden');
                 icon.classList.add('rotate-180');
@@ -615,8 +847,7 @@ SOCIÉTÉ DES DIX
             }
 
             logPageVisit("Numéros numérisés (1936 à aujourd'hui)");
-            initQuickSelect();
-            renderNumeros();
+            fetchCahiersData();
         });
     </script>
 </body>
