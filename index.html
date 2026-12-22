@@ -36,7 +36,7 @@
                             card: '#ffffff',
                             text: '#2c2a29',
                             muted: '#656260',
-                            border: '#e8e5e0'
+                            border: '#e8e50'
                         }
                     },
                     fontFamily: {
@@ -265,18 +265,33 @@ SOCIÉTÉ DES DIX
 
                 <!-- SECTION PRÉSENTATION : LA SOCIÉTÉ DES DIX -->
                 <section class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-academic-border pb-3">
+                        <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2.5">
+                            <i class="fa-solid fa-landmark text-gold-500 text-lg"></i>
+                            Mission des Dix
+                        </h3>
+                    </div>
 
-                    <div class="bg-white rounded-2xl border border-academic-border p-5 sm:p-6 md:p-8 academic-shadow">
-                        <p class="text-sm sm:text-base text-gray-700 leading-relaxed text-justify">
-                            Depuis 1935, la Société des Dix réunit dix spécialistes passionné.e.s d’histoire du Québec, du Canada et de l’Amérique française, qu’ils soient bibliothécaires, archivistes, érudits ou universitaires. Publiés annuellement depuis 1936, les Cahiers des Dix diffusent les résultats de leurs recherches et reflètent l’évolution de la pratique historienne et de la recherche au Québec.
-                        </p>
+                    <div class="relative bg-white rounded-2xl border border-academic-border p-6 sm:p-7 md:p-9 academic-shadow overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-burgundy-800 via-gold-400 to-burgundy-800 opacity-85"></div>
+                        <div class="absolute -right-4 -bottom-6 font-serif text-[130px] font-bold text-burgundy-800/[0.03] select-none pointer-events-none leading-none">
+                            1935
+                        </div>
+                        <div class="relative z-10 flex flex-col sm:flex-row items-start gap-5">
+                            <div class="w-12 h-12 rounded-xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-burgundy-800 shrink-0 shadow-2xs">
+                                <i class="fa-solid fa-feather-pointed text-xl text-gold-600"></i>
+                            </div>
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed text-justify">
+                                Depuis 1935, la Société des Dix réunit dix spécialistes passionné.e.s d’histoire du Québec, du Canada et de l’Amérique française, qu’ils soient bibliothécaires, archivistes, érudits ou universitaires. Publiés annuellement depuis 1936, les <em class="font-serif font-semibold text-burgundy-800">Cahiers des Dix</em> diffusent les résultats de leurs recherches et reflètent l’évolution de la pratique historienne et de la recherche au Québec.
+                            </p>
+                        </div>
                     </div>
                 </section>
 
                 <!-- ZONE D'AFFICHAGE EN DEUX CASES DE LONGUEUR DIFFÉRENTE -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-stretch">
 
-                    <!-- 1. PREMIÈRE CASE (PLUS GRANDE) : CAHIERS DES DIX (CAHIER N° 79) -->
+                    <!-- 1. PREMIÈRE CASE (PLUS GRANDE) : CAHIERS DES DIX (DYNAMIQUE DEPUIS GOOGLE SHEET) -->
                     <section class="lg:col-span-8 flex flex-col space-y-4">
                         <div class="flex items-center justify-between border-b border-academic-border pb-3 shrink-0">
                             <h3 class="font-serif text-2xl font-bold text-burgundy-800 flex items-center gap-2">
@@ -285,50 +300,50 @@ SOCIÉTÉ DES DIX
                             </h3>
                         </div>
 
-                        <div class="bg-white rounded-2xl border border-academic-border p-5 sm:p-6 md:p-8 academic-shadow flex-1 flex items-center">
-                            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center w-full">
-                                <!-- Couverture et badge -->
-                                <div class="md:col-span-4 flex flex-col items-center justify-center">
-                                    <div class="relative w-44 sm:w-48 h-60 sm:h-64 rounded-lg shadow-2xl overflow-hidden border-2 border-gold-400/50 group hover:scale-105 transition-transform duration-300 bg-gray-900">
-                                        <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank"><img src="https://lh3.googleusercontent.com/d/1NLdBTzB6ko-LT9DlwJ_Sqt2MAMPpj6jC" alt="Couverture Les Cahiers des Dix" class="w-full h-full object-cover"></a>
-                                    </div>
-                                </div>
-
-                                <!-- Détails de la Parution -->
-                                <div class="md:col-span-8 space-y-4">
-                                    <div class="flex items-center gap-2">
-                                        <span class="bg-gold-500/10 text-gold-600 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">Dernier Numéro</span>
-                                        <span class="text-xs text-gray-500">2026</span>
-                                    </div>
-                                    <h4 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800">Cahier N° 79</h4>
-                                    <p class="text-sm text-gray-600 leading-relaxed">
-                                        Huit études originales de figures contrastées qui interrogent la mémoire, l'art, l'État, la cartographie et les tensions politiques du Bas-Canada aux enjeux autochtones.
-                                    </p>
-                                    
-                                    <div class="hidden lg:flex flex-wrap gap-2.5 pt-2">
-                                        <button type="button" onclick="openPdfModal('Sommaire', 'https://drive.google.com/file/d/1Q__gRfjh2SXzxkPfyt69ZYEy3uZG8vAh/view?usp=drive_link')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-file-pdf text-burgundy-800"></i>
-                                            <span>Sommaire</span>
-                                        </button>
-                                        <button type="button" onclick="openPdfModal('Présentation', 'https://drive.google.com/file/d/1105BAXZ7xa82kAewYTaM5P47qwNaVzup/view?usp=drive_link')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-file-pdf text-burgundy-800"></i>
-                                            <span>Présentation</span>
-                                        </button>
-                                        <button type="button" onclick="openPdfModal('Yvan Lamonde (in memoriam)', 'https://drive.google.com/file/d/1mGKz8MqQCGJy5PivS0_apnjcvjdmPi3P/view?usp=drive_link')" class="px-3.5 py-2 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-academic-border hover:border-burgundy-300 rounded-lg text-xs font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-file-pdf text-burgundy-800"></i>
-                                            <span>Yvan Lamonde (in memoriam)</span>
-                                        </button>
+                        <div class="bg-white rounded-2xl border border-academic-border academic-shadow flex-1 flex flex-col justify-between overflow-hidden">
+                            <div class="p-5 sm:p-6 md:p-8 flex-1 flex items-center">
+                                <div id="cahier-dynamic-wrapper" class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center w-full">
+                                    <!-- Portion gauche : image du cahier + année en texte libre bien visible dessous -->
+                                    <div class="md:col-span-4 flex flex-col items-center justify-center">
+                                        <div class="relative w-44 sm:w-48 h-60 sm:h-64 rounded-lg shadow-2xl overflow-hidden border-2 border-gold-400/50 group hover:scale-105 transition-transform duration-300 bg-gray-100 flex items-center justify-center">
+                                            <div id="cahier-image-loader" class="flex flex-col items-center justify-center text-gray-400 gap-2 p-4 text-center">
+                                                <i class="fa-solid fa-circle-notch fa-spin text-burgundy-800 text-xl"></i>
+                                                <span class="text-[11px] font-medium">Chargement...</span>
+                                            </div>
+                                            <img id="cahier-image" src="" alt="Couverture Les Cahiers des Dix" referrerpolicy="no-referrer" class="hidden w-full h-full object-cover">
+                                        </div>
+                                        <div id="cahier-annee" class="mt-3 text-center font-serif text-2xl sm:text-[26px] font-bold text-burgundy-800 tracking-wide">
+                                            —
+                                        </div>
                                     </div>
 
-                                    <div class="pt-4 flex flex-wrap gap-3 sm:gap-4">
-                                        <a href="https://laliberte.leslibraires.ca/livres/cahiers-des-dix-9782890849792" target="_blank" rel="noopener noreferrer" class="px-4 sm:px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-cart-shopping text-gold-400"></i> Commander ce numéro (39,95 $)
-                                        </a>
-                                        <a href="https://societedesdix.com/cahiers.html" class="px-4 sm:px-5 py-2.5 bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg text-xs font-semibold shadow-md transition-colors inline-flex items-center gap-2">
-                                            <i class="fa-solid fa-book text-gold-500 text-base"></i> Tous les numéros
-                                        </a>
+                                    <!-- Portion droite : numero, résumé en texte libre (70 mots à partir de la 2e ligne) avec séparateur icône présentation -->
+                                    <div class="md:col-span-8 flex flex-col justify-center space-y-4">
+                                        <div>
+                                            <h4 id="cahier-numero" class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-800 leading-tight">
+                                                Chargement du cahier...
+                                            </h4>
+                                            <div class="w-14 h-0.5 bg-gold-400 mt-2.5 opacity-80"></div>
+                                        </div>
+
+                                        <!-- Résumé en texte libre professionnel -->
+                                        <div id="cahier-resume" class="text-[15px] sm:text-base text-gray-700 leading-relaxed font-normal space-y-3">
+                                            <p>Récupération de la notice éditoriale depuis le répertoire des Cahiers des Dix...</p>
+                                        </div>
                                     </div>
                                 </div>
+                            </div>
+
+                            <!-- Pied-de-page de la case : À propos de ce numéro, Commander ce numéro & Consulter -->
+                            <div class="px-5 sm:px-6 md:px-8 py-4 border-t border-academic-border/80 bg-[#fdfcfb] flex flex-wrap items-center justify-end gap-3 shrink-0">
+                                <a id="btn-apropos-cahier" href="https://societedesdix.com/cahiers.html" class="px-4 sm:px-5 py-2.5 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-burgundy-800/30 hover:border-burgundy-800 rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition-all inline-flex items-center gap-2 group">
+                                    <i class="fa-solid fa-circle-info text-gold-600 group-hover:scale-110 transition-transform"></i>
+                                    <span>Commander ce numéro</span>
+                                </a>
+                                <a id="btn-consulter-cahier" href="https://societedesdix.com/numeros-numerises.html" class="px-4 sm:px-5 py-2.5 bg-white hover:bg-burgundy-50 text-burgundy-800 border border-burgundy-800/30 hover:border-burgundy-800 rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition-all inline-flex items-center gap-2 group">
+                                    <i class="fa-solid fa-book-open text-gold-600 group-hover:scale-110 transition-transform"></i>
+                                    <span>Consulter ce numéro</span>
+                                </a>
                             </div>
                         </div>
                     </section>
@@ -778,6 +793,441 @@ SOCIÉTÉ DES DIX
     <!-- SCRIPTS JAVASCRIPT -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiTNGVq1d2Ar4dte0L-vHETQB6218IRSj-vvpweCUND-Qq94yUEp6MM5gL4v2n2KRj/exec";
+        const CAHIERS_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqCjgf96svsRfvqV1AXPjMui-s4gSjuV7SwdpQ2ghrjwjyEYOmlm6i5SH4xYcgcOAL/exec";
+        const CAHIERS_SHEET_ID = "1PAxXxOk4F8TJTAQYj_OaLB4V8rKYmpOJOn0vcVHJ3IA";
+
+        function extractGoogleDriveFileId(rawUrl) {
+            if (!rawUrl) return "";
+            const url = String(rawUrl).trim();
+            const fileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?#&]+)/i);
+            if (fileMatch && fileMatch[1]) return fileMatch[1];
+            const openMatch = url.match(/drive\.google\.com\/open\?[^#]*id=([^&#]+)/i);
+            if (openMatch && openMatch[1]) return openMatch[1];
+            const ucMatch = url.match(/drive\.google\.com\/uc\?[^#]*id=([^&#]+)/i);
+            if (ucMatch && ucMatch[1]) return ucMatch[1];
+            const thumbMatch = url.match(/drive\.google\.com\/thumbnail\?[^#]*id=([^&#]+)/i);
+            if (thumbMatch && thumbMatch[1]) return thumbMatch[1];
+            const lh3Match = url.match(/lh3\.googleusercontent\.com\/d\/([^/?#&]+)/i);
+            if (lh3Match && lh3Match[1]) return lh3Match[1];
+            return "";
+        }
+
+        function buildImageCandidateUrls(rawUrl) {
+            if (!rawUrl) return [];
+            const url = String(rawUrl).trim();
+            const driveId = extractGoogleDriveFileId(url);
+            if (driveId) {
+                return [
+                    "https://lh3.googleusercontent.com/d/" + driveId,
+                    "https://drive.google.com/thumbnail?id=" + driveId + "&sz=w1000",
+                    "https://drive.google.com/uc?export=view&id=" + driveId
+                ];
+            }
+            return [url];
+        }
+
+        function isLikelyUrl(val) {
+            if (!val) return false;
+            const s = String(val).trim();
+            return /^https?:\/\//i.test(s) || /drive\.google\.com|googleusercontent\.com/i.test(s);
+        }
+
+        function isLikelyImageUrl(val) {
+            if (!val) return false;
+            const s = String(val).trim();
+            if (extractGoogleDriveFileId(s)) return true;
+            if (/^https?:\/\/.+\.(jpg|jpeg|png|webp|gif|avif|svg)(\?.*)?$/i.test(s)) return true;
+            if (/^https?:\/\/(lh3\.googleusercontent\.com|raw\.githubusercontent\.com|images\.unsplash\.com)/i.test(s)) return true;
+            return false;
+        }
+
+        function truncateToMaxWords(text, maxWords = 70) {
+            if (!text) return "";
+            const cleaned = String(text).replace(/\s+/g, " ").trim();
+            const words = cleaned.split(" ");
+            if (words.length <= maxWords) return cleaned;
+            return words.slice(0, maxWords).join(" ").replace(/[.,;:!?-]+$/, "") + "…";
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function renderFormattedResume(resumeEl, rawText) {
+            if (!resumeEl) return;
+            const cleaned = String(rawText || "").trim();
+            if (!cleaned) {
+                resumeEl.innerHTML = `<p class="text-justify">Découvrez les études historiques réunies dans cette parution annuelle de la Société des Dix.</p>`;
+                return;
+            }
+
+            // Séparer la première ligne de la suite du résumé
+            let lines = cleaned.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+            let firstLine = "";
+            let restText = "";
+
+            if (lines.length >= 2) {
+                firstLine = lines[0];
+                restText = lines.slice(1).join(" ");
+            } else {
+                // Si tout est sur une seule ligne, isoler la première phrase comme première ligne
+                const sentenceMatch = cleaned.match(/^(.+?[.!?])\s+([\s\S]+)$/);
+                if (sentenceMatch) {
+                    firstLine = sentenceMatch[1].trim();
+                    restText = sentenceMatch[2].trim();
+                } else {
+                    firstLine = "";
+                    restText = cleaned;
+                }
+            }
+
+            const truncatedBody = truncateToMaxWords(restText, 70);
+
+            if (firstLine && truncatedBody) {
+                resumeEl.innerHTML = `
+                    <p class="font-serif text-lg sm:text-xl font-semibold text-burgundy-800 leading-snug">
+                        ${escapeHtml(firstLine)}
+                    </p>
+                    <div class="flex items-center gap-3 py-0.5" aria-hidden="true">
+                        <span class="h-px flex-1 bg-academic-border"></span>
+                        <span class="w-7 h-7 rounded-full bg-burgundy-50 border border-gold-400/50 text-burgundy-800 flex items-center justify-center shadow-2xs">
+                            <i class="fa-solid fa-chalkboard-user text-xs text-gold-600"></i>
+                        </span>
+                        <span class="h-px flex-1 bg-academic-border"></span>
+                    </div>
+                    <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed text-justify">
+                        ${escapeHtml(truncatedBody)}
+                    </p>
+                `;
+            } else {
+                resumeEl.innerHTML = `
+                    <div class="flex items-center gap-3 py-0.5" aria-hidden="true">
+                        <span class="h-px flex-1 bg-academic-border"></span>
+                        <span class="w-7 h-7 rounded-full bg-burgundy-50 border border-gold-400/50 text-burgundy-800 flex items-center justify-center shadow-2xs">
+                            <i class="fa-solid fa-chalkboard-user text-xs text-gold-600"></i>
+                        </span>
+                        <span class="h-px flex-1 bg-academic-border"></span>
+                    </div>
+                    <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed text-justify">
+                        ${escapeHtml(truncateToMaxWords(cleaned, 70))}
+                    </p>
+                `;
+            }
+        }
+
+        function extractRowsFromPayload(payload) {
+            if (!payload) return [];
+            if (Array.isArray(payload)) {
+                if (payload.length > 0 && Array.isArray(payload[0])) {
+                    const headers = payload[0].map(h => String(h || "").trim());
+                    return payload.slice(1).map(r => {
+                        const obj = {};
+                        headers.forEach((h, i) => {
+                            if (h) obj[h] = r[i];
+                        });
+                        // Conserver également l'index de colonne brut (ex. row[4] -> lienCommander)
+                        obj.__rawRow = r;
+                        return obj;
+                    });
+                }
+                return payload.filter(item => item && typeof item === "object");
+            }
+            if (typeof payload === "object") {
+                const candidateKeys = ["data", "rows", "items", "records", "values", "result", "cahiers"];
+                for (const key of candidateKeys) {
+                    if (Array.isArray(payload[key]) && payload[key].length > 0) {
+                        return extractRowsFromPayload(payload[key]);
+                    }
+                }
+                return [payload];
+            }
+            return [];
+        }
+
+        function normalizeKeyName(key) {
+            return String(key || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+        }
+
+        function getFieldByAliases(row, aliases) {
+            if (!row || typeof row !== "object") return "";
+            const normalizedTargets = aliases.map(normalizeKeyName);
+            for (const target of normalizedTargets) {
+                for (const key of Object.keys(row)) {
+                    if (key === "__rawRow") continue;
+                    if (normalizeKeyName(key) === target) {
+                        const val = row[key] != null ? String(row[key]).trim() : "";
+                        if (val !== "") return val;
+                    }
+                }
+            }
+            return "";
+        }
+
+        function resolveCahierFields(primaryRow, secondaryRow) {
+            const combined = {};
+            const orderedValues = [];
+
+            if (secondaryRow && typeof secondaryRow === "object") {
+                Object.keys(secondaryRow).forEach(k => {
+                    if (k === "__rawRow") return;
+                    if (secondaryRow[k] != null && String(secondaryRow[k]).trim() !== "") {
+                        combined[k] = String(secondaryRow[k]).trim();
+                    }
+                });
+            }
+            if (primaryRow && typeof primaryRow === "object") {
+                Object.keys(primaryRow).forEach(k => {
+                    if (k === "__rawRow") return;
+                    if (primaryRow[k] != null && String(primaryRow[k]).trim() !== "") {
+                        combined[k] = String(primaryRow[k]).trim();
+                    }
+                });
+            }
+
+            // Récupérer le tableau ordonné des colonnes (row[0]..row[5]) depuis __rawRow ou l'ordre des clés
+            const rawArr = (primaryRow && Array.isArray(primaryRow.__rawRow))
+                ? primaryRow.__rawRow
+                : ((secondaryRow && Array.isArray(secondaryRow.__rawRow))
+                    ? secondaryRow.__rawRow
+                    : Object.keys(combined).filter(k => k !== "__rawRow").map(k => combined[k]));
+
+            let annee = getFieldByAliases(combined, ["annee", "year", "date", "parution"]) || (rawArr[0] != null ? String(rawArr[0]).trim() : "");
+            let numero = getFieldByAliases(combined, ["numero", "num", "no", "cahier", "titre", "title"]) || (rawArr[1] != null ? String(rawArr[1]).trim() : "");
+            let image = getFieldByAliases(combined, ["image", "img", "couverture", "cover", "photo", "affiche", "illustration", "lienimage", "urlimage"]) || (rawArr[2] != null ? String(rawArr[2]).trim() : "");
+            let resume = getFieldByAliases(combined, ["resume", "description", "texte", "text", "presentation", "contenu", "notice", "sommaire", "abstract", "synthese"]) || (rawArr[3] != null ? String(rawArr[3]).trim() : "");
+
+            // Garantir que lienCommander provient bien de lienCommander / row[4] (5e colonne) de la GoogleSheet
+            const primaryValues = (primaryRow && typeof primaryRow === "object")
+                ? Object.keys(primaryRow).filter(k => k !== "__rawRow").map(k => primaryRow[k])
+                : [];
+            let lienCommander = (primaryRow && primaryRow.lienCommander != null && String(primaryRow.lienCommander).trim() !== "")
+                ? String(primaryRow.lienCommander).trim()
+                : getFieldByAliases(combined, ["liencommander", "commander", "urlcommander", "lienachat"]);
+            if (!lienCommander && primaryValues[4] != null && String(primaryValues[4]).trim() !== "") {
+                lienCommander = String(primaryValues[4]).trim();
+            }
+            if (!lienCommander && rawArr[4] != null && String(rawArr[4]).trim() !== "") {
+                lienCommander = String(rawArr[4]).trim();
+            }
+            if (lienCommander && /^liencommander$/i.test(lienCommander)) {
+                lienCommander = "";
+            }
+
+            // Garantir que lienConsulter provient bien de lienConsulter ou row[5] (6e colonne)
+            let lienConsulter = getFieldByAliases(combined, ["lienconsulter", "consulter", "urlconsulter", "lienlire", "lienerudit"]);
+            if (!lienConsulter && rawArr[5] != null && String(rawArr[5]).trim() !== "") {
+                lienConsulter = String(rawArr[5]).trim();
+            }
+
+            // Correction si le champ "resume" contient en réalité l'URL de l'image
+            if (isLikelyUrl(resume)) {
+                if (!image || !isLikelyImageUrl(image)) {
+                    image = resume;
+                }
+                resume = "";
+            }
+
+            // Si "image" est vide ou n'est pas une URL, rechercher toute URL d'image/Drive (en excluant lienCommander et lienConsulter)
+            if (!image || !isLikelyUrl(image)) {
+                for (const key of Object.keys(combined)) {
+                    if (key === "__rawRow") continue;
+                    const normKey = normalizeKeyName(key);
+                    if (normKey === "liencommander" || normKey === "lienconsulter") continue;
+                    const val = combined[key];
+                    if (val === lienCommander || val === lienConsulter) continue;
+                    if (isLikelyImageUrl(val)) {
+                        image = val;
+                        break;
+                    }
+                }
+            }
+
+            // Si "resume" est vide, rechercher le texte descriptif dans les autres colonnes
+            if (!resume) {
+                const candidateTexts = [];
+                for (const key of Object.keys(combined)) {
+                    if (key === "__rawRow") continue;
+                    const val = combined[key];
+                    if (!val || isLikelyUrl(val)) continue;
+                    if (val === annee || val === numero) continue;
+                    if (/^\d{1,4}$/.test(val)) continue;
+                    candidateTexts.push(val);
+                }
+                if (candidateTexts.length > 0) {
+                    candidateTexts.sort((a, b) => b.length - a.length);
+                    resume = candidateTexts[0];
+                }
+            }
+
+            return { annee, numero, image, resume, lienCommander, lienConsulter };
+        }
+
+        function setCoverImageWithFallback(imgEl, loaderEl, rawImageUrl) {
+            const candidates = buildImageCandidateUrls(rawImageUrl);
+            if (!imgEl || candidates.length === 0) {
+                if (loaderEl) {
+                    loaderEl.innerHTML = '<i class="fa-solid fa-book text-burgundy-800 text-2xl"></i>';
+                }
+                return;
+            }
+
+            let attemptIndex = 0;
+
+            const tryNextUrl = () => {
+                if (attemptIndex >= candidates.length) {
+                    if (loaderEl) {
+                        loaderEl.innerHTML = '<i class="fa-solid fa-book text-burgundy-800 text-2xl"></i><span class="text-[11px]">Couverture</span>';
+                    }
+                    return;
+                }
+                const currentUrl = candidates[attemptIndex++];
+                imgEl.src = currentUrl;
+            };
+
+            imgEl.onload = () => {
+                if (loaderEl) loaderEl.classList.add("hidden");
+                imgEl.classList.remove("hidden");
+            };
+
+            imgEl.onerror = () => {
+                tryNextUrl();
+            };
+
+            tryNextUrl();
+        }
+
+        function renderCahierFields(fields) {
+            if (!fields) return false;
+            const { annee, numero, image, resume, lienCommander, lienConsulter } = fields;
+            if (!annee && !numero && !image && !resume && !lienCommander && !lienConsulter) return false;
+
+            const imgEl = document.getElementById("cahier-image");
+            const loaderEl = document.getElementById("cahier-image-loader");
+            const anneeEl = document.getElementById("cahier-annee");
+            const numeroEl = document.getElementById("cahier-numero");
+            const resumeEl = document.getElementById("cahier-resume");
+            const commanderBtn = document.getElementById("btn-commander-cahier");
+            const consulterBtn = document.getElementById("btn-consulter-cahier");
+
+            if (anneeEl && annee) {
+                anneeEl.textContent = annee;
+            }
+
+            if (numeroEl && numero) {
+                const formattedNumero = /^cahier/i.test(numero) ? numero : "Cahier N° " + numero;
+                numeroEl.textContent = formattedNumero;
+            }
+
+            if (resumeEl) {
+                renderFormattedResume(resumeEl, resume);
+            }
+
+            if (commanderBtn && lienCommander) {
+                const finalCommanderHref = /^www\./i.test(lienCommander) ? "https://" + lienCommander : lienCommander;
+                commanderBtn.setAttribute("href", finalCommanderHref);
+                commanderBtn.href = finalCommanderHref;
+                if (/^https?:\/\//i.test(finalCommanderHref) && !finalCommanderHref.includes("societedesdix.com")) {
+                    commanderBtn.target = "_blank";
+                    commanderBtn.rel = "noopener noreferrer";
+                }
+            }
+
+            if (consulterBtn && lienConsulter) {
+                consulterBtn.href = lienConsulter;
+                if (/^https?:\/\//i.test(lienConsulter) && !lienConsulter.includes("societedesdix.com")) {
+                    consulterBtn.target = "_blank";
+                    consulterBtn.rel = "noopener noreferrer";
+                }
+            }
+
+            setCoverImageWithFallback(imgEl, loaderEl, image);
+            return true;
+        }
+
+        async function fetchFirstRowFromGoogleSheetGviz() {
+            const gvizUrl = `https://docs.google.com/spreadsheets/d/${CAHIERS_SHEET_ID}/gviz/tq?tqx=out:json&_=${Date.now()}`;
+            const response = await fetch(gvizUrl, { cache: "no-store" });
+            if (!response.ok) throw new Error("GViz HTTP " + response.status);
+            const rawText = await response.text();
+            const jsonMatch = rawText.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);?\s*$/);
+            if (!jsonMatch || !jsonMatch[1]) return null;
+
+            const parsed = JSON.parse(jsonMatch[1]);
+            const cols = (parsed.table && parsed.table.cols) ? parsed.table.cols.map(c => (c.label || c.id || "").trim()) : [];
+            const rows = (parsed.table && parsed.table.rows) ? parsed.table.rows : [];
+            if (rows.length === 0) return null;
+
+            let targetRowIndex = 0;
+            const row0Cells = rows[0].c || [];
+            const row0FirstVal = row0Cells[0] ? String(row0Cells[0].f != null ? row0Cells[0].f : (row0Cells[0].v != null ? row0Cells[0].v : "")).trim() : "";
+            const row0FifthVal = row0Cells[4] ? String(row0Cells[4].f != null ? row0Cells[4].f : (row0Cells[4].v != null ? row0Cells[4].v : "")).trim() : "";
+            if ((/^ann[eé]e$/i.test(row0FirstVal) || /^liencommander$/i.test(row0FifthVal)) && rows.length > 1) {
+                targetRowIndex = 1;
+            }
+            const firstRowCells = rows[targetRowIndex].c || [];
+            const rowObj = {};
+            const rawRow = [];
+            firstRowCells.forEach((cell, idx) => {
+                const cellVal = cell ? (cell.f != null ? cell.f : cell.v) : "";
+                rawRow[idx] = cellVal != null ? String(cellVal).trim() : "";
+                const colName = cols[idx];
+                if (colName && cellVal != null) {
+                    rowObj[colName] = cellVal;
+                }
+            });
+            rowObj.__rawRow = rawRow;
+            return rowObj;
+        }
+
+        async function loadLatestCahierFromSheet() {
+            let scriptRow = null;
+            let sheetRow = null;
+
+            try {
+                const cacheBusterUrl = CAHIERS_SHEET_SCRIPT_URL + (CAHIERS_SHEET_SCRIPT_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+                const response = await fetch(cacheBusterUrl, {
+                    method: "GET",
+                    cache: "no-store"
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    const rows = extractRowsFromPayload(data);
+                    if (rows.length > 0) {
+                        scriptRow = rows[0];
+                    }
+                }
+            } catch (err) {
+                console.warn("Lecture Apps Script incomplète ou indisponible :", err);
+            }
+
+            const preliminary = resolveCahierFields(scriptRow, null);
+            if (!preliminary.image || !preliminary.resume || !preliminary.annee || !preliminary.numero || !preliminary.lienCommander || !preliminary.lienConsulter) {
+                try {
+                    sheetRow = await fetchFirstRowFromGoogleSheetGviz();
+                } catch (gvizErr) {
+                    console.warn("Lecture directe Google Sheet indisponible :", gvizErr);
+                }
+            }
+
+            const finalFields = resolveCahierFields(scriptRow, sheetRow);
+            if (!renderCahierFields(finalFields)) {
+                const numeroEl = document.getElementById("cahier-numero");
+                const resumeEl = document.getElementById("cahier-resume");
+                const loaderEl = document.getElementById("cahier-image-loader");
+                if (numeroEl) numeroEl.textContent = "Cahiers des Dix";
+                if (resumeEl) renderFormattedResume(resumeEl, "Consultez l’ensemble des parutions annuelles de la Société des Dix et découvrez les études historiques de ses membres.");
+                if (loaderEl) loaderEl.innerHTML = '<i class="fa-solid fa-book text-burgundy-800 text-2xl"></i>';
+            }
+        }
 
         /* Catalogue des vidéos du carrousel (durationSec optionnel en secondes pour forcer le retour à la vignette à la fin) */
         const VIDEOS_DIX = [
@@ -1154,6 +1604,7 @@ SOCIÉTÉ DES DIX
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            loadLatestCahierFromSheet();
             renderVideoSlider();
             logPageVisit('Accueil');
         });
