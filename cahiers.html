@@ -261,13 +261,94 @@
                 </div>
             </div>
 
-            <!-- Grille dynamique alimentée par Google Sheets -->
-            <div id="cahiers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-live="polite">
-                <div class="col-span-full bg-white rounded-2xl border border-academic-border p-10 text-center text-academic-muted academic-shadow">
-                    <i class="fa-solid fa-spinner fa-spin text-gold-500 text-2xl mb-3"></i>
-                    <p class="text-sm font-medium">Chargement des cahiers en cours…</p>
+            <!-- NOUVELLE SECTION DE PRÉSENTATION DYNAMIQUE DES CAHIERS -->
+            <section id="cahiers-presentation-section" aria-label="Présentation des Cahiers des Dix" class="bg-white rounded-2xl border border-academic-border academic-shadow overflow-hidden">
+                <div id="cahiers-loader" class="p-8 text-center text-academic-muted text-sm">
+                    <i class="fa-solid fa-spinner fa-spin text-burgundy-800 mr-2"></i>
+                    Chargement des données des cahiers depuis Google Sheets...
                 </div>
-            </div>
+
+                <div id="cahiers-card-content" class="hidden flex flex-col">
+                    <!-- Corps principal de la case : colonne gauche (liste + image) et colonne droite (onglets + texte) -->
+                    <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+                        
+                        <!-- COLONNE GAUCHE : Liste déroulante des numéros + Image du cahier -->
+                        <div id="cahier-left-col" class="md:col-span-4 flex flex-col gap-4">
+                            <div>
+                                <label for="cahier-numero-select" class="block text-xs font-semibold uppercase tracking-wider text-academic-muted mb-1.5">
+                                    Sélectionner un numéro
+                                </label>
+                                <div class="relative">
+                                    <select id="cahier-numero-select"
+                                            onchange="onSelectCahierNumero(this.value)"
+                                            class="w-full appearance-none bg-[#fdfcfb] border border-academic-border hover:border-burgundy-700 focus:border-burgundy-800 focus:outline-none rounded-xl px-4 py-2.5 pr-10 font-serif text-lg font-bold text-burgundy-800 shadow-sm cursor-pointer transition-colors">
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down text-xs text-burgundy-800 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                            </div>
+
+                            <div id="cahier-image-wrapper" class="w-full max-w-[260px] mx-auto md:max-w-none">
+                                <!-- Image injectée dynamiquement depuis le champ "image" -->
+                            </div>
+                        </div>
+
+                        <!-- COLONNE DROITE : Trois boutons sur fond blanc + Zone de texte (200 mots max / Afficher plus + scroller) -->
+                        <div id="cahier-right-col" class="md:col-span-8 flex flex-col min-w-0">
+                            <!-- Boutons d'onglets en haut à droite sur fond blanc -->
+                            <div id="cahier-tabs-bar" class="flex flex-wrap items-center justify-start md:justify-end gap-2 pb-4 border-b border-academic-border shrink-0">
+                                <button type="button"
+                                        id="tab-btn-resume"
+                                        onclick="setActiveCahierTab('resume')"
+                                        class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors bg-white text-burgundy-800 border-burgundy-800 shadow-sm">
+                                    Résumé
+                                </button>
+                                <button type="button"
+                                        id="tab-btn-sommaire"
+                                        onclick="setActiveCahierTab('sommaire')"
+                                        class="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors bg-white text-academic-text border-academic-border hover:border-burgundy-700 hover:text-burgundy-800">
+                                    Sommaire
+                                </button>
+                                <button type="button"
+                                        id="tab-btn-divers"
+                                        onclick="setActiveCahierTab('divers')"
+                                        class="hidden px-4 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors bg-white text-academic-text border-academic-border hover:border-burgundy-700 hover:text-burgundy-800">
+                                </button>
+                            </div>
+
+                            <!-- Zone d'affichage du contenu du bouton sélectionné -->
+                            <div id="cahier-text-scroll-container" class="pt-4 text-left">
+                                <div id="cahier-tab-text" class="text-sm sm:text-[15px] text-academic-text leading-relaxed text-left break-words"></div>
+                            </div>
+                            <button type="button"
+                                    id="cahier-show-more-btn"
+                                    onclick="expandCahierText()"
+                                    class="hidden self-start mt-3 text-xs sm:text-sm font-semibold text-burgundy-800 hover:text-burgundy-900 underline underline-offset-4 cursor-pointer">
+                                Afficher plus...
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PIED DE PAGE DE LA CASE : Deux boutons à gauche sur fond bordeaux avec texte en blanc -->
+                    <footer class="px-6 sm:px-8 py-4 bg-[#fdfcfb] border-t border-academic-border flex flex-wrap items-center justify-start gap-3">
+                        <a id="cahier-btn-commander"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="px-5 py-2.5 text-xs sm:text-sm font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg shadow-sm transition-colors inline-flex items-center gap-2">
+                            <i class="fa-solid fa-cart-shopping text-gold-400"></i>
+                            <span>Commander</span>
+                        </a>
+                        <a id="cahier-btn-consulter"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="px-5 py-2.5 text-xs sm:text-sm font-semibold bg-burgundy-800 hover:bg-burgundy-900 text-white rounded-lg shadow-sm transition-colors inline-flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader text-gold-400"></i>
+                            <span>Consulter</span>
+                        </a>
+                    </footer>
+                </div>
+            </section>
 
         </main>
     </div>
@@ -278,6 +359,11 @@
         const SHEETS_DATA_URL = "https://script.google.com/macros/s/AKfycbxqCjgf96svsRfvqV1AXPjMui-s4gSjuV7SwdpQ2ghrjwjyEYOmlm6i5SH4xYcgcOAL/exec";
         const SHEET_ID = "1PAxXxOk4F8TJTAQYj_OaLB4V8rKYmpOJOn0vcVHJ3IA";
         const COVERS_BASE_URL = "https://raw.githubusercontent.com/sociocamera/societedesdix/images";
+
+        let cahiersData = [];
+        let currentCahierIndex = 0;
+        let currentActiveTab = 'resume';
+        let isTextExpanded = false;
 
         function logPageVisit(pageName) {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLLEZ_VOTRE_URL")) return;
@@ -320,112 +406,513 @@
             }
         }
 
-        function handleCoverError(imgEl, numero) {
+        function normalizeDriveImageUrl(rawUrl) {
+            const clean = sanitizeUrl(rawUrl);
+            if (!clean) return '';
+            const matchFile = clean.match(/drive\.google\.com\/file\/d\/([^\/\?#]+)/i);
+            if (matchFile && matchFile[1]) {
+                return `https://drive.google.com/thumbnail?id=${encodeURIComponent(matchFile[1])}&sz=w1000`;
+            }
+            const matchOpen = clean.match(/drive\.google\.com\/(?:open|uc)\?.*[?&]id=([^&#]+)/i);
+            if (matchOpen && matchOpen[1]) {
+                return `https://drive.google.com/thumbnail?id=${encodeURIComponent(matchOpen[1])}&sz=w1000`;
+            }
+            return clean;
+        }
+
+        function handleCoverError(imgEl, numero, rawDriveUrl) {
             const step = Number(imgEl.dataset.fallbackStep || '0');
-            if (step === 0) {
-                imgEl.dataset.fallbackStep = '1';
+            if (step === 0 && rawDriveUrl) {
+                const matchFile = rawDriveUrl.match(/\/d\/([^\/\?#]+)/i) || rawDriveUrl.match(/[?&]id=([^&#]+)/i);
+                if (matchFile && matchFile[1]) {
+                    imgEl.dataset.fallbackStep = '1';
+                    imgEl.src = `https://lh3.googleusercontent.com/d/${encodeURIComponent(matchFile[1])}=w1000`;
+                    return;
+                }
+            }
+            if (step <= 1) {
+                imgEl.dataset.fallbackStep = '2';
+                imgEl.src = `${COVERS_BASE_URL}/cahier-${encodeURIComponent(numero)}.jpg`;
+                return;
+            }
+            if (step === 2) {
+                imgEl.dataset.fallbackStep = '3';
                 imgEl.src = `${COVERS_BASE_URL}/cahier-${encodeURIComponent(numero)}.png`;
                 return;
             }
             const wrapper = imgEl.parentElement;
             if (wrapper) {
                 wrapper.innerHTML = `
-                    <div class="w-full aspect-[3/4] rounded-lg border border-academic-border bg-[#f8f5f0] flex flex-col items-center justify-center p-3 text-center text-burgundy-800">
-                        <i class="fa-solid fa-book-open text-gold-500 text-2xl mb-2"></i>
-                        <span class="font-serif text-sm font-bold">Cahier N° ${escapeHtml(numero)}</span>
+                    <div class="w-full aspect-[3/4] rounded-xl border border-academic-border bg-[#f8f5f0] flex flex-col items-center justify-center p-4 text-center text-burgundy-800">
+                        <i class="fa-solid fa-book-open text-gold-500 text-3xl mb-2"></i>
+                        <span class="font-serif text-base font-bold">Cahier N° ${escapeHtml(numero)}</span>
                     </div>
                 `;
             }
         }
 
-        function renderCahiers(items) {
-            const grid = document.getElementById('cahiers-grid');
-            if (!grid) return;
+        function normalizeCahierRecord(raw) {
+            if (!raw || typeof raw !== 'object') return null;
 
-            if (!Array.isArray(items) || items.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-academic-border p-8 text-center text-academic-muted academic-shadow">
-                        Aucun cahier trouvé dans la feuille Google Sheets.
-                    </div>
-                `;
+            const getField = (candidates) => {
+                for (const key of Object.keys(raw)) {
+                    const normKey = key.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    if (candidates.includes(normKey)) {
+                        const val = raw[key];
+                        if (val !== null && val !== undefined && String(val).trim() !== '') {
+                            return String(val).trim();
+                        }
+                    }
+                }
+                return '';
+            };
+
+            const numero = getField(['numero', 'cahier', 'no', 'num']);
+            if (!numero || numero.toLowerCase() === 'numero' || numero.toLowerCase() === 'numéro' || numero.toLowerCase() === 'cahier') {
+                return null;
+            }
+
+            const annee = getField(['annee', 'year']);
+            let image = getField(['image', 'couverture', 'cover']);
+            let resume = getField(['resume', 'description']);
+            let lienCommander = getField(['liencommander', 'commander']);
+            let lienConsulter = getField(['lienconsulter', 'consulter', 'lienconsulterf']);
+            const sommaire = getField(['sommaire', 'tabledesmatieres']);
+            const divers = getField(['divers']);
+            const diversType = getField(['diverstype', 'divers type', 'typedivers']);
+            const diversImage = getField(['diversimage', 'divers image']);
+            const diversLegende = getField(['diverslegende', 'divers legende', 'legende']);
+
+            // Gestion de compatibilité si les colonnes sont décalées dans un flux Apps Script ancien
+            if (!image && /^https?:\/\//i.test(resume) && !/^https?:\/\//i.test(lienConsulter)) {
+                image = resume;
+                resume = lienConsulter;
+                lienConsulter = getField(['lienconsulterf']);
+            }
+
+            return {
+                numero,
+                annee,
+                image,
+                resume,
+                lienCommander,
+                lienConsulter,
+                sommaire,
+                divers,
+                diversType,
+                diversImage,
+                diversLegende
+            };
+        }
+
+        function truncateToMaxWords(text, maxWords = 200) {
+            const cleanText = String(text ?? '').trim();
+            if (!cleanText) {
+                return { display: '', truncated: false };
+            }
+            const words = cleanText.split(/\s+/);
+            if (words.length <= maxWords) {
+                return { display: cleanText, truncated: false };
+            }
+            // Conserve les retours à la ligne tout en coupant exactement à 200 mots
+            let count = 0;
+            let endIndex = cleanText.length;
+            const regex = /\S+/g;
+            let match;
+            while ((match = regex.exec(cleanText)) !== null) {
+                count++;
+                if (count === maxWords) {
+                    endIndex = match.index + match[0].length;
+                    break;
+                }
+            }
+            return {
+                display: cleanText.slice(0, endIndex),
+                truncated: true
+            };
+        }
+
+        function parseSommaireItems(rawSommaire) {
+            const cleanText = String(rawSommaire ?? '').trim();
+            if (!cleanText) return [];
+
+            // Découpe par sauts de ligne ou lorsque plusieurs entrées se suivent sur une même ligne
+            let lines = cleanText.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+            if (lines.length <= 1) {
+                lines = cleanText
+                    .replace(/\s+(?=(?:[IVXLCDM]+|\d+)\s*[—–\-]\s+)/g, '\n')
+                    .split(/\n+/)
+                    .map(l => l.trim())
+                    .filter(Boolean);
+            }
+
+            const items = [];
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+
+                // 1. Extraction du numéro de page en début de ligne (romain ou arabe suivi d'un tiret) ou en fin de ligne
+                let page = '';
+                let rest = line;
+                const pageStartMatch = rest.match(/^([IVXLCDM]+|\d+)\s*(?:[—–\-:]|\.)\s*(.+)$/i);
+                if (pageStartMatch) {
+                    page = pageStartMatch[1].trim();
+                    rest = pageStartMatch[2].trim();
+                } else {
+                    const pageEndMatch = rest.match(/^(.*?)\s*(?:[—–\-]|\bp\.?\s*)([IVXLCDM]+|\d+)\s*$/i);
+                    if (pageEndMatch && pageEndMatch[1].trim() !== '') {
+                        rest = pageEndMatch[1].trim();
+                        page = pageEndMatch[2].trim();
+                    }
+                }
+
+                // 2. Extraction de l'auteur (entre parenthèses, après un séparateur, ou sur la ligne suivante)
+                let titre = rest;
+                let auteur = '';
+
+                const authorParenMatch = rest.match(/^(.*?)\s*\(([^()]+)\)\s*\.?$/);
+                const authorAfterDashMatch = !authorParenMatch && rest.match(/^(.*?)\s+(?:[—–]|\/|\|)\s+([^—–\/|]+)$/);
+                const authorByMatch = !authorParenMatch && !authorAfterDashMatch && rest.match(/^(.*?)[,;:]?\s+(?:par|by)\s+(.+)$/i);
+
+                if (authorParenMatch && authorParenMatch[1].trim() !== '') {
+                    titre = authorParenMatch[1].trim();
+                    auteur = authorParenMatch[2].trim();
+                } else if (authorAfterDashMatch && authorAfterDashMatch[1].trim() !== '') {
+                    titre = authorAfterDashMatch[1].trim();
+                    auteur = authorAfterDashMatch[2].trim();
+                } else if (authorByMatch && authorByMatch[1].trim() !== '') {
+                    titre = authorByMatch[1].trim();
+                    auteur = authorByMatch[2].trim();
+                } else if (i + 1 < lines.length) {
+                    const nextLine = lines[i + 1];
+                    const hasNextPage = /^([IVXLCDM]+|\d+)\s*(?:[—–\-:]|\.)\s+/i.test(nextLine);
+                    const nextParenOnly = nextLine.match(/^\(([^()]+)\)\.?$/);
+                    const nextByLine = nextLine.match(/^(?:par|by)\s+(.+)$/i);
+                    // Détecte aussi une ligne autonome composée uniquement d'un ou plusieurs noms d'auteurs
+                    const looksLikeStandaloneAuthor =
+                        !hasNextPage &&
+                        nextLine.length <= 90 &&
+                        !/[?!:;«»"]/.test(nextLine) &&
+                        /^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][A-Za-zÀ-ÿ'’.\-\s,]+$/.test(nextLine) &&
+                        nextLine.split(/\s+/).length >= 2 &&
+                        nextLine.split(/\s+/).length <= 10;
+
+                    if (nextParenOnly) {
+                        auteur = nextParenOnly[1].trim();
+                        i++;
+                    } else if (nextByLine) {
+                        auteur = nextByLine[1].trim();
+                        i++;
+                    } else if (looksLikeStandaloneAuthor) {
+                        auteur = nextLine.replace(/\.$/, '').trim();
+                        i++;
+                    }
+                }
+
+                items.push({ page, titre, auteur, raw: line });
+            }
+
+            return items;
+        }
+
+        function renderSophisticatedSommaire(rawSommaire) {
+            const allItems = parseSommaireItems(rawSommaire);
+            if (allItems.length === 0) return '';
+
+            return `
+                <ol class="space-y-2.5">
+                    ${allItems.map(item => {
+                        const pageCol = item.page
+                            ? `<div class="shrink-0 w-16 sm:w-20 pt-0.5 flex flex-col items-center justify-center rounded-lg bg-[#fdfcfb] border border-academic-border group-hover:border-burgundy-200 group-hover:bg-burgundy-50/40 px-2 py-1.5 transition-colors">
+                                   <span class="text-[9px] uppercase tracking-widest text-gold-600 font-semibold leading-none mb-0.5">Page</span>
+                                   <span class="font-serif text-base sm:text-lg font-bold text-burgundy-800 leading-tight">${escapeHtml(item.page)}</span>
+                               </div>`
+                            : `<div class="shrink-0 w-16 sm:w-20 pt-0.5 flex items-center justify-center rounded-lg bg-[#fdfcfb] border border-academic-border px-2 py-2 text-gold-600">
+                                   <i class="fa-solid fa-bookmark text-xs"></i>
+                               </div>`;
+
+                        const auteurCol = item.auteur
+                            ? `<p class="mt-1 text-[11px] sm:text-xs font-normal text-academic-muted leading-snug">
+                                   ${escapeHtml(item.auteur)}
+                               </p>`
+                            : '';
+
+                        return `
+                            <li class="p-3 sm:p-3.5 rounded-xl bg-white border border-academic-border/80 hover:border-burgundy-200 hover:shadow-sm transition-all flex items-start gap-3.5 sm:gap-4 group">
+                                ${pageCol}
+                                <div class="flex-1 min-w-0 text-left">
+                                    <h4 class="font-serif text-base sm:text-[17.5px] font-semibold text-academic-text group-hover:text-burgundy-900 leading-snug">
+                                        ${escapeHtml(item.titre)}
+                                    </h4>
+                                    ${auteurCol}
+                                </div>
+                            </li>
+                        `;
+                    }).join('')}
+                </ol>
+            `;
+        }
+
+        function renderDiversWithImage(rawText, rawImageUrl, rawLegende) {
+            const paragraphs = String(rawText ?? '').trim().split(/\r?\n\s*\r?\n|\r?\n/).map(p => p.trim()).filter(Boolean);
+            const imgSrc = normalizeDriveImageUrl(rawImageUrl) || sanitizeUrl(rawImageUrl);
+            const legende = String(rawLegende ?? '').trim();
+
+            if (!imgSrc) {
+                return paragraphs.map(p => `<p class="mb-3 last:mb-0">${escapeHtml(p)}</p>`).join('');
+            }
+
+            const figureHtml = `
+                <figure class="my-4">
+                    <img src="${escapeHtml(imgSrc)}"
+                         onload="syncScrollContainerHeight()"
+                         alt="${escapeHtml(legende || 'Illustration')}"
+                         class="w-full max-w-md mx-auto h-auto rounded-xl shadow-sm border border-academic-border object-contain">
+                    ${legende ? `<figcaption class="mt-2 text-xs italic text-academic-muted text-center">${escapeHtml(legende)}</figcaption>` : ''}
+                </figure>
+            `;
+
+            const resultParts = [];
+            paragraphs.forEach((p, idx) => {
+                resultParts.push(`<p class="mb-3 last:mb-0">${escapeHtml(p)}</p>`);
+                if (idx === 1) {
+                    resultParts.push(figureHtml);
+                }
+            });
+            if (paragraphs.length < 2) {
+                resultParts.push(figureHtml);
+            }
+            return resultParts.join('');
+        }
+
+        function getSectionAvailableTextHeight() {
+            const leftCol = document.getElementById('cahier-left-col');
+            const tabsBar = document.getElementById('cahier-tabs-bar');
+            const leftHeight = leftCol ? leftCol.offsetHeight : 0;
+            const tabsHeight = tabsBar ? tabsBar.offsetHeight : 0;
+            return Math.max(240, leftHeight - tabsHeight);
+        }
+
+        function syncScrollContainerHeight() {
+            const scrollContainer = document.getElementById('cahier-text-scroll-container');
+            const textEl = document.getElementById('cahier-tab-text');
+            const showMoreBtn = document.getElementById('cahier-show-more-btn');
+            if (!scrollContainer || !textEl || !showMoreBtn) return;
+
+            const availableHeight = getSectionAvailableTextHeight();
+
+            if (isTextExpanded) {
+                scrollContainer.style.maxHeight = `${availableHeight}px`;
+                scrollContainer.style.overflowY = 'auto';
+                scrollContainer.classList.add('pr-2');
+                showMoreBtn.classList.add('hidden');
+            } else {
+                // Mesure si le contenu dépasse la hauteur disponible de la section
+                scrollContainer.style.maxHeight = 'none';
+                scrollContainer.style.overflowY = 'visible';
+                scrollContainer.classList.remove('pr-2');
+
+                const fullHeight = textEl.scrollHeight;
+                const maxPreviewHeight = Math.max(190, availableHeight - 36);
+
+                if (fullHeight > availableHeight) {
+                    scrollContainer.style.maxHeight = `${maxPreviewHeight}px`;
+                    scrollContainer.style.overflowY = 'hidden';
+                    showMoreBtn.classList.remove('hidden');
+                } else {
+                    scrollContainer.style.maxHeight = '';
+                    scrollContainer.style.overflowY = '';
+                    showMoreBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateTabButtonsUI() {
+            const cahier = cahiersData[currentCahierIndex];
+            if (!cahier) return;
+
+            const btnResume = document.getElementById('tab-btn-resume');
+            const btnSommaire = document.getElementById('tab-btn-sommaire');
+            const btnDivers = document.getElementById('tab-btn-divers');
+
+            const hasDivers = Boolean(cahier.divers && cahier.divers.trim() !== '');
+            if (hasDivers) {
+                btnDivers.textContent = cahier.diversType ? cahier.diversType : 'Divers';
+                btnDivers.classList.remove('hidden');
+            } else {
+                btnDivers.classList.add('hidden');
+                if (currentActiveTab === 'divers') {
+                    currentActiveTab = 'resume';
+                }
+            }
+
+            const tabMap = {
+                resume: btnResume,
+                sommaire: btnSommaire,
+                divers: btnDivers
+            };
+
+            Object.entries(tabMap).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (key === currentActiveTab) {
+                    btn.className = 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors bg-white text-burgundy-800 border-burgundy-800 shadow-sm';
+                } else {
+                    const hiddenClass = (key === 'divers' && !hasDivers) ? 'hidden ' : '';
+                    btn.className = `${hiddenClass}px-4 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors bg-white text-academic-text border-academic-border hover:border-burgundy-700 hover:text-burgundy-800`;
+                }
+            });
+        }
+
+        function renderActiveTabContent() {
+            const cahier = cahiersData[currentCahierIndex];
+            if (!cahier) return;
+
+            const textEl = document.getElementById('cahier-tab-text');
+            const showMoreBtn = document.getElementById('cahier-show-more-btn');
+
+            let rawFieldText = '';
+            if (currentActiveTab === 'resume') {
+                rawFieldText = cahier.resume || '';
+            } else if (currentActiveTab === 'sommaire') {
+                rawFieldText = cahier.sommaire || '';
+            } else if (currentActiveTab === 'divers') {
+                rawFieldText = cahier.divers || '';
+            }
+
+            if (!rawFieldText.trim()) {
+                textEl.classList.add('whitespace-pre-line');
+                textEl.textContent = 'Aucune information disponible pour cette rubrique.';
+                showMoreBtn.classList.add('hidden');
+                syncScrollContainerHeight();
                 return;
             }
 
-            grid.innerHTML = items.map((item) => {
-                const numero = String(item.numero ?? '').trim();
-                const annee = String(item.annee ?? '').trim();
+            // Affichage sophistiqué dédié au Sommaire (numéro de page, titre et auteur détachés)
+            if (currentActiveTab === 'sommaire') {
+                textEl.classList.remove('whitespace-pre-line');
+                textEl.innerHTML = renderSophisticatedSommaire(rawFieldText);
+                syncScrollContainerHeight();
+                return;
+            }
 
-                const rawC = String(item.resume ?? '').trim();
-                const rawD = String(item.lienCommander ?? '').trim();
-                const rawE = String(item.lienConsulter ?? '').trim();
-                const rawF = String(item.lienConsulterF ?? '').trim();
+            if (currentActiveTab === 'divers' && cahier.diversImage && cahier.diversImage.trim() !== '') {
+                textEl.classList.remove('whitespace-pre-line');
+                textEl.innerHTML = renderDiversWithImage(rawFieldText, cahier.diversImage, cahier.diversLegende);
+                syncScrollContainerHeight();
+                return;
+            }
 
-                let resume = '';
-                let lienCommander = '';
-                let lienConsulter = '';
+            textEl.classList.add('whitespace-pre-line');
+            textEl.textContent = rawFieldText;
+            syncScrollContainerHeight();
+        }
 
-                if (/^https?:\/\//i.test(rawC) && !/^https?:\/\//i.test(rawE) && rawE !== '') {
-                    // Structure réelle de la feuille : Col C = image, Col D = Commander, Col E = Résumé, Col F = Consulter
-                    lienCommander = sanitizeUrl(rawD);
-                    resume = rawE;
-                    lienConsulter = sanitizeUrl(rawF);
-                } else if (/^https?:\/\//i.test(rawC) && !/^https?:\/\//i.test(rawD) && rawD !== '') {
-                    resume = rawD;
-                    lienCommander = rawC.includes('drive.google.com') ? sanitizeUrl(rawE) : sanitizeUrl(rawC);
-                    lienConsulter = sanitizeUrl(rawF || (rawC.includes('drive.google.com') ? rawC : rawE));
-                } else {
-                    resume = rawC;
-                    lienCommander = sanitizeUrl(rawD);
-                    lienConsulter = sanitizeUrl(rawF || rawE);
+        function setActiveCahierTab(tabName) {
+            currentActiveTab = tabName;
+            isTextExpanded = false;
+            updateTabButtonsUI();
+            renderActiveTabContent();
+        }
+
+        function expandCahierText() {
+            isTextExpanded = true;
+            renderActiveTabContent();
+        }
+
+        function renderSelectedCahier(index) {
+            if (!Array.isArray(cahiersData) || cahiersData.length === 0) return;
+            currentCahierIndex = Math.max(0, Math.min(index, cahiersData.length - 1));
+            const cahier = cahiersData[currentCahierIndex];
+
+            const selectEl = document.getElementById('cahier-numero-select');
+            if (selectEl && String(selectEl.value) !== String(currentCahierIndex)) {
+                selectEl.value = String(currentCahierIndex);
+            }
+
+            // Image du cahier depuis le champ "image"
+            const imageWrapper = document.getElementById('cahier-image-wrapper');
+            const rawImage = cahier.image || '';
+            const primaryImgSrc = normalizeDriveImageUrl(rawImage) || `${COVERS_BASE_URL}/cahier-${encodeURIComponent(cahier.numero)}.jpg`;
+
+            imageWrapper.innerHTML = `
+                <img src="${escapeHtml(primaryImgSrc)}"
+                     data-fallback-step="0"
+                     onload="syncScrollContainerHeight()"
+                     onerror="handleCoverError(this, '${escapeHtml(cahier.numero)}', '${escapeHtml(rawImage)}')"
+                     alt="Couverture Cahier N° ${escapeHtml(cahier.numero)}"
+                     class="w-full h-auto rounded-xl shadow-md border border-academic-border object-cover">
+            `;
+
+            // Réinitialisation sur l'onglet Résumé à chaque changement de cahier
+            currentActiveTab = 'resume';
+            isTextExpanded = false;
+            updateTabButtonsUI();
+            renderActiveTabContent();
+
+            // Boutons du pied de page : Commander ("lienCommander") et Consulter ("lienConsulter")
+            const btnCommander = document.getElementById('cahier-btn-commander');
+            const btnConsulter = document.getElementById('cahier-btn-consulter');
+
+            const commanderUrl = sanitizeUrl(cahier.lienCommander);
+            if (commanderUrl) {
+                btnCommander.href = commanderUrl;
+                btnCommander.classList.remove('opacity-50', 'pointer-events-none');
+                btnCommander.removeAttribute('aria-disabled');
+            } else {
+                btnCommander.href = '#';
+                btnCommander.classList.add('opacity-50', 'pointer-events-none');
+                btnCommander.setAttribute('aria-disabled', 'true');
+            }
+
+            const consulterUrl = sanitizeUrl(cahier.lienConsulter);
+            if (consulterUrl) {
+                btnConsulter.href = consulterUrl;
+                btnConsulter.classList.remove('opacity-50', 'pointer-events-none');
+                btnConsulter.removeAttribute('aria-disabled');
+            } else {
+                btnConsulter.href = '#';
+                btnConsulter.classList.add('opacity-50', 'pointer-events-none');
+                btnConsulter.setAttribute('aria-disabled', 'true');
+            }
+        }
+
+        function onSelectCahierNumero(selectedIdx) {
+            const idx = Number(selectedIdx);
+            if (!Number.isNaN(idx)) {
+                renderSelectedCahier(idx);
+            }
+        }
+
+        function renderCahiers(items) {
+            const loader = document.getElementById('cahiers-loader');
+            const cardContent = document.getElementById('cahiers-card-content');
+            const selectEl = document.getElementById('cahier-numero-select');
+
+            const normalized = Array.isArray(items)
+                ? items.map(normalizeCahierRecord).filter(Boolean)
+                : [];
+
+            if (normalized.length === 0) {
+                if (loader) {
+                    loader.innerHTML = 'Aucun cahier trouvé dans la feuille Google Sheets.';
                 }
+                return;
+            }
 
-                const coverUrl = `${COVERS_BASE_URL}/cahier-${encodeURIComponent(numero)}.jpg`;
+            cahiersData = normalized;
 
-                const commanderHtml = lienCommander
-                    ? `<a href="${escapeHtml(lienCommander)}" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
-                           <i class="fa-solid fa-cart-shopping text-gold-500"></i>
-                           <span>Commander</span>
-                       </a>`
-                    : `<span class="text-burgundy-800 font-semibold inline-flex items-center gap-1.5 opacity-60">
-                           <i class="fa-solid fa-cart-shopping text-gold-500"></i>
-                           <span>Commander</span>
-                       </span>`;
-
-                const consulterHtml = lienConsulter
-                    ? `<a href="${escapeHtml(lienConsulter)}" target="_blank" rel="noopener noreferrer" class="text-burgundy-800 hover:text-burgundy-900 font-semibold inline-flex items-center gap-1.5">
-                           <i class="fa-solid fa-book-open-reader text-gold-500"></i>
-                           <span>Consulter</span>
-                       </a>`
-                    : `<span class="text-burgundy-800 font-semibold inline-flex items-center gap-1.5 opacity-60">
-                           <i class="fa-solid fa-book-open-reader text-gold-500"></i>
-                           <span>Consulter</span>
-                       </span>`;
-
-                return `
-                    <article class="bg-white rounded-2xl border border-academic-border p-6 academic-shadow flex flex-col sm:flex-row gap-6 justify-between">
-                        <div class="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
-                            <img src="${escapeHtml(coverUrl)}"
-                                 data-fallback-step="0"
-                                 onerror="handleCoverError(this, '${escapeHtml(numero)}')"
-                                 alt="Couverture Cahier N° ${escapeHtml(numero)}"
-                                 class="w-full h-auto rounded-lg shadow-sm border border-academic-border object-cover">
-                        </div>
-                        <div class="flex-1 flex flex-col justify-between space-y-4 min-w-0">
-                            <div class="space-y-3">
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <h3 class="font-serif text-2xl font-bold text-burgundy-800">Cahier N° ${escapeHtml(numero)}</h3>
-                                    ${annee ? `<span class="text-xs text-gray-400 font-medium shrink-0">${escapeHtml(annee)}</span>` : ''}
-                                </div>
-                                <p class="text-sm text-gray-600 leading-relaxed break-words">${escapeHtml(resume)}</p>
-                            </div>
-                            <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-3 text-xs">
-                                <div>${commanderHtml}</div>
-                                <div>${consulterHtml}</div>
-                            </div>
-                        </div>
-                    </article>
-                `;
+            // Remplissage de la liste déroulante à partir du champ "numero"
+            selectEl.innerHTML = cahiersData.map((item, idx) => {
+                const label = item.annee
+                    ? `Cahier N° ${escapeHtml(item.numero)} (${escapeHtml(item.annee)})`
+                    : `Cahier N° ${escapeHtml(item.numero)}`;
+                return `<option value="${idx}">${label}</option>`;
             }).join('');
+
+            if (loader) loader.classList.add('hidden');
+            if (cardContent) cardContent.classList.remove('hidden');
+
+            // À l'ouverture de la page, c'est toujours le premier cahier qui est affiché
+            renderSelectedCahier(0);
         }
 
         function fetchViaJsonp(url, timeoutMs = 10000) {
@@ -484,24 +971,55 @@
                         reject(new Error('Réponse GViz invalide'));
                         return;
                     }
+
+                    const cols = (resp.table.cols || []).map(c =>
+                        String((c && c.label) || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                    );
+
+                    const findColIndex = (names, fallbackIdx) => {
+                        const found = cols.findIndex(label => names.includes(label));
+                        return found !== -1 ? found : fallbackIdx;
+                    };
+
+                    const idxNumero = findColIndex(['numero', 'cahier'], 0);
+                    const idxAnnee = findColIndex(['annee'], 1);
+                    const idxImage = findColIndex(['image'], 2);
+                    const idxResume = findColIndex(['resume'], 3);
+                    const idxCommander = findColIndex(['liencommander', 'commander'], 4);
+                    const idxConsulter = findColIndex(['lienconsulter', 'consulter'], 5);
+                    const idxSommaire = findColIndex(['sommaire'], 6);
+                    const idxDivers = findColIndex(['divers'], 7);
+                    const idxDiversType = findColIndex(['diverstype', 'divers type'], 8);
+                    const idxDiversImage = findColIndex(['diversimage', 'divers image'], 9);
+                    const idxDiversLegende = findColIndex(['diverslegende', 'divers legende', 'legende'], 10);
+
                     const items = resp.table.rows
                         .map(r => {
                             const cells = r.c || [];
                             const getVal = (idx) => {
+                                if (idx < 0 || idx >= cells.length) return '';
                                 const cell = cells[idx];
                                 if (!cell || cell.v === null || cell.v === undefined) return '';
                                 return String(cell.v).trim();
                             };
                             return {
-                                numero: getVal(0),
-                                annee: getVal(1),
-                                resume: getVal(2),
-                                lienCommander: getVal(3),
-                                lienConsulter: getVal(4),
-                                lienConsulterF: getVal(5)
+                                numero: getVal(idxNumero),
+                                annee: getVal(idxAnnee),
+                                image: getVal(idxImage),
+                                resume: getVal(idxResume),
+                                lienCommander: getVal(idxCommander),
+                                lienConsulter: getVal(idxConsulter),
+                                sommaire: getVal(idxSommaire),
+                                divers: getVal(idxDivers),
+                                diversType: getVal(idxDiversType),
+                                diversImage: getVal(idxDiversImage),
+                                diversLegende: getVal(idxDiversLegende)
                             };
                         })
-                        .filter(item => item.numero && item.numero.toLowerCase() !== 'numéro' && item.numero.toLowerCase() !== 'numero');
+                        .filter(item => {
+                            const numLow = item.numero.toLowerCase();
+                            return item.numero && numLow !== 'numéro' && numLow !== 'numero' && numLow !== 'cahier';
+                        });
                     resolve(items);
                 };
 
@@ -521,11 +1039,46 @@
             });
         }
 
+        function mergeWithGviz(primaryData, gvizItems) {
+            if (!Array.isArray(gvizItems) || gvizItems.length === 0) return primaryData;
+            const gvizMap = new Map(gvizItems.map(g => [String(g.numero ?? '').trim(), g]));
+            return primaryData.map(it => {
+                const numKey = String(it.numero ?? it.cahier ?? it.Cahier ?? '').trim();
+                const g = gvizMap.get(numKey) || {};
+                return {
+                    ...g,
+                    ...it,
+                    numero: numKey || g.numero || '',
+                    image: it.image || it.Image || g.image || '',
+                    resume: (it.resume && !/^https?:\/\//i.test(String(it.resume).trim())) ? it.resume : (g.resume || it.resume || ''),
+                    lienCommander: it.lienCommander || it.Commander || g.lienCommander || '',
+                    lienConsulter: it.lienConsulter || it.Consulter || g.lienConsulter || '',
+                    sommaire: it.sommaire || it.Sommaire || g.sommaire || '',
+                    divers: it.divers || it.Divers || g.divers || '',
+                    diversType: it.diversType || it['Divers type'] || g.diversType || '',
+                    diversImage: it.diversImage || it['Divers image'] || g.diversImage || '',
+                    diversLegende: it.diversLegende || it['Divers legende'] || g.diversLegende || ''
+                };
+            });
+        }
+
         async function loadCahiersFromSheet() {
-            const grid = document.getElementById('cahiers-grid');
+            const loader = document.getElementById('cahiers-loader');
             let lastError = null;
 
-            // 1. Tentative standard via fetch vers Apps Script (sans cache)
+            // 1. Lecture directe prioritaire de la Google Sheet partagée (GViz) pour récupérer toutes les colonnes (image, resume, sommaire, divers, diversType, etc.)
+            try {
+                const gvizItems = await fetchViaGviz(SHEET_ID);
+                if (Array.isArray(gvizItems) && gvizItems.length > 0) {
+                    renderCahiers(gvizItems);
+                    return;
+                }
+            } catch (errGviz) {
+                lastError = errGviz;
+                console.warn('Lecture directe Google Sheet (GViz) échouée, repli sur Apps Script :', errGviz);
+            }
+
+            // 2. Tentative via fetch vers Apps Script (sans cache)
             try {
                 const sep = SHEETS_DATA_URL.includes('?') ? '&' : '?';
                 const response = await fetch(`${SHEETS_DATA_URL}${sep}_=${Date.now()}`, {
@@ -541,11 +1094,7 @@
                     let enriched = payload.data;
                     try {
                         const gvizItems = await fetchViaGviz(SHEET_ID);
-                        const mapColF = new Map(gvizItems.map(g => [g.numero, g.lienConsulterF]));
-                        enriched = payload.data.map(it => ({
-                            ...it,
-                            lienConsulterF: it.lienConsulterF || mapColF.get(String(it.numero ?? '').trim()) || ''
-                        }));
+                        enriched = mergeWithGviz(payload.data, gvizItems);
                     } catch (e) {}
                     renderCahiers(enriched);
                     return;
@@ -553,53 +1102,41 @@
                 throw new Error((payload && payload.message) || 'Format JSON inattendu');
             } catch (err1) {
                 lastError = err1;
-                console.warn('Tentative 1 (fetch Apps Script) échouée :', err1);
+                console.warn('Tentative 2 (fetch Apps Script) échouée :', err1);
             }
 
-            // 2. Repli via JSONP (contourne les blocages CORS ou redirections 302 en contexte file://)
+            // 3. Repli via JSONP
             try {
                 const payload = await fetchViaJsonp(SHEETS_DATA_URL);
                 if (payload && payload.status === 'success' && Array.isArray(payload.data)) {
                     let enriched = payload.data;
                     try {
                         const gvizItems = await fetchViaGviz(SHEET_ID);
-                        const mapColF = new Map(gvizItems.map(g => [g.numero, g.lienConsulterF]));
-                        enriched = payload.data.map(it => ({
-                            ...it,
-                            lienConsulterF: it.lienConsulterF || mapColF.get(String(it.numero ?? '').trim()) || ''
-                        }));
+                        enriched = mergeWithGviz(payload.data, gvizItems);
                     } catch (e) {}
                     renderCahiers(enriched);
                     return;
                 }
             } catch (err2) {
                 lastError = err2;
-                console.warn('Tentative 2 (JSONP Apps Script) échouée :', err2);
+                console.warn('Tentative 3 (JSONP Apps Script) échouée :', err2);
             }
 
-            // 3. Repli direct sur la Google Sheet partagée en lecture (GViz)
-            try {
-                const items = await fetchViaGviz(SHEET_ID);
-                if (Array.isArray(items) && items.length > 0) {
-                    renderCahiers(items);
-                    return;
-                }
-            } catch (err3) {
-                lastError = err3;
-                console.error('Tentative 3 (lecture directe Google Sheet) échouée :', err3);
-            }
-
-            if (grid) {
+            if (loader) {
                 const detail = lastError ? escapeHtml(lastError.message) : 'Erreur réseau inconnue';
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-burgundy-200 p-8 text-center academic-shadow space-y-2">
+                loader.innerHTML = `
+                    <div class="space-y-2">
                         <p class="font-serif text-xl font-bold text-burgundy-800">Impossible de charger les cahiers</p>
-                        <p class="text-sm text-gray-600">Vérifiez que l'application Web Google Apps Script est déployée avec l'accès « Tout le monde ».</p>
+                        <p class="text-sm text-gray-600">Vérifiez que la feuille Google Sheets est partagée en lecture publique ou que l'application Web Google Apps Script est déployée.</p>
                         <p class="text-xs text-gray-400 font-mono">${detail}</p>
                     </div>
                 `;
             }
         }
+
+        window.addEventListener('resize', () => {
+            syncScrollContainerHeight();
+        });
 
         window.addEventListener('DOMContentLoaded', () => {
             logPageVisit('Derniers numéros');
