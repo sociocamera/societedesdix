@@ -636,14 +636,55 @@
             return result;
         }
 
+        function formatApaReferenceLine(line) {
+            let formatted = formatTextWithParenthesizedLinks(line);
+            // Conversion éventuelle de marqueurs *italique* ou _italique_ en <em>
+            formatted = formatted.replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/_([^_]+)_/g, '<em>$1</em>');
+            return formatted;
+        }
+
+        function renderApaBibliographySection(headerLabel, referenceLines) {
+            const cleanTitle = String(headerLabel ?? 'Bibliographie').replace(/:\s*$/, '').trim() || 'Bibliographie';
+            const refsHtml = referenceLines.map(ref => `
+                <p class="text-[13.5px] sm:text-[14.5px] text-academic-text/95 leading-[1.7] text-left pl-6 sm:pl-8 -indent-6 sm:-indent-8 mb-2.5 last:mb-0 break-words">
+                    ${formatApaReferenceLine(ref)}
+                </p>
+            `).join('');
+
+            return `
+                <section aria-label="${escapeHtml(cleanTitle)}" class="mt-5 pt-4 border-t border-academic-border/90 text-left">
+                    <h4 class="font-serif text-base sm:text-[17px] font-bold text-burgundy-800 tracking-wide mb-3 flex items-center gap-2">
+                        <span class="w-1 h-4 rounded-full bg-gold-500 inline-block"></span>
+                        <span>${escapeHtml(cleanTitle)}</span>
+                    </h4>
+                    <div class="space-y-2.5 text-left">
+                        ${refsHtml}
+                    </div>
+                </section>
+            `;
+        }
+
+        function splitParagraphsWithBibliography(rawText) {
+            const lines = String(rawText ?? '').trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const bibIndex = lines.findIndex(l => /^bibliographie\s*:?$/i.test(l));
+            if (bibIndex === -1) {
+                return {
+                    mainParagraphs: lines,
+                    bibTitle: '',
+                    bibLines: []
+                };
+            }
+            return {
+                mainParagraphs: lines.slice(0, bibIndex),
+                bibTitle: lines[bibIndex],
+                bibLines: lines.slice(bibIndex + 1)
+            };
+        }
         function renderSophisticatedPresentation(rawText, cahier) {
             const cleanText = String(rawText ?? '').trim();
             if (!cleanText) return '';
 
-            const paragraphs = cleanText
-                .split(/\r?\n\s*\r?\n|\r?\n+/)
-                .map(p => p.trim())
-                .filter(Boolean);
+            const { mainParagraphs: paragraphs, bibTitle, bibLines } = splitParagraphsWithBibliography(cleanText);
 
             const numeroLabel = cahier && cahier.numero ? `Cahier des Dix — N° ${escapeHtml(cahier.numero)}` : 'Cahier des Dix';
             const anneeBadge = cahier && cahier.annee
@@ -661,6 +702,14 @@
             `;
 
             const bodyHtml = paragraphs.map((p, idx) => {
+                if (p.startsWith('[]')) {
+                    const exergueText = p.slice(2).trim();
+                    return `
+                        <blockquote class="my-4 p-4 rounded-xl bg-burgundy-50/70 border border-burgundy-200 border-l-4 border-l-burgundy-800 font-serif text-base sm:text-[17px] italic text-burgundy-900 leading-relaxed shadow-sm">
+                            ${formatTextWithParenthesizedLinks(exergueText)}
+                        </blockquote>
+                    `;
+                }
                 if (idx === 0) {
                     const firstChar = p.charAt(0);
                     const rest = p.slice(1);
@@ -677,12 +726,15 @@
                 `;
             }).join('');
 
+            const bibHtml = bibTitle ? renderApaBibliographySection(bibTitle, bibLines) : '';
+
             return `
                 <article class="rounded-xl bg-[#fdfcfb] border border-academic-border/90 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
                     ${headerHtml}
                     <div class="space-y-3.5 text-justify sm:text-left">
                         ${bodyHtml}
                     </div>
+                    ${bibHtml}
                 </article>
             `;
         }
@@ -726,12 +778,21 @@
         }
 
         function renderDiversWithImage(rawText, rawImageUrl, rawLegende) {
-            const paragraphs = String(rawText ?? '').trim().split(/\r?\n\s*\r?\n|\r?\n/).map(p => p.trim()).filter(Boolean);
+            const { mainParagraphs: paragraphs, bibTitle, bibLines } = splitParagraphsWithBibliography(rawText);
             const imgSrc = normalizeDriveImageUrl(rawImageUrl) || sanitizeUrl(rawImageUrl);
             const legende = String(rawLegende ?? '').trim();
+            const bibHtml = bibTitle ? renderApaBibliographySection(bibTitle, bibLines) : '';
+
+            const formatDiversParagraph = (p) => {
+                if (p.startsWith('[]')) {
+                    const exergueText = p.slice(2).trim();
+                    return `<blockquote class="my-4 p-4 rounded-xl bg-burgundy-50/70 border border-burgundy-200 border-l-4 border-l-burgundy-800 font-serif text-base sm:text-[17px] italic text-burgundy-900 leading-relaxed shadow-sm">${formatTextWithParenthesizedLinks(exergueText)}</blockquote>`;
+                }
+                return `<p class="mb-3 last:mb-0">${formatTextWithParenthesizedLinks(p)}</p>`;
+            };
 
             if (!imgSrc) {
-                return paragraphs.map(p => `<p class="mb-3 last:mb-0">${formatTextWithParenthesizedLinks(p)}</p>`).join('');
+                return paragraphs.map(p => formatDiversParagraph(p)).join('') + bibHtml;
             }
 
             const figureHtml = `
@@ -746,13 +807,16 @@
 
             const resultParts = [];
             paragraphs.forEach((p, idx) => {
-                resultParts.push(`<p class="mb-3 last:mb-0">${formatTextWithParenthesizedLinks(p)}</p>`);
+                resultParts.push(formatDiversParagraph(p));
                 if (idx === 1) {
                     resultParts.push(figureHtml);
                 }
             });
             if (paragraphs.length < 2) {
                 resultParts.push(figureHtml);
+            }
+            if (bibHtml) {
+                resultParts.push(bibHtml);
             }
             return resultParts.join('');
         }
@@ -876,13 +940,8 @@
             }
 
             if (currentActiveTab === 'divers') {
-                if (cahier.diversImage && cahier.diversImage.trim() !== '') {
-                    textEl.classList.remove('whitespace-pre-line');
-                    textEl.innerHTML = renderDiversWithImage(rawFieldText, cahier.diversImage, cahier.diversLegende);
-                } else {
-                    textEl.classList.add('whitespace-pre-line');
-                    textEl.innerHTML = formatTextWithParenthesizedLinks(rawFieldText);
-                }
+                textEl.classList.remove('whitespace-pre-line');
+                textEl.innerHTML = renderDiversWithImage(rawFieldText, cahier.diversImage, cahier.diversLegende);
                 syncScrollContainerHeight();
                 return;
             }
