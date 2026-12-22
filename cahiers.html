@@ -300,7 +300,7 @@
                                         id="tab-btn-resume"
                                         onclick="setActiveCahierTab('resume')"
                                         class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors bg-white text-burgundy-800 border-burgundy-800 shadow-sm">
-                                    Résumé
+                                    Présentation
                                 </button>
                                 <button type="button"
                                         id="tab-btn-sommaire"
@@ -614,6 +614,79 @@
             return items;
         }
 
+        function formatTextWithParenthesizedLinks(rawStr) {
+            const str = String(rawStr ?? '');
+            const regex = /\(\s*((?:https?:\/\/|www\.)[^\s()]+)\s*\)/gi;
+            let result = '';
+            let lastIndex = 0;
+            let match;
+            while ((match = regex.exec(str)) !== null) {
+                result += escapeHtml(str.slice(lastIndex, match.index));
+                const rawLink = match[1];
+                const fullUrl = /^www\./i.test(rawLink) ? `https://${rawLink}` : rawLink;
+                const safeUrl = sanitizeUrl(fullUrl);
+                if (safeUrl) {
+                    result += `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(safeUrl)}" aria-label="Lien externe" class="inline-flex items-center justify-center text-burgundy-800 hover:text-gold-600 transition-colors ml-0.5"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>`;
+                } else {
+                    result += escapeHtml(match[0]);
+                }
+                lastIndex = regex.lastIndex;
+            }
+            result += escapeHtml(str.slice(lastIndex));
+            return result;
+        }
+
+        function renderSophisticatedPresentation(rawText, cahier) {
+            const cleanText = String(rawText ?? '').trim();
+            if (!cleanText) return '';
+
+            const paragraphs = cleanText
+                .split(/\r?\n\s*\r?\n|\r?\n+/)
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            const numeroLabel = cahier && cahier.numero ? `Cahier des Dix — N° ${escapeHtml(cahier.numero)}` : 'Cahier des Dix';
+            const anneeBadge = cahier && cahier.annee
+                ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-burgundy-50 text-burgundy-800 border border-burgundy-200">${escapeHtml(cahier.annee)}</span>`
+                : '';
+
+            const headerHtml = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-academic-border/80">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-gold-500 inline-block"></span>
+                        <span class="font-serif text-base sm:text-lg font-bold tracking-wide text-burgundy-800">${numeroLabel}</span>
+                    </div>
+                    ${anneeBadge}
+                </div>
+            `;
+
+            const bodyHtml = paragraphs.map((p, idx) => {
+                if (idx === 0) {
+                    const firstChar = p.charAt(0);
+                    const rest = p.slice(1);
+                    return `
+                        <p class="font-serif text-[17px] sm:text-[18.5px] text-academic-text leading-[1.7] mb-4 last:mb-0">
+                            <span class="float-left font-serif text-4xl sm:text-[42px] font-bold text-burgundy-800 leading-[0.85] mr-2.5 mt-1 select-none">${escapeHtml(firstChar)}</span>${formatTextWithParenthesizedLinks(rest)}
+                        </p>
+                    `;
+                }
+                return `
+                    <p class="text-sm sm:text-[15px] text-academic-text/95 leading-[1.75] mb-3.5 last:mb-0">
+                        ${formatTextWithParenthesizedLinks(p)}
+                    </p>
+                `;
+            }).join('');
+
+            return `
+                <article class="rounded-xl bg-[#fdfcfb] border border-academic-border/90 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                    ${headerHtml}
+                    <div class="space-y-3.5 text-justify sm:text-left">
+                        ${bodyHtml}
+                    </div>
+                </article>
+            `;
+        }
+
         function renderSophisticatedSommaire(rawSommaire) {
             const allItems = parseSommaireItems(rawSommaire);
             if (allItems.length === 0) return '';
@@ -658,7 +731,7 @@
             const legende = String(rawLegende ?? '').trim();
 
             if (!imgSrc) {
-                return paragraphs.map(p => `<p class="mb-3 last:mb-0">${escapeHtml(p)}</p>`).join('');
+                return paragraphs.map(p => `<p class="mb-3 last:mb-0">${formatTextWithParenthesizedLinks(p)}</p>`).join('');
             }
 
             const figureHtml = `
@@ -673,7 +746,7 @@
 
             const resultParts = [];
             paragraphs.forEach((p, idx) => {
-                resultParts.push(`<p class="mb-3 last:mb-0">${escapeHtml(p)}</p>`);
+                resultParts.push(`<p class="mb-3 last:mb-0">${formatTextWithParenthesizedLinks(p)}</p>`);
                 if (idx === 1) {
                     resultParts.push(figureHtml);
                 }
@@ -786,6 +859,14 @@
                 return;
             }
 
+            // Affichage sophistiqué dédié à la Présentation
+            if (currentActiveTab === 'resume') {
+                textEl.classList.remove('whitespace-pre-line');
+                textEl.innerHTML = renderSophisticatedPresentation(rawFieldText, cahier);
+                syncScrollContainerHeight();
+                return;
+            }
+
             // Affichage sophistiqué dédié au Sommaire (numéro de page, titre et auteur détachés)
             if (currentActiveTab === 'sommaire') {
                 textEl.classList.remove('whitespace-pre-line');
@@ -794,9 +875,14 @@
                 return;
             }
 
-            if (currentActiveTab === 'divers' && cahier.diversImage && cahier.diversImage.trim() !== '') {
-                textEl.classList.remove('whitespace-pre-line');
-                textEl.innerHTML = renderDiversWithImage(rawFieldText, cahier.diversImage, cahier.diversLegende);
+            if (currentActiveTab === 'divers') {
+                if (cahier.diversImage && cahier.diversImage.trim() !== '') {
+                    textEl.classList.remove('whitespace-pre-line');
+                    textEl.innerHTML = renderDiversWithImage(rawFieldText, cahier.diversImage, cahier.diversLegende);
+                } else {
+                    textEl.classList.add('whitespace-pre-line');
+                    textEl.innerHTML = formatTextWithParenthesizedLinks(rawFieldText);
+                }
                 syncScrollContainerHeight();
                 return;
             }
